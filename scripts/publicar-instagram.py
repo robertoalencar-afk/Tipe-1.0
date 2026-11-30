@@ -1,6 +1,9 @@
 """Publica no Instagram @tipe.digital via Graph API.
 POST=<nome em social-posts/> publica na hora. AGENDA=1 publica o que estiver em
-social-posts/agenda.json com horário vencido há menos de 75 min (sem repetir).
+social-posts/agenda.json: o post mais antigo já vencido (até 10 dias) e ainda não
+publicado, no máximo 1 por execução e só se o último post do perfil tiver mais de
+20 h. Assim um disparo perdido do cron do GitHub é recuperado no disparo seguinte,
+sem publicar vários de uma vez.
 Só entram na agenda posts aprovados por Roberto."""
 import os, sys, json, time, datetime, urllib.request, urllib.parse
 G = "https://graph.facebook.com/v21.0"
@@ -30,10 +33,15 @@ def item(f, carrossel):
     if carrossel: p["is_carousel_item"] = "true"
     elif f.endswith(".mp4"): p["media_type"] = "REELS"
     return p
+def recentes():
+    return call(f"{ig}/media", {"fields": "caption,timestamp", "limit": "25"}).get("data", [])
+def legenda(nome):
+    cfg = json.load(open(f"social-posts/{nome}.json")); return cfg, open(f"social-posts/{cfg['caption_file']}").read()
+def ja_publicado(cap, rec):
+    return any((m.get("caption") or "")[:80] == cap[:80] for m in rec)
 def publicar(nome):
-    cfg = json.load(open(f"social-posts/{nome}.json")); cap = open(f"social-posts/{cfg['caption_file']}").read()
-    recentes = call(f"{ig}/media", {"fields": "caption", "limit": "8"}).get("data", [])
-    if any((m.get("caption") or "")[:80] == cap[:80] for m in recentes): print("Já publicado:", nome); return
+    cfg, cap = legenda(nome)
+    if ja_publicado(cap, recentes()): print("Já publicado:", nome); return
     arqs = cfg["images"]
     if len(arqs) > 1:
         kids = []
@@ -46,8 +54,16 @@ def publicar(nome):
     print("Publicado:", nome, call(f"{ig}/media_publish", {"creation_id": cid}, True))
 if os.environ.get("AGENDA") == "1":
     agora = datetime.datetime.now(datetime.timezone.utc)
-    for e in json.load(open("social-posts/agenda.json")):
+    rec = recentes()
+    ultimo = max((datetime.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z") for m in rec if m.get("timestamp")), default=None)
+    if ultimo and agora - ultimo < datetime.timedelta(hours=20):
+        print("Último post há menos de 20 h; nada a fazer."); sys.exit(0)
+    for e in sorted(json.load(open("social-posts/agenda.json")), key=lambda e: e["quando"]):
         q = datetime.datetime.fromisoformat(e["quando"])
-        if datetime.timedelta(0) <= agora - q < datetime.timedelta(minutes=75): publicar(e["post"])
+        if not (datetime.timedelta(0) <= agora - q < datetime.timedelta(days=10)): continue
+        if ja_publicado(legenda(e["post"])[1], rec): continue
+        publicar(e["post"]); break
+    else:
+        print("Nada vencido para publicar.")
 else:
     publicar(os.environ["POST"])
