@@ -14,7 +14,16 @@ const Inscricao = z.object({
   auth: z.string().regex(/^[A-Za-z0-9_-]{16,32}$/),
 });
 
-// Só quem é da equipe de algum restaurante (garçom com acesso, dono ou caixa) pode receber avisos.
+/** Fundador ou equipe interna ativa da Central, sempre com 2FA (como para abrir a Central). */
+async function daCentral(ctx: { supabase: any; userId: string; claims?: any }) {
+  const { isFounderWith2fa } = await import("./founder-guard");
+  if (await isFounderWith2fa(ctx)) return true;
+  if (ctx.claims?.aal !== "aal2") return false;
+  const { data } = await ctx.supabase.from("central_staff").select("active").eq("user_id", ctx.userId).maybeSingle();
+  return data?.active === true;
+}
+
+// Só quem é da equipe de algum restaurante (garçom com acesso, dono ou caixa) ou da Central pode receber avisos.
 export const savePushSubscription = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => Inscricao.parse(d))
@@ -34,8 +43,8 @@ export const savePushSubscription = createServerFn({ method: "POST" })
         .in("role", ["owner", "cashier"])
         .limit(1),
     ]);
-    if (!garcom?.length && !cargo?.length)
-      throw new Error("Avisos no celular são só para a equipe do restaurante");
+    if (!garcom?.length && !cargo?.length && !(await daCentral(context)))
+      throw new Error("Avisos no celular são só para a equipe do restaurante ou da Tipe");
     const t = supabaseAdmin.from("staff_push_subscriptions" as never) as unknown as {
       upsert: (v: object, o: object) => Promise<{ error: { message: string } | null }>;
     };

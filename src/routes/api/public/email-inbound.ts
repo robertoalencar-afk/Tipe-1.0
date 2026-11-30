@@ -53,16 +53,22 @@ export const Route = createFileRoute("/api/public/email-inbound")({
         const spam = pareceSpam(corpo.authResults, corpo.spamHeader);
         const msgId = corpo.messageId?.replace(/[<>]/g, "") ?? null;
         const quando = corpo.date && !Number.isNaN(Date.parse(corpo.date)) ? new Date(corpo.date).toISOString() : new Date().toISOString();
+        const conversa = chaveConversa({ messageId: corpo.messageId, inReplyTo: corpo.inReplyTo, references: corpo.references, assunto: corpo.subject, contato: de.email });
         const { data: lead } = await db.from("restaurant_leads").select("id").ilike("email", de.email).order("created_at", { ascending: false }).limit(1).maybeSingle();
         const { error } = await db.from("mail_messages").insert({
           mailbox: caixa, direction: "in", folder: spam ? "spam" : "inbox", message_id: msgId, in_reply_to: corpo.inReplyTo?.replace(/[<>]/g, "") ?? null,
-          thread_key: chaveConversa({ messageId: corpo.messageId, inReplyTo: corpo.inReplyTo, references: corpo.references, assunto: corpo.subject, contato: de.email }),
+          thread_key: conversa,
           from_addr: de.email, from_name: de.nome || null, to_addrs: lerEnderecos(corpo.to), cc_addrs: lerEnderecos(corpo.cc),
           subject: corpo.subject, text_body: texto || null, html_body: corpo.html, snippet: resumo(texto), attachments: corpo.attachments,
           is_read: false, lead_id: lead?.id ?? null, at: quando,
         });
         // 23505 = mensagem repetida (o Cloudflare pode reentregar): já está guardada.
         if (error && error.code !== "23505") return new Response(null, { status: 500 });
+        // Aviso no celular só para mensagem nova fora do spam (reentrega não avisa de novo).
+        if (!error && !spam) {
+          const { avisarEmailCentral } = await import("@/lib/tipe/avisos-equipe.server");
+          await avisarEmailCentral(supabaseAdmin, { caixa, de: de.email, nome: de.nome || null, assunto: corpo.subject, resumo: resumo(texto), conversa });
+        }
         return new Response(null, { status: 200 });
       },
     },

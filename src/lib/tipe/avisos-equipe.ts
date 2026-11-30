@@ -2,9 +2,9 @@
 // Regra: gorjeta extra só avisa o garçom; nunca entra nos avisos do restaurante.
 import { TIP_SPLIT } from "./rules";
 
-export type Destino = "garcom" | "gestao";
+export type Destino = "garcom" | "gestao" | "central";
 /** Tipos que cada pessoa pode silenciar em cada celular. */
-export const TIPOS_AVISO = ["pagamento", "chamado", "gorjeta", "nota", "saque"] as const;
+export const TIPOS_AVISO = ["pagamento", "chamado", "gorjeta", "nota", "saque", "email", "whatsapp"] as const;
 export type TipoAviso = (typeof TIPOS_AVISO)[number];
 export const NOME_TIPO_AVISO: Record<TipoAviso, string> = {
   pagamento: "Pagamentos das mesas",
@@ -12,6 +12,8 @@ export const NOME_TIPO_AVISO: Record<TipoAviso, string> = {
   gorjeta: "Gorjetas",
   nota: "Notas baixas",
   saque: "Saques via Pix",
+  email: "E-mails recebidos",
+  whatsapp: "Mensagens no WhatsApp",
 };
 // `url` é a tela da gestão; o garçom sempre abre a área dele (/garcom).
 export type Aviso = {
@@ -140,6 +142,46 @@ export function avisoDeSaque(
         tag: `saque-${id}`,
         para: ["garcom"],
       };
+}
+
+const corta = (t: string, n: number) => {
+  const limpo = t.replace(/\s+/g, " ").trim();
+  return limpo.length > n ? `${limpo.slice(0, n - 1).trimEnd()}…` : limpo;
+};
+
+/** E-mail novo numa caixa da Central (spam não avisa). Agrupa por conversa. */
+export function avisoDeEmail(e: {
+  caixa: string;
+  de: string;
+  nome?: string | null;
+  assunto?: string | null;
+  resumo?: string | null;
+  conversa: string;
+}): Aviso {
+  const quem = e.nome?.trim() || e.de;
+  const assunto = e.assunto?.trim() ? corta(e.assunto, 80) : "(sem assunto)";
+  const resumo = e.resumo?.trim() ? `\n${corta(e.resumo, 110)}` : "";
+  return {
+    tipo: "email",
+    titulo: `E-mail de ${corta(quem, 50)}`,
+    corpo: `${assunto}${resumo}`,
+    url: "/central?s=comunicacao",
+    tag: `email-${e.caixa}-${e.conversa}`.slice(0, 120),
+    para: ["central"],
+  };
+}
+
+/** Mensagem nova no WhatsApp comercial. Uma notificação por conversa, sempre com a última mensagem. */
+export function avisoDeWhatsapp(m: { conversa: string; nome?: string | null; telefone: string; texto: string }): Aviso {
+  const quem = m.nome?.trim() || `+${m.telefone}`;
+  return {
+    tipo: "whatsapp",
+    titulo: `WhatsApp de ${corta(quem, 50)}`,
+    corpo: corta(m.texto || "(mensagem sem texto)", 160),
+    url: "/central?s=whatsapp",
+    tag: `whatsapp-${m.conversa}`,
+    para: ["central"],
+  };
 }
 
 /** Silenciados num celular: o aviso só vai se o tipo dele não estiver na lista. */

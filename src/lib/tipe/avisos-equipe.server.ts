@@ -2,9 +2,11 @@
 // sem chaves VAPID não faz nada, e qualquer erro ou demora é engolido.
 import {
   avisoDeChamado,
+  avisoDeEmail,
   avisoDeNota,
   avisoDePagamento,
   avisoDeSaque,
+  avisoDeWhatsapp,
   querReceber,
   type Aviso,
 } from "./avisos-equipe";
@@ -211,4 +213,56 @@ export function avisarChamado(
 export async function avisarConferenciaPedido(admin: Admin, restaurantId: string, waiterId: string | null, slug: string, table: string, id: string, quantity: number) {
   const aviso: Aviso = { tipo: "chamado", titulo: `Mesa ${table}: conferir pedido`, corpo: `${quantity} itens aguardam sua confirmação na mesa antes de ir à cozinha.`, url: `/${slug}`, tag: `pedido-conferencia-${id}`, para: ["garcom", "gestao"] };
   await comLimite(async () => entregar(admin, await destinatarios(admin, restaurantId, waiterId, aviso), aviso));
+}
+
+/**
+ * Central Tipe: quem recebe e-mail e WhatsApp no celular. Fundador sempre; equipe interna
+ * ativa só se o perfil dela tem WhatsApp (mensagens) ou se é dona da caixa (e-mail).
+ */
+async function destinatariosCentral(
+  admin: Admin,
+  aviso: Aviso,
+  caixa?: string,
+): Promise<Map<string, string>> {
+  const db = admin as unknown as { from: (t: string) => any };
+  const ids = new Set<string>();
+  const { data: fundadores } = await db.from("user_roles").select("user_id").eq("role", "founder");
+  for (const r of (fundadores ?? []) as { user_id: string }[]) ids.add(r.user_id);
+  if (aviso.tipo === "email" && caixa) {
+    const { data: cx } = await db
+      .from("mail_mailboxes")
+      .select("owner_user_id")
+      .eq("address", caixa)
+      .maybeSingle();
+    if (cx?.owner_user_id) ids.add(cx.owner_user_id);
+  }
+  if (aviso.tipo === "whatsapp") {
+    const { ehPerfil, temWhatsapp } = await import("./central-perfis");
+    const { data: equipe } = await db.from("central_staff").select("user_id, perfil").eq("active", true);
+    for (const e of (equipe ?? []) as { user_id: string; perfil: string }[])
+      if (ehPerfil(e.perfil) && temWhatsapp(e.perfil)) ids.add(e.user_id);
+  }
+  return new Map([...ids].map((id) => [id, aviso.url]));
+}
+
+/** E-mail novo numa caixa da Central (o chamador já descartou spam). */
+export function avisarEmailCentral(
+  admin: Admin,
+  e: { caixa: string; de: string; nome?: string | null; assunto?: string | null; resumo?: string | null; conversa: string },
+) {
+  return comLimite(async () => {
+    const aviso = avisoDeEmail(e);
+    await entregar(admin, await destinatariosCentral(admin, aviso, e.caixa), aviso);
+  });
+}
+
+/** Mensagem nova no WhatsApp comercial da Tipe. */
+export function avisarWhatsappCentral(
+  admin: Admin,
+  m: { conversa: string; nome?: string | null; telefone: string; texto: string },
+) {
+  return comLimite(async () => {
+    const aviso = avisoDeWhatsapp(m);
+    await entregar(admin, await destinatariosCentral(admin, aviso), aviso);
+  });
 }

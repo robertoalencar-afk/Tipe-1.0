@@ -1,0 +1,16 @@
+{
+  "name": "Central Tipe",
+  "short_name": "Central Tipe",
+  "description": "Central da Tipe: e-mail, WhatsApp e operação, com avisos no celular.",
+  "id": "/central",
+  "start_url": "/central",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/marca/tipe-logo-redondo.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}

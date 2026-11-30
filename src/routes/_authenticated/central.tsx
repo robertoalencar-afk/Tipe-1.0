@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { TipeSymbol } from "@/components/tipe/Logo";
 import { FounderMfaGate } from "@/components/tipe/FounderMfaGate";
+import { AvisosCelular } from "@/components/tipe/AvisosCelular";
 import { Shell, type GrupoNav, type AcaoBusca } from "@/components/tipe/painel/Shell";
 import { supabase } from "@/integrations/supabase/client";
 import { getCentralDashboard } from "@/lib/tipe/central.functions";
@@ -68,7 +69,11 @@ export const Route = createFileRoute("/_authenticated/central")({
       { title: "Central Tipe" },
       { name: "description", content: "Área exclusiva do fundador: comercial, comunicação, restaurantes, financeiro, inteligência e administração." },
       { name: "robots", content: "noindex" },
+      // No iPhone, avisos só chegam com a Central adicionada à Tela de Início como app.
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "Central Tipe" },
     ],
+    links: [{ rel: "manifest", href: "/central.webmanifest" }],
   }),
   component: () => (
     <FounderMfaGate>
@@ -160,7 +165,12 @@ function Central() {
         { l: "Perfil", i: UserRound, onSelect: () => ir("perfil") },
         ...(interno ? [] : [{ l: "Segurança", i: ShieldCheck, onSelect: () => ir("administracao") }]),
       ]}
-      acoes={secao === "inicio" ? <Segmentado label="Período" value={dias} onChange={setDias} options={[[7, "7 d"], [30, "30 d"], [90, "90 d"]] as const} /> : undefined}
+      acoes={
+        <div className="flex items-center gap-2">
+          <AvisosCelular papel="central" />
+          {secao === "inicio" && <Segmentado label="Período" value={dias} onChange={setDias} options={[[7, "7 d"], [30, "30 d"], [90, "90 d"]] as const} />}
+        </div>
+      }
       contexto={
         <span className="flex items-center gap-2.5">
           <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white p-1"><TipeSymbol className="size-7" /></span>
