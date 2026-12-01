@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Aviso, Busca, Esqueleto, Painel, Segmentado, StatusBadge, Tabela, horaBR, usePaginacao, type Tone } from "@/components/tipe/painel/ui";
@@ -56,10 +56,10 @@ export function WhatsAppCentral({ id, ir }: Props) {
   const perfil = acesso.data?.perfil ?? null;
   const pode = fundador || (perfil !== null && temWhatsapp(perfil));
   const fetchCom = useServerFn(getComunicacao);
-  const q = useQuery({ queryKey: ["central-com", "wa", id], queryFn: () => fetchCom({ data: id ? { conversaId: id } : {} }), refetchInterval: 15_000, enabled: pode });
+  const q = useQuery({ queryKey: ["central-com", "wa", id], queryFn: () => fetchCom({ data: id ? { conversaId: id } : {} }), refetchInterval: 15_000, enabled: pode, placeholderData: keepPreviousData });
   if (acesso.data && !pode) return <Aviso tone="neutral">Seu setor não atende o WhatsApp comercial.</Aviso>;
   if (q.isPending || !q.data) return <Esqueleto linhas={6} />;
-  return <WhatsAppLeads d={q.data} conversaId={id} fundador={fundador} abrir={(c) => ir("whatsapp", "conversas", c)} abrirLead={(leadId) => ir("comercial", "leads", leadId)} />;
+  return <WhatsAppLeads d={q.data} carregando={q.isPlaceholderData} conversaId={id} fundador={fundador} abrir={(c) => ir("whatsapp", "conversas", c)} abrirLead={(leadId) => ir("comercial", "leads", leadId)} />;
 }
 
 function Emails({ d, destaque }: { d: Com; destaque: string | undefined }) {
