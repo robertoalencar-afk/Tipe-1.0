@@ -79,7 +79,7 @@ export async function runMenuAssistant(restaurantId: string) {
         throw new Error(
           "A cota da Lebre está indisponível. A revisão será retomada automaticamente.",
         );
-      return askAI({ system, question, maxTokens });
+      return askAI({ system, question, maxTokens, publico: true, esperaMaxMs: 20_000 });
     }
     const languages = (settings.languages as string[]).filter(
       (l): l is "en" | "es" => l === "en" || l === "es",

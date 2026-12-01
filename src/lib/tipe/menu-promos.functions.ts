@@ -88,6 +88,7 @@ export const suggestMenuPromos = createServerFn({ method: "POST" })
     }));
     const { askAI } = await import("./ai.server");
     const text = await askAI({
+      publico: true, // só cardápio/marca, sem dado pessoal
       system: PLAYBOOK,
       question: JSON.stringify({
         pedido_do_dono: data.brief ?? "",

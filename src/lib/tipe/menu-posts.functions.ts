@@ -69,6 +69,7 @@ export const suggestMenuPosts = createServerFn({ method: "POST" })
       throw new Error("A cota da Lebre foi atingida. Você pode montar a publicação manualmente.");
     const { askAI } = await import("./ai.server");
     const text = await askAI({
+      publico: true, // só cardápio/marca, sem dado pessoal
       system: data.brief ? BRIEF_PROMPT : IDEAS_PROMPT,
       question: data.brief
         ? JSON.stringify({ briefing_do_dono: data.brief, pratos: items })

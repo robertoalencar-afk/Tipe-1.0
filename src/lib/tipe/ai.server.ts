@@ -3,7 +3,11 @@
 // (cota grátis diária, com teto para nunca gerar cobrança), vários modelos do Groq (cada um com
 // cota própria), OpenRouter grátis se houver chave, e Claude só se LEBRE_CLAUDE_FALLBACK=true.
 // Modelo que falha descansa no disjuntor. Se ninguém responder, lança AIUnavailable.
-// Lê CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_AI_TOKEN, GROQ_API_KEY, OPENROUTER_API_KEY. Nunca importe no cliente.
+// Lê CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_AI_TOKEN, GROQ_API_KEY e as chaves grátis opcionais
+// GEMINI_API_KEY, MISTRAL_API_KEY, NVIDIA_API_KEY, OPENROUTER_API_KEY. Nunca importe no cliente.
+// Para aguentar muitos clientes ao mesmo tempo: respostas iguais saem da memória curta, perguntas
+// idênticas simultâneas viram uma chamada só, e quando todos os modelos estão no limite a pergunta
+// espera alguns segundos na fila pelo primeiro que voltar, em vez de falhar na hora.
 
 export type AIFile = { name: string; mediaType: string; dataUrl: string };
 
@@ -14,11 +18,14 @@ type ContentPart =
 type ChatMessage = { role: "system" | "user"; content: string | ContentPart[] };
 
 import {
+  CacheRespostas,
   classificarTarefa,
   disjuntor,
+  hashTexto,
   lerRetryAfter,
   rotaPara,
   type Candidato,
+  type Provedor,
   type Tarefa,
 } from "./lebre-rota";
 
@@ -257,36 +264,39 @@ async function askCloudflare(
   );
 }
 
-async function askGroq(messages: ChatMessage[], maxTokens: number, c: Candidato): Promise<string> {
-  const key = process.env["GROQ_API_KEY"];
-  if (!key) throw new ProviderFailed("sem credenciais");
-  return chatCompletion(
-    "https://api.groq.com/openai/v1/chat/completions",
-    key,
-    c.modelo,
-    messages,
-    maxTokens,
-    c.timeoutMs,
-  );
-}
+/** Provedores no formato OpenAI (chat/completions): endereço e variável da chave. */
+const COMPATIVEIS: Partial<
+  Record<Provedor, { url: string; chave: string; headers?: Record<string, string> }>
+> = {
+  groq: { url: "https://api.groq.com/openai/v1/chat/completions", chave: "GROQ_API_KEY" },
+  gemini: {
+    url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    chave: "GEMINI_API_KEY",
+  },
+  mistral: { url: "https://api.mistral.ai/v1/chat/completions", chave: "MISTRAL_API_KEY" },
+  nvidia: {
+    url: "https://integrate.api.nvidia.com/v1/chat/completions",
+    chave: "NVIDIA_API_KEY",
+  },
+  openrouter: {
+    url: "https://openrouter.ai/api/v1/chat/completions",
+    chave: "OPENROUTER_API_KEY",
+    headers: { "X-Title": "Tipe" },
+  },
+};
 
-async function askOpenRouter(
+async function askCompativel(
   messages: ChatMessage[],
   maxTokens: number,
   c: Candidato,
 ): Promise<string> {
-  const key = process.env["OPENROUTER_API_KEY"];
-  if (!key) throw new ProviderFailed("sem credenciais");
-  if (!c.modelo.endsWith(":free")) throw new ProviderFailed("desligado");
-  return chatCompletion(
-    "https://openrouter.ai/api/v1/chat/completions",
-    key,
-    c.modelo,
-    messages,
-    maxTokens,
-    c.timeoutMs,
-    { "X-Title": "Tipe" },
-  );
+  const p = COMPATIVEIS[c.provedor];
+  const key = p ? process.env[p.chave] : undefined;
+  if (!p || !key) throw new ProviderFailed("sem credenciais");
+  // OpenRouter só com modelo grátis: nunca gera cobrança.
+  if (c.provedor === "openrouter" && !c.modelo.endsWith(":free"))
+    throw new ProviderFailed("desligado");
+  return chatCompletion(p.url, key, c.modelo, messages, maxTokens, c.timeoutMs, p.headers);
 }
 
 async function askClaudeFallback(opts: {
@@ -316,19 +326,67 @@ export type RespostaIA = {
   modelo: string;
   tarefa: Tarefa;
   ms: number;
+  cache?: boolean;
 };
 
-/** Pergunta à IA pela Rota da Lebre e conta quem respondeu. */
-export async function askAIDetalhado(opts: {
+export type PerguntaIA = {
   system: string;
   question: string;
   files?: AIFile[] | undefined;
   maxTokens?: number;
   tarefa?: Tarefa;
-}): Promise<RespostaIA> {
-  const inicio = Date.now();
+  /** true só quando o pedido NÃO tem dado pessoal (cardápio, traduções, marketing). Libera os
+   * provedores grátis que podem treinar com os dados (Gemini, Mistral, NVIDIA, OpenRouter). */
+  publico?: boolean;
+  /** Quanto a pergunta pode esperar na fila quando todos os modelos estão no limite (ms).
+   * Conversa na tela: poucos segundos. WhatsApp e tarefas de fundo: mais. */
+  esperaMaxMs?: number;
+};
+
+const cacheRespostas = new CacheRespostas<RespostaIA>();
+const emAndamento = new Map<string, Promise<RespostaIA>>();
+
+/** Só para testes. */
+export function limparMemoriaIA() {
+  cacheRespostas.limpar();
+  emAndamento.clear();
+}
+
+const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Pergunta à IA pela Rota da Lebre e conta quem respondeu. */
+export async function askAIDetalhado(opts: PerguntaIA): Promise<RespostaIA> {
   const files = opts.files ?? [];
   const maxTokens = opts.maxTokens ?? 800;
+  // Com anexo não há memória: cada foto/PDF é diferente.
+  if (files.length) return perguntar(opts, files, maxTokens);
+  const chave = hashTexto(
+    opts.system,
+    opts.question,
+    String(maxTokens),
+    opts.tarefa ?? "",
+    opts.publico ? "p" : "",
+  );
+  const pronta = cacheRespostas.get(chave);
+  if (pronta) return { ...pronta, ms: 0, cache: true };
+  const andando = emAndamento.get(chave);
+  if (andando) return andando;
+  const p = perguntar(opts, files, maxTokens)
+    .then((r) => {
+      cacheRespostas.set(chave, r);
+      return r;
+    })
+    .finally(() => emAndamento.delete(chave));
+  emAndamento.set(chave, p);
+  return p;
+}
+
+async function perguntar(
+  opts: PerguntaIA,
+  files: AIFile[],
+  maxTokens: number,
+): Promise<RespostaIA> {
+  const inicio = Date.now();
   const { messages, hasImage } = await buildMessages(opts.system, opts.question, files);
   const tarefa = classificarTarefa({
     hasImage,
@@ -336,41 +394,56 @@ export async function askAIDetalhado(opts: {
     maxTokens,
     tarefa: opts.tarefa,
   });
-  const fila = rotaPara(tarefa);
+  const fila = rotaPara(tarefa, { publico: opts.publico === true });
+  const esperaMax = Math.max(0, opts.esperaMaxMs ?? 6_000);
+  const fora = new Set<string>(); // sem chave, desligado ou teto: não adianta tentar de novo
   const tentados = new Set<string>();
   let dailyLimitReached = false;
-  // Primeiro só os modelos descansados; se todos estiverem no disjuntor, tenta mesmo assim.
-  const ordem = [
-    ...fila.filter((c) => disjuntor.disponivel(c)),
-    ...fila.filter((c) => !disjuntor.disponivel(c)),
-  ];
-  for (const c of ordem) {
-    const chave = `${c.provedor}:${c.modelo}`;
-    if (tentados.has(chave)) continue;
-    tentados.add(chave);
-    try {
-      const texto =
-        c.provedor === "cloudflare"
-          ? await askCloudflare(messages, maxTokens, c)
-          : c.provedor === "groq"
-            ? await askGroq(messages, maxTokens, c)
-            : c.provedor === "openrouter"
-              ? await askOpenRouter(messages, maxTokens, c)
-              : await askClaudeFallback({
-                  system: opts.system,
-                  question: opts.question,
-                  files,
-                  maxTokens,
-                });
-      disjuntor.funcionou(c);
-      return { texto, provedor: c.provedor, modelo: c.modelo, tarefa, ms: Date.now() - inicio };
-    } catch (error) {
-      if (!(error instanceof ProviderFailed)) throw error;
-      if (error.message === "teto diário atingido") dailyLimitReached = true;
-      if (!SEM_CULPA.has(error.message)) {
-        disjuntor.falhou(c, error.status, error.retryAfterS);
-        console.warn("ai rota", tarefa, chave, error.message);
+
+  const tentar = async (c: Candidato): Promise<string> =>
+    c.provedor === "cloudflare"
+      ? askCloudflare(messages, maxTokens, c)
+      : c.provedor === "claude"
+        ? askClaudeFallback({ system: opts.system, question: opts.question, files, maxTokens })
+        : askCompativel(messages, maxTokens, c);
+
+  // 1ª volta: só quem está descansado. Se todos estiverem no limite, espera o primeiro que voltar
+  // (até esperaMax) e dá mais uma volta. Por último, tenta até quem está descansando.
+  for (let volta = 0; volta < 3; volta++) {
+    const tentadosNaVolta = new Set<string>();
+    const candidatos = fila.filter((c) => {
+      const k = `${c.provedor}:${c.modelo}`;
+      if (fora.has(k) || tentadosNaVolta.has(k)) return false;
+      tentadosNaVolta.add(k);
+      return volta === 2 ? !tentados.has(k) : disjuntor.disponivel(c);
+    });
+    for (const c of candidatos) {
+      const k = `${c.provedor}:${c.modelo}`;
+      tentados.add(k);
+      try {
+        const texto = await tentar(c);
+        disjuntor.funcionou(c);
+        return { texto, provedor: c.provedor, modelo: c.modelo, tarefa, ms: Date.now() - inicio };
+      } catch (error) {
+        if (!(error instanceof ProviderFailed)) throw error;
+        if (error.message === "teto diário atingido") dailyLimitReached = true;
+        if (SEM_CULPA.has(error.message)) fora.add(k);
+        else {
+          disjuntor.falhou(c, error.status, error.retryAfterS);
+          console.warn("ai rota", tarefa, k, error.message);
+        }
       }
+    }
+    if (volta === 0) {
+      const vivos = fila.filter((c) => !fora.has(`${c.provedor}:${c.modelo}`));
+      if (!vivos.length) break;
+      const espera = disjuntor.proximaVolta(vivos);
+      const resta = esperaMax - (Date.now() - inicio);
+      if (espera > resta) {
+        volta = 1; // pula a espera e vai direto para a última tentativa
+        continue;
+      }
+      if (espera > 0) await dormir(espera + 50);
     }
   }
   throw new AIUnavailable(
@@ -381,12 +454,6 @@ export async function askAIDetalhado(opts: {
 }
 
 /** Faz uma pergunta à IA e devolve só o texto. */
-export async function askAI(opts: {
-  system: string;
-  question: string;
-  files?: AIFile[] | undefined;
-  maxTokens?: number;
-  tarefa?: Tarefa;
-}): Promise<string> {
+export async function askAI(opts: PerguntaIA): Promise<string> {
   return (await askAIDetalhado(opts)).texto;
 }

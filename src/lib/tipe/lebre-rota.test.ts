@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { Disjuntor, classificarTarefa, lerRetryAfter, rotaPara } from "./lebre-rota";
+import {
+  CacheRespostas,
+  Disjuntor,
+  SO_CONTEUDO_PUBLICO,
+  classificarTarefa,
+  hashTexto,
+  lerRetryAfter,
+  rotaPara,
+} from "./lebre-rota";
 
 describe("Rota da Lebre", () => {
   it("classifica a tarefa", () => {
@@ -20,10 +28,34 @@ describe("Rota da Lebre", () => {
       "cloudflare",
       "groq",
       "groq",
-      "openrouter",
+      "groq",
+      "groq",
+      "groq",
       "claude",
     ]);
     expect(rotaPara("visao").every((c) => c.provedor !== "openrouter")).toBe(true);
+  });
+
+  it("provedores que treinam com os dados só entram em pedido público (LGPD)", () => {
+    const privada = rotaPara("esperta").map((c) => c.provedor);
+    expect(privada.some((p) => SO_CONTEUDO_PUBLICO.has(p))).toBe(false);
+    const publica = rotaPara("esperta", { publico: true }).map((c) => c.provedor);
+    expect(publica).toEqual(expect.arrayContaining(["gemini", "mistral", "nvidia", "openrouter"]));
+    expect(rotaPara("visao", { publico: true }).map((c) => c.provedor)).toContain("gemini");
+  });
+
+  it("memória curta expira e respeita o tamanho máximo", () => {
+    let t = 0;
+    const m = new CacheRespostas<string>(2, 1000, () => t);
+    m.set("a", "1");
+    m.set("b", "2");
+    m.get("a");
+    m.set("c", "3");
+    expect(m.get("b")).toBeUndefined();
+    expect(m.get("a")).toBe("1");
+    t = 2000;
+    expect(m.get("a")).toBeUndefined();
+    expect(hashTexto("x", "y")).not.toBe(hashTexto("xy"));
   });
 
   it("disjuntor tira do ar quem falhou e respeita o Retry-After", () => {
