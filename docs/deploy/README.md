@@ -105,7 +105,8 @@ As tabelas não precisam ser criadas à mão: o primeiro deploy aplica todas as 
 1. Cloudflare Workers AI: já vem ligado no próprio Worker (binding `AI` no `wrangler.jsonc`), sem token. Ele serve para texto, leitura de fotos e PDFs e áudio. O token `CLOUDFLARE_AI_TOKEN` do passo 5 (item 7) virou opcional.
 2. Groq (reserva grátis): em console.groq.com → **API Keys → Create API Key** → Segredo do GitHub `GROQ_API_KEY`. Não cadastre cartão: sem cartão, o Groq nunca cobra.
 3. Opcional, Variáveis do GitHub: `CLOUDFLARE_AI_DAILY_LIMIT` (padrão 150), `CLOUDFLARE_AI_MODEL` (padrão `@cf/meta/llama-4-scout-17b-16e-instruct`), `GROQ_MODEL` e `GROQ_VISION_MODEL` (padrão `meta-llama/llama-4-scout-17b-16e-instruct`).
-4. Opcional e pago: para usar o Claude quando as cotas grátis acabarem, cadastre `ANTHROPIC_API_KEY`, defina um limite de gasto em console.anthropic.com e crie a Variável `LEBRE_CLAUDE_FALLBACK` = `true`. Sem isso, a Anthropic nunca é chamada.
+4. Opcional e grátis, para aguentar muito mais perguntas (Rota da Lebre, `src/lib/tipe/lebre-rota.ts`): `GEMINI_API_KEY` (aistudio.google.com → Get API key, sem ativar faturamento), `MISTRAL_API_KEY` (console.mistral.ai, plano Experiment grátis), `NVIDIA_API_KEY` (build.nvidia.com), `OPENROUTER_API_KEY` (openrouter.ai, só modelos `:free`). Os planos grátis deles podem usar o conteúdo para treinar modelos, então a Lebre só manda para eles pedidos SEM dado pessoal (cardápio, traduções, marketing). Conversas de WhatsApp, Central, painel e clientes ficam no Workers AI e no Groq. Variável `GROQ_EXTRA_MODELS` (padrão `openai/gpt-oss-120b,openai/gpt-oss-20b`): cada modelo do Groq tem cota própria.
+5. Opcional e pago: para usar o Claude quando as cotas grátis acabarem, cadastre `ANTHROPIC_API_KEY`, defina um limite de gasto em console.anthropic.com e crie a Variável `LEBRE_CLAUDE_FALLBACK` = `true`. Sem isso, a Anthropic nunca é chamada.
 
 ### 4. Resend (e-mails)
 

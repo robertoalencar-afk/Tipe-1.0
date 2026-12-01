@@ -193,7 +193,19 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
           GROQ_VISION_MODEL: ${{ vars.GROQ_VISION_MODEL }}
+          GROQ_EXTRA_MODELS: ${{ vars.GROQ_EXTRA_MODELS }}
           LEBRE_CLAUDE_FALLBACK: ${{ vars.LEBRE_CLAUDE_FALLBACK }}
+          # Reservas grátis opcionais da Lebre. Gemini, Mistral, NVIDIA e OpenRouter grátis só recebem
+          # pedidos sem dado pessoal (cardápio, traduções, marketing); ver lebre-rota.ts.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_FAST_MODEL: ${{ vars.GEMINI_FAST_MODEL }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          MISTRAL_MODEL: ${{ vars.MISTRAL_MODEL }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          NVIDIA_MODEL: ${{ vars.NVIDIA_MODEL }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
           # WhatsApp (Meta Cloud API). Sem eles, o Tipe Reserva manda só e-mail.
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
           WHATSAPP_PHONE_NUMBER_ID: ${{ secrets.WHATSAPP_PHONE_NUMBER_ID }}

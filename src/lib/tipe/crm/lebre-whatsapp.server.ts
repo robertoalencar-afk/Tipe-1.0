@@ -259,6 +259,7 @@ export async function atenderComLebre(db: Db, conv: Conversa, texto: string, ago
         question: `Conversa até agora:\n${historicoTexto(turnos)}\n\nResponda à última mensagem do cliente.`,
         maxTokens: 700,
         tarefa: "esperta",
+        esperaMaxMs: 12_000,
       });
       const d = lerDecisao(bruto, ficha);
       resposta = d.resposta;
