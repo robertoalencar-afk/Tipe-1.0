@@ -18,7 +18,7 @@ import {
   Target,
   UserRound,
 } from "lucide-react";
-import { TipeSymbol } from "@/components/tipe/Logo";
+import { SimboloTipe } from "@/components/tipe/site/marca/SimboloTipe";
 import { FounderMfaGate } from "@/components/tipe/FounderMfaGate";
 import { AvisosCelular } from "@/components/tipe/AvisosCelular";
 import { Shell, type GrupoNav, type AcaoBusca } from "@/components/tipe/painel/Shell";
@@ -173,7 +173,7 @@ function Central() {
       }
       contexto={
         <span className="flex items-center gap-2.5">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white p-1"><TipeSymbol className="size-7" /></span>
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white p-1.5 ring-1 ring-border"><SimboloTipe className="size-6" /></span>
           <span className="min-w-0 leading-tight">
             <span className="block truncate text-sm font-semibold text-foreground">Tipe</span>
             <span className="block truncate text-[11px] text-muted-foreground">{interno ? "Equipe interna" : "Área do fundador"} · tipe.digital</span>

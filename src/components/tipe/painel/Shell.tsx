@@ -652,7 +652,7 @@ export function Shell({
           >
             <div>
               <TipeLogo variant={gestao ? "dark" : "light"} className="h-7" />
-              <p className="mt-1 text-[11px] text-white/55">{ambiente}</p>
+              <p className={cn("mt-1 text-[11px]", gestao ? "text-muted-foreground" : "text-white/55")}>{ambiente}</p>
             </div>
             <button
               type="button"
