@@ -12,6 +12,7 @@ import {
   foneLegivel,
   linkWhatsapp,
   mensagem,
+  emailsDoHtml,
   poloDe,
   processarOsm,
   type ElementoOsm,
@@ -186,7 +187,8 @@ describe("cadência", () => {
   it("sem resposta avança para o próximo passo no dia certo", () => {
     const r = aposToque(1, "sem_resposta", agora);
     expect(r).toMatchObject({ status: "em_contato", cadence_step: 1 });
-    expect(r.next_touch_at).toBe("2026-11-26T12:00:00.000Z");
+    expect(r.next_touch_at).toBe("2026-11-28T12:00:00.000Z");
+    expect(aposToque(4, "sem_resposta", agora).status).toBe("descartado");
     expect(aposToque(5, "sem_resposta", agora).status).toBe("descartado");
   });
   it("opt-out e sem interesse encerram; resposta vira prioridade", () => {
@@ -210,7 +212,7 @@ describe("cadência", () => {
     );
   });
   it("mensagens escritas trazem a saída (LGPD)", () => {
-    for (const passo of [1, 3, 4])
+    for (const passo of [1, 2, 4])
       expect(mensagem(passo, { name: "Bar X", category: "bar", neighborhood: null })).toContain(
         "responder SAIR",
       );
@@ -237,5 +239,18 @@ describe("consultaOverpass", () => {
     expect(q).toContain('area["ISO3166-2"="BR-CE"]');
     expect(q).toContain('["name"="Fortaleza"]');
     expect(q).toContain("restaurant|bar");
+  });
+});
+
+describe("emailsDoHtml", () => {
+  it("acha o e-mail de contato, prefere o do domínio e ignora lixo", () => {
+    const html = `<a href="mailto:Reservas@CasaX.com.br">fale</a> contato@gmail.com
+      img@2x.png noreply@casax.com.br suporte@sentry.io contato&#64;casax.com.br`;
+    expect(emailsDoHtml(html, "https://www.casax.com.br")).toEqual([
+      "reservas@casax.com.br",
+      "contato@casax.com.br",
+      "contato@gmail.com",
+    ]);
+    expect(emailsDoHtml("nada aqui", "casax.com.br")).toEqual([]);
   });
 });

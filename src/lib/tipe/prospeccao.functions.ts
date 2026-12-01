@@ -8,7 +8,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { aposToque, canalDoPasso, CATEGORIAS, RESULTADOS, type Resultado } from "./prospeccao";
+import { aposToque, CADENCIA, canalDoPasso, CATEGORIAS, RESULTADOS, type Resultado } from "./prospeccao";
 
 type Ctx = { supabase: any; userId: string; claims?: any };
 async function db(ctx: Ctx) {
@@ -101,7 +101,7 @@ export const registrarToque = createServerFn({ method: "POST" })
     if (p.status === "opt_out") throw new Error("Este restaurante pediu para não ser contatado.");
     if (p.status === "convertido") throw new Error("Já virou lead: continue pelo funil.");
     const passo = Math.min(
-      5,
+      CADENCIA.length,
       p.status === "respondeu" ? Math.max(1, p.cadence_step) : p.cadence_step + 1,
     );
     const canal = data.canal ?? canalDoPasso(passo, p);

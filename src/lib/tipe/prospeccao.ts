@@ -337,37 +337,34 @@ export const CANAIS: Record<Canal, string> = {
   visita: "Visita",
 };
 
-/** 5 toques em 14 dias. `dia` conta a partir do primeiro toque. */
+/**
+ * Cadência leve (aprovada pelo Roberto em 01/12/2026): conteúdo útil primeiro, venda depois.
+ * 4 toques em 10 dias; `dia` conta a partir do primeiro toque. Quem responde sai da cadência.
+ */
 export const CADENCIA: { passo: number; dia: number; canal: Canal; objetivo: string }[] = [
   {
     passo: 1,
     dia: 0,
     canal: "whatsapp",
-    objetivo: "Apresentar a Tipe e pedir 15 min com o dono ou gerente",
+    objetivo: "Oferecer o guia gratuito \"5 jeitos de girar mais mesas\" e pedir licença para enviar",
   },
   {
     passo: 2,
-    dia: 2,
-    canal: "ligacao",
-    objetivo: "Achar o decisor e confirmar se usam maquininha na mesa",
-  },
-  {
-    passo: 3,
-    dia: 5,
-    canal: "instagram",
+    dia: 4,
+    canal: "whatsapp",
     objetivo: "Mostrar o simulador da conta na mesa (tipe.digital/simulador)",
   },
   {
-    passo: 4,
-    dia: 9,
-    canal: "whatsapp",
-    objetivo: "Prova: giro de mesa e gorjeta do garçom; convidar para demonstração",
+    passo: 3,
+    dia: 7,
+    canal: "instagram",
+    objetivo: "Seguir o perfil e curtir um post recente (sem mandar DM)",
   },
   {
-    passo: 5,
-    dia: 14,
-    canal: "visita",
-    objetivo: "Último toque: visita no fim da tarde ou mensagem de encerramento",
+    passo: 4,
+    dia: 10,
+    canal: "whatsapp",
+    objetivo: "Encerrar com gentileza, deixando a porta aberta",
   },
 ];
 
@@ -429,6 +426,8 @@ export function aposToque(
 const primeiroNome = (s: string) => s.split(/\s+/)[0] ?? s;
 const SAIDA = "Se preferir não receber mensagens da Tipe, é só responder SAIR.";
 
+export const GUIA_URL = "tipe.digital/guia/girar-mesas";
+
 /** Rascunho do toque. A pessoa revisa e envia; nada sai automaticamente. */
 export function mensagem(
   passo: number,
@@ -439,16 +438,19 @@ export function mensagem(
   const quem = primeiroNome(remetente);
   switch (passo) {
     case 1:
-      return `Olá, equipe do ${nome}! Aqui é ${quem}, da Tipe, de Fortaleza. Ajudamos restaurantes a receber a conta pelo QR Code na mesa: o cliente divide, paga por Pix e deixa gorjeta para o garçom, sem esperar a maquininha. Posso falar 15 minutos com quem cuida do salão? ${SAIDA}`;
+      return `Oi, pessoal do ${nome}! Sou o ${quem}, da Tipe, aqui de Fortaleza. Juntei 5 jeitos de girar mais mesas no fim de semana sem contratar ninguém. Posso mandar por aqui? ${SAIDA}`;
     case 2:
-      return `Roteiro da ligação: "Oi, aqui é ${quem}, da Tipe. Quem decide sobre pagamento e atendimento no ${nome}?" Perguntas: quantas mesas, se a conta trava no fim do jantar, qual maquininha e PDV usam. Fechar com convite para demonstração de 15 minutos.`;
+      return `Como prometido: o mais rápido é deixar o cliente pagar sozinho pela mesa. Veja como fica em 1 minuto: tipe.digital/simulador ${SAIDA}`;
     case 3:
-      return `Oi, ${nome}! Fiz um simulador de como fica a conta na mesa com a Tipe: tipe.digital/simulador. O cliente escaneia, escolhe os itens dele e paga em segundos. Vale 2 minutos para ver. ${SAIDA}`;
-    case 4:
-      return `${nome}, uma última ideia: quando o cliente paga sozinho pelo celular, a mesa libera mais rápido e a gorjeta vai direto para o garçom. Topa uma demonstração de 15 minutos esta semana, aí no restaurante ou por vídeo? ${SAIDA}`;
+      return `Ação no Instagram: siga o perfil do ${nome} e curta um post recente. Não mande DM nesta etapa.`;
     default:
-      return `Pessoal do ${nome}, não quero insistir. Se em algum momento fizer sentido agilizar a conta na mesa, a Tipe está por aqui: tipe.digital. Agradecemos a atenção!`;
+      return `Não vou insistir. Se agilizar a conta entrar nos planos, é só chamar. Sucesso aí no ${nome}! ${SAIDA}`;
   }
+}
+
+/** Resposta para quem aceitou receber o guia (fica pronta na ficha de quem respondeu). */
+export function mensagemGuia(p: Pick<Prospect, "name">): string {
+  return `Que bom! Aqui está o guia, leitura de 3 minutos: ${GUIA_URL} Se quiser conversar sobre o ${p.name}, é só me chamar por aqui.`;
 }
 
 export const linkWhatsapp = (e164: string, texto: string) =>
@@ -480,4 +482,32 @@ export function filaDoDia<T extends ProspectFila>(lista: T[], agora: Date, novos
     .sort((a, b) => b.score - a.score)
     .slice(0, novosPorDia);
   return [...respondeu, ...devidos, ...novos];
+}
+
+// ---------------- E-mail público no site do restaurante ----------------
+
+const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi;
+const EMAIL_LIXO =
+  /(example|exemplo|seudominio|dominio\.com|sentry|wixpress|wix\.com|godaddy|cloudflare|\.(png|jpe?g|gif|webp|svg|css|js)$|^(no-?reply|nao-?responda|privacy|privacidade|lgpd|dpo|abuse|postmaster|webmaster)@)/i;
+
+/**
+ * E-mails de contato publicados no próprio site do restaurante (texto e links mailto).
+ * Só dado público da empresa; o do mesmo domínio do site vem primeiro.
+ */
+export function emailsDoHtml(html: string, site: string): string[] {
+  const texto = html.replace(/&#64;|&commat;|\[at\]|\(at\)/gi, "@");
+  const achados = new Set<string>();
+  for (const m of texto.matchAll(EMAIL_RE)) {
+    const e = m[0].toLowerCase().replace(/^mailto:/, "").replace(/\.+$/, "");
+    if (e.length <= 120 && !EMAIL_LIXO.test(e)) achados.add(e);
+  }
+  let dominio = "";
+  try {
+    dominio = new URL(site.startsWith("http") ? site : `https://${site}`).hostname.replace(/^www\./, "");
+  } catch {
+    /* site inválido: sem preferência de domínio */
+  }
+  return [...achados].sort(
+    (a, b) => Number(!!dominio && b.endsWith(`@${dominio}`)) - Number(!!dominio && a.endsWith(`@${dominio}`)),
+  );
 }

@@ -9,12 +9,21 @@ existente (o gatilho `crm_on_lead_created` cria oportunidade + tarefa).
 1. **Coleta** (`scripts/prospeccao/coletar-osm.ts`, workflow *Prospecção de restaurantes*): consulta o
    OpenStreetMap (Overpass) pelo município, normaliza telefone/site/Instagram, remove duplicados,
    pontua e grava em `crm_prospects`. Reexecutar atualiza dados e score, mas nunca mexe em status,
-   cadência ou histórico. Toda segunda às 6h (Fortaleza) roda sozinha; outras cidades pelo disparo manual.
+   cadência ou histórico. Toda segunda às 6h (Fortaleza) roda sozinha para Fortaleza, Caucaia, Eusébio, Aquiraz e Maracanaú; outras cidades pelo disparo manual.
 2. **Fila do dia**: quem respondeu, os toques vencidos da cadência e os 20 melhores novos (ritmo sustentável).
-3. **Cadência** (5 toques em 14 dias): D0 WhatsApp, D2 ligação, D5 Instagram (simulador), D9 WhatsApp
-   (prova + convite), D14 visita ou encerramento. Sem telefone, o canal cai para Instagram, e-mail ou visita.
-   A tela abre o WhatsApp com o rascunho; a pessoa revisa, envia e registra o resultado.
-4. **Conversão**: "Interessado" pede nome, cargo e e-mail do contato e cria o lead no funil.
+3. **Cadência leve** (aprovada em 01/12/2026, conteúdo útil antes da venda): D0 WhatsApp oferecendo o guia
+   gratuito `/guia/girar-mesas`, D4 WhatsApp com o simulador, D7 Instagram (seguir e curtir, sem DM), D10
+   WhatsApp de encerramento. Quem responde recebe pronto o link do guia. Sem telefone, o canal cai para
+   Instagram, e-mail ou visita. WhatsApp frio nunca sai automático (regra da Meta): a tela abre o WhatsApp
+   com o rascunho, a pessoa envia e registra o resultado.
+4. **E-mail automático**: nos dias úteis às 9h10 (Fortaleza) o `tipe-cron` chama
+   `/api/public/prospeccao/email-diario`, que manda o lote do dia (D0/D3/D8, até `PROSPECCAO_EMAIL_LIMITE_DIA`,
+   padrão 30). Quem responde o e-mail sai da sequência e vai para o topo da fila; "SAIR" vira opt-out.
+   Desliga com `PROSPECCAO_EMAIL_AUTO=0`.
+5. **Mais e-mails**: depois da coleta, `scripts/prospeccao/emails-sites.ts` lê a página inicial e a de contato
+   do site de cada restaurante (respeita robots.txt) e grava o e-mail público que achar.
+6. **Relatório diário** (workflow *Relatório do comercial*, 7h40): só contagens, sem dados pessoais.
+7. **Conversão**: "Interessado" pede nome, cargo e e-mail do contato e cria o lead no funil.
 
 ## Score (0 a 100) e faixas
 
