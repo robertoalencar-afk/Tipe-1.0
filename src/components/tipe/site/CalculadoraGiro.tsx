@@ -548,7 +548,7 @@ export function CalculadoraGiro() {
                         passo={1}
                         ajuda={
                           SHOW_PLAN_PRICES && e.mesas <= 40
-                            ? `Valor inicial: plano ${custoPlanoPorMesas(e.mesas).nome}, que comporta ${numero(e.mesas)} mesas, pela tabela de planos da Tipe. A implantação é única (R$ 200 no Essencial e Profissional; grátis a partir do Premium) e não entra neste cálculo mensal. Edite se quiser.`
+                            ? `Valor inicial: plano ${custoPlanoPorMesas(e.mesas).nome}, que comporta ${numero(e.mesas)} mesas, pela tabela de planos da Tipe. A implantação está grátis por tempo limitado. Edite se quiser.`
                             : "Acima de 40 mesas, o plano Personalizado é sob consulta. Informe o valor mensal da proposta para calcular o resultado líquido."
                         }
                       />

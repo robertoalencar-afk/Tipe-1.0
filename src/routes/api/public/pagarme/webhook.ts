@@ -27,6 +27,13 @@ export const Route = createFileRoute("/api/public/pagarme/webhook")({
         if (isPaymentEvent(type)) {
           const orderId = findOrderId(body.data);
           if (!orderId) return new Response("ok");
+          // Pagamento do plano (contratação com Pix ou carteira): reconsulta e confirma.
+          const { data: plano } = await supabaseAdmin.from("plan_payments" as never).select("id").eq("provider_order_id" as never, orderId as never).maybeSingle();
+          if (plano) {
+            const { conferirPedidoDoPlano } = await import("@/lib/tipe/plano-pagamento.server");
+            await conferirPedidoDoPlano(orderId);
+            return new Response("ok");
+          }
           // Conta da TIPE: só gorjetas extras. Contas de mesa chegam pelo webhook do restaurante.
           const pay = await findPaymentByOrder(supabaseAdmin, orderId);
           if (!pay || pay.payment_target !== "tipe") return new Response("ok");

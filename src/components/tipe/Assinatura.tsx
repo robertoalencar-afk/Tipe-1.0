@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { Link } from "@tanstack/react-router";
 import { Check, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { CardFields } from "@/components/tipe/CardFields";
@@ -290,6 +291,22 @@ export function Assinatura({ slug }: { slug: string }) {
               Consulte as condições de contratação com a equipe Tipe.
             </p>
           )}
+        </Panel>
+      )}
+
+      {precisaCartao && s.plan !== "personalizado" && (
+        <Panel
+          title="Pagar com Pix"
+          description="Paga o mês na hora, sem cartão. O painel libera assim que o Pix cair."
+        >
+          <Button asChild variant="outline" className="w-full">
+            <Link
+              to="/cadastro"
+              search={{ pagar: slug, plano: s.plan as "essencial" | "profissional" | "premium" }}
+            >
+              Pagar com Pix, Google Pay ou Apple Pay
+            </Link>
+          </Button>
         </Panel>
       )}
 

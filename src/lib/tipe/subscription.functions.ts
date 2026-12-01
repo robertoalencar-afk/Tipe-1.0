@@ -25,6 +25,13 @@ export const signupRestaurant = createServerFn({ method: "POST" })
       for (const k of ["Já existe", "Escolha outro", "Quantidade de mesas", "Limite de restaurantes", "Plano inválido", "CNPJ", "endereço completo"]) if (m.includes(k)) throw new Error(m);
       throw new Error("Não foi possível cadastrar o restaurante");
     }
+    // Sem teste grátis (decisão de 01/12/2026): com o Pagar.me ligado, a conta nasce aguardando o
+    // primeiro pagamento e só libera quando ele é confirmado. Sem as chaves, segue o teste do banco.
+    if (process.env["PAGARME_SECRET_KEY"]) {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: r } = await supabaseAdmin.from("restaurants").select("id").eq("slug", slug as unknown as string).maybeSingle();
+      if (r) await supabaseAdmin.from("restaurant_subscriptions").update({ trial_ends_at: new Date().toISOString() }).eq("restaurant_id", r.id).eq("status", "trialing");
+    }
     return { slug: slug as unknown as string };
   });
 

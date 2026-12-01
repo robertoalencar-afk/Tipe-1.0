@@ -104,8 +104,8 @@ export function accessNotice(a: Access, now = Date.now()): AccessCopy | null {
     case "teste_encerrado":
       return {
         tone: "error",
-        title: "Seu teste grátis terminou",
-        text: "Ative a assinatura para voltar a abrir mesas e pedidos. Mesas já abertas podem ser pagas normalmente.",
+        title: "Falta ativar a assinatura",
+        text: "Pague o mês com Pix ou cartão para abrir mesas e pedidos. Mesas já abertas podem ser pagas normalmente.",
       };
     case "suspensa":
       return {
