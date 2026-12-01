@@ -20,5 +20,8 @@ export const COMPANY = {
   tradeName: "TIPE",
   cnpj: "69.486.521/0001-05",
   city: "Fortaleza, CE",
+  email: "contato@tipe.digital",
+  /** Atendimento humano (Termos para Parceiros, cap. suporte). */
+  horario: "das 8h às 18h, horário de Fortaleza",
   forum: "Comarca de Fortaleza, Ceará",
 } as const;

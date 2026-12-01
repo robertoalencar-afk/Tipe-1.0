@@ -1,7 +1,18 @@
 import { trackCta } from "@/lib/tipe/tracking";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, Instagram, Menu, MessageCircle, X } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Copy,
+  ChevronDown,
+  Instagram,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  X,
+} from "lucide-react";
 import logo from "@/assets/marca/tipe-logo.svg";
 import logoBranco from "@/assets/marca/tipe-logo-branco.svg";
 import { Focinho, SetaFios } from "@/components/tipe/site/Bigode";
@@ -359,7 +370,6 @@ export function LandingHeader() {
           </div>
         )}
       </header>
-
     </>
   );
 }
@@ -386,8 +396,20 @@ export function LandingFooter() {
     "font-display text-[0.78rem] font-medium uppercase tracking-[0.14em] text-[#0FC9BD]";
   const a =
     "rodape-link inline-flex min-h-9 items-center text-[0.97rem] text-white/75 transition-colors duration-300 hover:text-white focus-visible:text-white";
+  const icone =
+    "flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors duration-300 hover:border-[#0FC9BD] hover:text-[#0FC9BD]";
   const zap = whatsappLink(WHATSAPP_SITE_MESSAGE);
   const palco = usePalcoFocinho();
+  const [copiado, setCopiado] = useState(false);
+  const copiarEmail = () => {
+    navigator.clipboard
+      ?.writeText(COMPANY.email)
+      .then(() => {
+        setCopiado(true);
+        window.setTimeout(() => setCopiado(false), 2200);
+      })
+      .catch(() => {});
+  };
   return (
     <footer data-tema="escuro" className="rodape relative isolate bg-[#021E34] text-white">
       <section
@@ -432,154 +454,255 @@ export function LandingFooter() {
       </section>
 
       <div className="container-page pt-14 sm:pt-20">
-        <nav
-          aria-label="Rodapé"
-          className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-x-10"
-        >
-          <div>
-            <p className={grupo}>Produtos</p>
-            <ul className="mt-4 space-y-0.5">
-              {PRODUTOS.map((p) => (
-                <li key={p.slug}>
-                  <a href={CAMINHO_PRODUTO[p.slug]} className={a}>
-                    {p.nome}
-                    {seloDoProduto(p, lancamento) && (
-                      <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-white/70">
-                        {seloDoProduto(p, lancamento)}
-                      </span>
-                    )}
-                  </a>
-                </li>
-              ))}
-              <li>
-                <Link to="/simulador" className={a}>
-                  Simulador
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className={grupo}>Empresa</p>
-            <ul className="mt-4 space-y-0.5">
-              <li>
-                <a href="/integracoes" className={a}>
-                  Integrações
-                </a>
-              </li>
-              <li>
-                <a href="/precos" className={a}>
-                  Planos
-                </a>
-              </li>
-              <li>
-                <a href="/solicitar-demonstracao" className={a}>
-                  Demonstração
-                </a>
-              </li>
-              <li>
-                <a href="/restaurante-fundador" className={a}>
-                  Restaurante Fundador
-                </a>
-              </li>
-              <li>
-                <a href="/ajuda" className={a}>
-                  Central de ajuda
-                </a>
-              </li>
-              <li>
-                <Link to="/entrar" className={a}>
-                  Entrar
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className={grupo}>Legal</p>
-            <ul className="mt-4 space-y-0.5">
-              <li>
-                <Link to="/legal/$livro" params={{ livro: "termos-de-uso" }} className={a}>
-                  Termos de Uso
-                </Link>
-              </li>
-              <li>
-                <Link to="/legal/$livro" params={{ livro: "privacidade" }} className={a}>
-                  Privacidade
-                </Link>
-              </li>
-              <li>
-                <Link to="/legal/$livro" params={{ livro: "cookies" }} className={a}>
-                  Cookies
-                </Link>
-              </li>
-              <li>
-                <Link to="/legal/$livro" params={{ livro: "parceiros" }} className={a}>
-                  Termos para Parceiros
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/legal/$livro"
-                  params={{ livro: "seus-direitos" }}
-                  hash="solicitacao"
-                  className={a}
-                >
-                  Seus direitos (LGPD)
-                </Link>
-              </li>
-              <li>
-                <PrivacyPreferences triggerClassName={cn(a, "text-left")} />
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className={grupo}>Contato</p>
-            <ul className="mt-4 space-y-0.5">
-              <li>
-                <a href={zap} target="_blank" rel="noopener noreferrer" className={cn(a, "gap-2")}>
-                  <MessageCircle aria-hidden className="h-4 w-4 shrink-0" />
-                  <span>
-                    <span className="sr-only">WhatsApp </span>
-                    {telefoneWhatsapp()}
-                  </span>
-                </a>
-              </li>
-              <li>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="min-w-0 lg:col-span-4 lg:pr-6">
+            <LogoTipe tom="escuro" titulo="Tipe" className="block h-auto w-28" />
+            <p className="mt-5 max-w-[34ch] text-[0.97rem] leading-relaxed text-white/70">
+              Pagamento na mesa, pedidos, cozinha e gestão numa plataforma só, para restaurantes,
+              bares e cafeterias.
+            </p>
+            <div className="rodape-contato relative mt-8 min-w-0 overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-7">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[#0FC9BD]/20 blur-3xl"
+              />
+              <p className={grupo}>Fale com a gente</p>
+              <a
+                href={`mailto:${COMPANY.email}`}
+                className="rodape-link relative mt-3 inline-flex min-h-11 items-center break-all font-display text-[clamp(1.35rem,1.2rem+0.6vw,1.65rem)] tracking-[-0.025em] text-white hover:text-[#0FC9BD] focus-visible:text-[#0FC9BD]"
+              >
+                {COMPANY.email}
+              </a>
+              <p className="relative mt-1 text-[0.86rem] leading-relaxed text-white/55">
+                Atendimento humano {COMPANY.horario}.
+              </p>
+              <div className="relative mt-6 grid grid-cols-[minmax(0,1fr)_2.75rem] items-center gap-2">
                 <a
-                  href="https://instagram.com/tipe.digital"
+                  href={`mailto:${COMPANY.email}`}
+                  className="col-span-2 inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0FC9BD] px-3 text-[0.92rem] font-medium text-[#021E34] transition-colors duration-300 hover:bg-[#3dd8ce]"
+                >
+                  <Mail aria-hidden className="h-4 w-4" />
+                  Enviar e-mail
+                </a>
+                <a
+                  href={zap}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(a, "gap-2")}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/20 px-3 text-[0.92rem] font-medium text-white transition-colors duration-300 hover:border-[#0FC9BD] hover:text-[#0FC9BD]"
                 >
-                  <Instagram aria-hidden className="h-4 w-4 shrink-0" />
-                  <span>
-                    <span className="sr-only">Instagram </span>@tipe.digital
-                  </span>
+                  <MessageCircle aria-hidden className="h-4 w-4" />
+                  WhatsApp
                 </a>
-              </li>
-              <li className="flex min-h-9 items-center text-[0.97rem] text-white/60">
-                {COMPANY.city}
-              </li>
-            </ul>
+                <button
+                  type="button"
+                  onClick={copiarEmail}
+                  aria-label={copiado ? "E-mail copiado" : "Copiar e-mail"}
+                  title={copiado ? "Copiado" : "Copiar e-mail"}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors duration-300 hover:border-[#0FC9BD] hover:text-[#0FC9BD]"
+                >
+                  {copiado ? (
+                    <Check aria-hidden className="h-4 w-4 text-[#0FC9BD]" />
+                  ) : (
+                    <Copy aria-hidden className="h-4 w-4" />
+                  )}
+                </button>
+                <span role="status" className="sr-only">
+                  {copiado ? "E-mail copiado" : ""}
+                </span>
+              </div>
+            </div>
           </div>
-        </nav>
+
+          <nav
+            aria-label="Rodapé"
+            className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-x-8 lg:col-span-8"
+          >
+            <div>
+              <p className={grupo}>Produtos</p>
+              <ul className="mt-4 space-y-0.5">
+                {PRODUTOS.map((p) => (
+                  <li key={p.slug}>
+                    <a href={CAMINHO_PRODUTO[p.slug]} className={a}>
+                      {p.nome}
+                      {seloDoProduto(p, lancamento) && (
+                        <span className="ml-2 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-white/70">
+                          {seloDoProduto(p, lancamento)}
+                        </span>
+                      )}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <Link to="/simulador" className={a}>
+                    Simulador
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p className={grupo}>Empresa</p>
+              <ul className="mt-4 space-y-0.5">
+                <li>
+                  <a href="/integracoes" className={a}>
+                    Integrações
+                  </a>
+                </li>
+                <li>
+                  <a href="/precos" className={a}>
+                    Planos
+                  </a>
+                </li>
+                <li>
+                  <a href="/solicitar-demonstracao" className={a}>
+                    Demonstração
+                  </a>
+                </li>
+                <li>
+                  <a href="/restaurante-fundador" className={a}>
+                    Restaurante Fundador
+                  </a>
+                </li>
+                <li>
+                  <a href="/ajuda" className={a}>
+                    Central de ajuda
+                  </a>
+                </li>
+                <li>
+                  <Link to="/entrar" className={a}>
+                    Entrar
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p className={grupo}>Legal</p>
+              <ul className="mt-4 space-y-0.5">
+                <li>
+                  <Link to="/legal/$livro" params={{ livro: "termos-de-uso" }} className={a}>
+                    Termos de Uso
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/legal/$livro" params={{ livro: "privacidade" }} className={a}>
+                    Privacidade
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/legal/$livro" params={{ livro: "cookies" }} className={a}>
+                    Cookies
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/legal/$livro" params={{ livro: "parceiros" }} className={a}>
+                    Termos para Parceiros
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/legal/$livro"
+                    params={{ livro: "seus-direitos" }}
+                    hash="solicitacao"
+                    className={a}
+                  >
+                    Seus direitos (LGPD)
+                  </Link>
+                </li>
+                <li>
+                  <PrivacyPreferences triggerClassName={cn(a, "text-left")} />
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p className={grupo}>Contato</p>
+              <ul className="mt-4 space-y-0.5">
+                <li>
+                  <a href={`mailto:${COMPANY.email}`} className={cn(a, "gap-2")}>
+                    <Mail aria-hidden className="h-4 w-4 shrink-0" />
+                    <span>
+                      <span className="sr-only">E-mail </span>
+                      {COMPANY.email}
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={zap}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(a, "gap-2")}
+                  >
+                    <MessageCircle aria-hidden className="h-4 w-4 shrink-0" />
+                    <span>
+                      <span className="sr-only">WhatsApp </span>
+                      {telefoneWhatsapp()}
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://instagram.com/tipe.digital"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(a, "gap-2")}
+                  >
+                    <Instagram aria-hidden className="h-4 w-4 shrink-0" />
+                    <span>
+                      <span className="sr-only">Instagram </span>@tipe.digital
+                    </span>
+                  </a>
+                </li>
+                <li className="flex min-h-9 items-center gap-2 text-[0.97rem] text-white/60">
+                  <MapPin aria-hidden className="h-4 w-4 shrink-0" />
+                  {COMPANY.city}
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
       </div>
 
       <div className="container-page">
-        <div className="mt-14 flex flex-col gap-5 border-t border-white/12 py-7 text-xs leading-relaxed text-white/60 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <LogoTipe tom="escuro" titulo="Tipe" className="block h-auto w-24 shrink-0" />
-            <p>
-              © {new Date().getFullYear()} {COMPANY.legalName} · CNPJ {COMPANY.cnpj} ·{" "}
-              {COMPANY.city}
-            </p>
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/12 py-7 text-xs leading-relaxed text-white/55 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[70ch]">
+            © {new Date().getFullYear()} {COMPANY.legalName}
+            <span aria-hidden className="hidden sm:inline">
+              {" "}
+              ·{" "}
+            </span>
+            <br className="sm:hidden" />
+            CNPJ {COMPANY.cnpj} · {COMPANY.city}
+          </p>
+          <div className="flex items-center gap-2">
+            <a
+              href="https://instagram.com/tipe.digital"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram da Tipe"
+              title="Instagram"
+              className={icone}
+            >
+              <Instagram aria-hidden className="h-4 w-4" />
+            </a>
+            <a
+              href={zap}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp da Tipe"
+              title="WhatsApp"
+              className={icone}
+            >
+              <MessageCircle aria-hidden className="h-4 w-4" />
+            </a>
+            <a
+              href="#top"
+              className="ml-2 inline-flex min-h-11 items-center gap-2 text-white/70 hover:text-white"
+            >
+              Voltar ao topo
+              <span className={icone}>
+                <ArrowRight aria-hidden className="h-3.5 w-3.5 -rotate-90" />
+              </span>
+            </a>
           </div>
-          <a
-            href="#top"
-            className="inline-flex min-h-9 items-center gap-1.5 self-start text-white/70 hover:text-white sm:self-auto"
-          >
-            Voltar ao topo
-            <ArrowRight aria-hidden className="h-3.5 w-3.5 -rotate-90" />
-          </a>
         </div>
       </div>
     </footer>
