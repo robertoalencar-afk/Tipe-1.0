@@ -102,6 +102,7 @@ import { Route as CrmContatosIdRouteImport } from './routes/crm.contatos.$id'
 import { Route as LegalVersoesArquivoRouteImport } from './routes/legal.versoes_.$arquivo'
 import { Route as MesaRestauranteMesaRouteImport } from './routes/mesa.$restaurante.$mesa'
 import { Route as ApiInternalFiscalProcessRouteImport } from './routes/api/internal/fiscal.process'
+import { Route as ApiPublicInstagramPublicarRouteImport } from './routes/api/public/instagram.publicar'
 import { Route as ApiPublicMenuReviewRouteImport } from './routes/api/public/menu.review'
 import { Route as ApiPublicPagarmeWebhookRouteImport } from './routes/api/public/pagarme/webhook'
 import { Route as ApiPublicPaymentsReconcileRouteImport } from './routes/api/public/payments.reconcile'
@@ -580,6 +581,12 @@ const ApiInternalFiscalProcessRoute =
     path: '/api/internal/fiscal/process',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicInstagramPublicarRoute =
+  ApiPublicInstagramPublicarRouteImport.update({
+    id: '/api/public/instagram/publicar',
+    path: '/api/public/instagram/publicar',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicMenuReviewRoute = ApiPublicMenuReviewRouteImport.update({
   id: '/api/public/menu/review',
   path: '/api/public/menu/review',
@@ -734,6 +741,7 @@ export interface FileRoutesByFullPath {
   '/crm/contas/': typeof CrmContasIndexRoute
   '/crm/contatos/': typeof CrmContatosIndexRoute
   '/api/internal/fiscal/process': typeof ApiInternalFiscalProcessRoute
+  '/api/public/instagram/publicar': typeof ApiPublicInstagramPublicarRoute
   '/api/public/menu/review': typeof ApiPublicMenuReviewRoute
   '/api/public/pagarme/webhook': typeof ApiPublicPagarmeWebhookRoute
   '/api/public/payments/reconcile': typeof ApiPublicPaymentsReconcileRoute
@@ -838,6 +846,7 @@ export interface FileRoutesByTo {
   '/crm/contas': typeof CrmContasIndexRoute
   '/crm/contatos': typeof CrmContatosIndexRoute
   '/api/internal/fiscal/process': typeof ApiInternalFiscalProcessRoute
+  '/api/public/instagram/publicar': typeof ApiPublicInstagramPublicarRoute
   '/api/public/menu/review': typeof ApiPublicMenuReviewRoute
   '/api/public/pagarme/webhook': typeof ApiPublicPagarmeWebhookRoute
   '/api/public/payments/reconcile': typeof ApiPublicPaymentsReconcileRoute
@@ -945,6 +954,7 @@ export interface FileRoutesById {
   '/crm/contas/': typeof CrmContasIndexRoute
   '/crm/contatos/': typeof CrmContatosIndexRoute
   '/api/internal/fiscal/process': typeof ApiInternalFiscalProcessRoute
+  '/api/public/instagram/publicar': typeof ApiPublicInstagramPublicarRoute
   '/api/public/menu/review': typeof ApiPublicMenuReviewRoute
   '/api/public/pagarme/webhook': typeof ApiPublicPagarmeWebhookRoute
   '/api/public/payments/reconcile': typeof ApiPublicPaymentsReconcileRoute
@@ -1052,6 +1062,7 @@ export interface FileRouteTypes {
     | '/crm/contas/'
     | '/crm/contatos/'
     | '/api/internal/fiscal/process'
+    | '/api/public/instagram/publicar'
     | '/api/public/menu/review'
     | '/api/public/pagarme/webhook'
     | '/api/public/payments/reconcile'
@@ -1156,6 +1167,7 @@ export interface FileRouteTypes {
     | '/crm/contas'
     | '/crm/contatos'
     | '/api/internal/fiscal/process'
+    | '/api/public/instagram/publicar'
     | '/api/public/menu/review'
     | '/api/public/pagarme/webhook'
     | '/api/public/payments/reconcile'
@@ -1262,6 +1274,7 @@ export interface FileRouteTypes {
     | '/crm/contas/'
     | '/crm/contatos/'
     | '/api/internal/fiscal/process'
+    | '/api/public/instagram/publicar'
     | '/api/public/menu/review'
     | '/api/public/pagarme/webhook'
     | '/api/public/payments/reconcile'
@@ -1337,6 +1350,7 @@ export interface RootRouteChildren {
   LegalVersoesArquivoRoute: typeof LegalVersoesArquivoRoute
   MesaRestauranteMesaRoute: typeof MesaRestauranteMesaRoute
   ApiInternalFiscalProcessRoute: typeof ApiInternalFiscalProcessRoute
+  ApiPublicInstagramPublicarRoute: typeof ApiPublicInstagramPublicarRoute
   ApiPublicMenuReviewRoute: typeof ApiPublicMenuReviewRoute
   ApiPublicPagarmeWebhookRoute: typeof ApiPublicPagarmeWebhookRoute
   ApiPublicPaymentsReconcileRoute: typeof ApiPublicPaymentsReconcileRoute
@@ -2003,6 +2017,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiInternalFiscalProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/instagram/publicar': {
+      id: '/api/public/instagram/publicar'
+      path: '/api/public/instagram/publicar'
+      fullPath: '/api/public/instagram/publicar'
+      preLoaderRoute: typeof ApiPublicInstagramPublicarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/menu/review': {
       id: '/api/public/menu/review'
       path: '/api/public/menu/review'
@@ -2226,6 +2247,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalVersoesArquivoRoute: LegalVersoesArquivoRoute,
   MesaRestauranteMesaRoute: MesaRestauranteMesaRoute,
   ApiInternalFiscalProcessRoute: ApiInternalFiscalProcessRoute,
+  ApiPublicInstagramPublicarRoute: ApiPublicInstagramPublicarRoute,
   ApiPublicMenuReviewRoute: ApiPublicMenuReviewRoute,
   ApiPublicPagarmeWebhookRoute: ApiPublicPagarmeWebhookRoute,
   ApiPublicPaymentsReconcileRoute: ApiPublicPaymentsReconcileRoute,
