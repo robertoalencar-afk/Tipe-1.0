@@ -106,9 +106,14 @@ export async function publicarAgendado(agora = new Date()) {
     );
   } else {
     cid = String(
-      (await call(token, `${ig}/media`, { ...item(cfg.images[0] ?? "", false), caption: cap }, true))[
-        "id"
-      ],
+      (
+        await call(
+          token,
+          `${ig}/media`,
+          { ...item(cfg.images[0] ?? "", false), caption: cap },
+          true,
+        )
+      )["id"],
     );
   }
   await espera(token, cid);
