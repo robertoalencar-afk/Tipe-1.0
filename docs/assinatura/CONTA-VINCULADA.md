@@ -24,3 +24,15 @@ Regra única no banco: `restaurant_access(rid)` (migração 0036) devolve `full`
 **Backoffice (founder com 2FA):** estado de acesso por restaurante, filtro "Carência ou bloqueio", isenção com motivo, estender teste (até 180 dias), módulos incluídos em cada plano. Toda mudança de status/plano/isenção vai para `subscription_events`.
 
 Testes: `tests/db/assinatura.sql` (31 cenários) e `src/lib/tipe/assinatura.test.ts`.
+
+## Contratação com pagamento na hora (migração 0099)
+
+`/cadastro` mostra a régua de mesas (escolhe o plano) e, depois do cadastro, o pagamento de **mensalidade + implantação** (implantação só uma vez, `plan_catalog.setup_price`). Dono com restaurante já criado usa `/cadastro?pagar=<slug>`.
+
+- Pix e Google Pay geram um pedido avulso no Pagar.me da TIPE (`plano-pagamento.functions.ts`), registrado em `plan_payments` com chave de idempotência.
+- A conta só ativa por `settle_plan_payment`, chamada depois de reconsultar o pedido na API (webhook `/api/public/pagarme/webhook` ou a tela de espera do Pix). Valor pago diferente do cobrado vai para `review` e não libera nada. Toda confirmação entra em `subscription_events`.
+- Sem cartão recorrente (`manual_billing`), a mensalidade vence em `current_period_end`; depois disso, 7 dias de carência e bloqueio. Pagar de novo soma um mês ao período.
+- Apple Pay fica "Em piloto" (falta a conta Apple Developer para o merchant ID). Google Pay exige `PAGARME_TIPE_ACCOUNT_ID` (variável `acc_...`) e `GOOGLE_PAY_MERCHANT_ID`.
+- Sem `PAGARME_SECRET_KEY`, a tela avisa que o pagamento on-line ainda não foi ligado e deixa seguir para o painel no teste grátis.
+
+Testes: `tests/db/assinatura-pix.sql` e `src/lib/tipe/plano-pagamento.test.ts`.
