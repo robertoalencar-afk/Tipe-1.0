@@ -1,0 +1,26 @@
+name: Relatório do comercial
+
+# Só leitura: contagens da prospecção, e-mail, WhatsApp e leads (sem dados pessoais).
+on:
+  workflow_dispatch:
+  schedule:
+    # Todo dia, 7h40 em Fortaleza (10h40 UTC).
+    - cron: "40 10 * * *"
+  push:
+    branches: [feat/comercial-diario]
+    paths: [scripts/comercial/relatorio.sql, .github/workflows/relatorio-comercial.yml]
+
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: producao
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rodar relatório
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          PGOPTIONS: "-c default_transaction_read_only=on"
+        run: psql "$DATABASE_URL" -P pager=off -f scripts/comercial/relatorio.sql | tee -a "$GITHUB_STEP_SUMMARY"
