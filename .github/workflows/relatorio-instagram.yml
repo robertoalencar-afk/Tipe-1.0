@@ -1,0 +1,16 @@
+name: Relatório do Instagram
+# Toda segunda (e na mão): alcance, salvamentos e compartilhamentos dos últimos 20 posts.
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+jobs:
+  relatorio:
+    runs-on: ubuntu-latest
+    environment: producao
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relatório
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python3 scripts/relatorio-instagram.py
