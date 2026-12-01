@@ -5,6 +5,7 @@ import { z } from "zod";
 import { nanoid } from "nanoid";
 import { BellRing, Check, MapPin, Minus, Plus, Users } from "lucide-react";
 import { TipeLogo } from "@/components/tipe/Logo";
+import { LebreCliente } from "@/components/tipe/LebreCliente";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -352,6 +353,7 @@ function Fila() {
           )}
         </section>
       </div>
+      {info?.ok && <LebreCliente slug={restaurante} onde="fila" />}
     </main>
   );
 }

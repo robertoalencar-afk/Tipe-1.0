@@ -3,6 +3,7 @@ import { localizedCategory, localizedPost, localizedPromo } from "@/lib/tipe/men
 import { MenuPublicationsCarousel } from "./MenuPublicacoes";
 import lebreAvatar from "@/assets/lebre/avatar-feliz.webp";
 import { PromocoesHoje } from "./PromocoesHoje";
+import { LebreCliente } from "./LebreCliente";
 import { AcompanhamentosCliente } from "./AcompanhamentosCliente";
 import { createPortal } from "react-dom";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -851,6 +852,20 @@ export function MesaPedido({
           </Suspense>,
           document.body,
         )}
+
+      {!preview && !story && (
+        <LebreCliente
+          slug={slug}
+          onde="mesa"
+          idioma={language}
+          pratos={displayItems.map((i) => ({ code: i.code, nome: i.name }))}
+          acimaDoCarrinho={linhas.length > 0}
+          onAbrirPrato={(code) => {
+            if (itensStory.some((i) => i.code === code)) setStory(code);
+            else setBusca(displayItems.find((i) => i.code === code)?.name ?? "");
+          }}
+        />
+      )}
 
       {linhas.length > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md border-t border-border bg-card p-3">
