@@ -3,6 +3,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import {
   ArrowRight,
+  Check,
+  Copy,
   ChevronDown,
   Instagram,
   Mail,
@@ -394,10 +396,20 @@ export function LandingFooter() {
     "font-display text-[0.78rem] font-medium uppercase tracking-[0.14em] text-[#0FC9BD]";
   const a =
     "rodape-link inline-flex min-h-9 items-center text-[0.97rem] text-white/75 transition-colors duration-300 hover:text-white focus-visible:text-white";
-  const pilula =
-    "inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-[0.9rem] text-white/80 transition-colors duration-300 hover:border-[#0FC9BD] hover:text-white focus-visible:border-[#0FC9BD]";
+  const icone =
+    "flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors duration-300 hover:border-[#0FC9BD] hover:text-[#0FC9BD]";
   const zap = whatsappLink(WHATSAPP_SITE_MESSAGE);
   const palco = usePalcoFocinho();
+  const [copiado, setCopiado] = useState(false);
+  const copiarEmail = () => {
+    navigator.clipboard
+      ?.writeText(COMPANY.email)
+      .then(() => {
+        setCopiado(true);
+        window.setTimeout(() => setCopiado(false), 2200);
+      })
+      .catch(() => {});
+  };
   return (
     <footer data-tema="escuro" className="rodape relative isolate bg-[#021E34] text-white">
       <section
@@ -441,71 +453,69 @@ export function LandingFooter() {
         </div>
       </section>
 
-      {/* Faixa de contato: o e-mail é a peça principal, grande e clicável. */}
-      <div className="container-page pt-16 sm:pt-24">
-        <div className="grid gap-10 border-b border-white/10 pb-14 sm:pb-20 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-5">
-            <p className={grupo}>Contato</p>
-            <h2 className="mt-4 font-display text-[clamp(2.1rem,1.4rem+2.6vw,3.6rem)] font-normal leading-[1] tracking-[-0.045em]">
-              Fale com a Tipe.
-            </h2>
-            <p className="mt-4 max-w-[38ch] text-[0.97rem] leading-relaxed text-white/60">
-              Atendimento humano {COMPANY.horario}. Fora desse horário, a Lebre responde no painel.
-            </p>
-          </div>
-          <div className="lg:col-span-7 lg:justify-self-end lg:text-right">
-            <a
-              href={`mailto:${COMPANY.email}`}
-              className="rodape-email group inline-flex max-w-full items-center gap-3 font-display text-[clamp(1.55rem,0.9rem+3.4vw,3.6rem)] font-normal leading-none tracking-[-0.04em] text-white"
-            >
-              <span className="rodape-email-texto break-all">{COMPANY.email}</span>
-              <span
-                aria-hidden
-                className="flex h-[0.95em] w-[0.95em] shrink-0 items-center justify-center rounded-full bg-[#0FC9BD] text-[#021E34] transition-transform duration-500 group-hover:-rotate-45 group-focus-visible:-rotate-45"
-              >
-                <ArrowRight className="h-[0.5em] w-[0.5em]" strokeWidth={2.25} />
-              </span>
-            </a>
-            <ul aria-label="Outros canais" className="mt-6 flex flex-wrap gap-2.5 lg:justify-end">
-              <li>
-                <a href={zap} target="_blank" rel="noopener noreferrer" className={pilula}>
-                  <MessageCircle aria-hidden className="h-4 w-4 text-[#0FC9BD]" />
-                  <span className="sr-only">WhatsApp </span>
-                  {telefoneWhatsapp()}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://instagram.com/tipe.digital"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={pilula}
-                >
-                  <Instagram aria-hidden className="h-4 w-4 text-[#0FC9BD]" />
-                  <span className="sr-only">Instagram </span>@tipe.digital
-                </a>
-              </li>
-              <li className="inline-flex min-h-11 items-center gap-2 px-1 text-[0.9rem] text-white/55">
-                <MapPin aria-hidden className="h-4 w-4" />
-                {COMPANY.city}
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div className="container-page pt-14 sm:pt-16">
+      <div className="container-page pt-14 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-4">
+          <div className="min-w-0 lg:col-span-4 lg:pr-6">
             <LogoTipe tom="escuro" titulo="Tipe" className="block h-auto w-28" />
-            <p className="mt-5 max-w-[32ch] text-[0.95rem] leading-relaxed text-white/60">
+            <p className="mt-5 max-w-[34ch] text-[0.97rem] leading-relaxed text-white/70">
               Pagamento na mesa, pedidos, cozinha e gestão numa plataforma só, para restaurantes,
               bares e cafeterias.
             </p>
+            <div className="rodape-contato relative mt-8 min-w-0 overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-7">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-[#0FC9BD]/20 blur-3xl"
+              />
+              <p className={grupo}>Fale com a gente</p>
+              <a
+                href={`mailto:${COMPANY.email}`}
+                className="rodape-link relative mt-3 inline-flex min-h-11 items-center break-all font-display text-[clamp(1.35rem,1.2rem+0.6vw,1.65rem)] tracking-[-0.025em] text-white hover:text-[#0FC9BD] focus-visible:text-[#0FC9BD]"
+              >
+                {COMPANY.email}
+              </a>
+              <p className="relative mt-1 text-[0.86rem] leading-relaxed text-white/55">
+                Atendimento humano {COMPANY.horario}.
+              </p>
+              <div className="relative mt-6 grid grid-cols-[minmax(0,1fr)_2.75rem] items-center gap-2">
+                <a
+                  href={`mailto:${COMPANY.email}`}
+                  className="col-span-2 inline-flex min-h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#0FC9BD] px-3 text-[0.92rem] font-medium text-[#021E34] transition-colors duration-300 hover:bg-[#3dd8ce]"
+                >
+                  <Mail aria-hidden className="h-4 w-4" />
+                  Enviar e-mail
+                </a>
+                <a
+                  href={zap}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/20 px-3 text-[0.92rem] font-medium text-white transition-colors duration-300 hover:border-[#0FC9BD] hover:text-[#0FC9BD]"
+                >
+                  <MessageCircle aria-hidden className="h-4 w-4" />
+                  WhatsApp
+                </a>
+                <button
+                  type="button"
+                  onClick={copiarEmail}
+                  aria-label={copiado ? "E-mail copiado" : "Copiar e-mail"}
+                  title={copiado ? "Copiado" : "Copiar e-mail"}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors duration-300 hover:border-[#0FC9BD] hover:text-[#0FC9BD]"
+                >
+                  {copiado ? (
+                    <Check aria-hidden className="h-4 w-4 text-[#0FC9BD]" />
+                  ) : (
+                    <Copy aria-hidden className="h-4 w-4" />
+                  )}
+                </button>
+                <span role="status" className="sr-only">
+                  {copiado ? "E-mail copiado" : ""}
+                </span>
+              </div>
+            </div>
           </div>
+
           <nav
             aria-label="Rodapé"
-            className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:gap-x-8 lg:col-span-8"
+            className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 md:gap-x-8 lg:col-span-8"
           >
             <div>
               <p className={grupo}>Produtos</p>
@@ -602,35 +612,97 @@ export function LandingFooter() {
                 </li>
               </ul>
             </div>
+            <div>
+              <p className={grupo}>Contato</p>
+              <ul className="mt-4 space-y-0.5">
+                <li>
+                  <a href={`mailto:${COMPANY.email}`} className={cn(a, "gap-2")}>
+                    <Mail aria-hidden className="h-4 w-4 shrink-0" />
+                    <span>
+                      <span className="sr-only">E-mail </span>
+                      {COMPANY.email}
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={zap}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(a, "gap-2")}
+                  >
+                    <MessageCircle aria-hidden className="h-4 w-4 shrink-0" />
+                    <span>
+                      <span className="sr-only">WhatsApp </span>
+                      {telefoneWhatsapp()}
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://instagram.com/tipe.digital"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(a, "gap-2")}
+                  >
+                    <Instagram aria-hidden className="h-4 w-4 shrink-0" />
+                    <span>
+                      <span className="sr-only">Instagram </span>@tipe.digital
+                    </span>
+                  </a>
+                </li>
+                <li className="flex min-h-9 items-center gap-2 text-[0.97rem] text-white/60">
+                  <MapPin aria-hidden className="h-4 w-4 shrink-0" />
+                  {COMPANY.city}
+                </li>
+              </ul>
+            </div>
           </nav>
         </div>
       </div>
 
-      {/* Assinatura: logotipo gigante e discreto. Decorativo. */}
-      <div aria-hidden className="rodape-assinatura container-page mt-16 select-none sm:mt-24">
-        <LogoTipe tom="escuro" titulo="" className="block h-auto w-full" />
-      </div>
-
-      <div className="relative border-t border-white/10 bg-[#021E34]">
-        <div className="container-page flex flex-col gap-3 py-6 text-xs leading-relaxed text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>
+      <div className="container-page">
+        <div className="mt-14 flex flex-col gap-4 border-t border-white/12 py-7 text-xs leading-relaxed text-white/55 sm:mt-20 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[70ch]">
             © {new Date().getFullYear()} {COMPANY.legalName}
             <span aria-hidden className="hidden sm:inline">
               {" "}
               ·{" "}
             </span>
             <br className="sm:hidden" />
-            CNPJ {COMPANY.cnpj}
+            CNPJ {COMPANY.cnpj} · {COMPANY.city}
           </p>
-          <a
-            href="#top"
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-white/70 hover:text-white sm:self-auto"
-          >
-            Voltar ao topo
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15">
-              <ArrowRight aria-hidden className="h-3.5 w-3.5 -rotate-90" />
-            </span>
-          </a>
+          <div className="flex items-center gap-2">
+            <a
+              href="https://instagram.com/tipe.digital"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram da Tipe"
+              title="Instagram"
+              className={icone}
+            >
+              <Instagram aria-hidden className="h-4 w-4" />
+            </a>
+            <a
+              href={zap}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp da Tipe"
+              title="WhatsApp"
+              className={icone}
+            >
+              <MessageCircle aria-hidden className="h-4 w-4" />
+            </a>
+            <a
+              href="#top"
+              className="ml-2 inline-flex min-h-11 items-center gap-2 text-white/70 hover:text-white"
+            >
+              Voltar ao topo
+              <span className={icone}>
+                <ArrowRight aria-hidden className="h-3.5 w-3.5 -rotate-90" />
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>
