@@ -21,7 +21,7 @@ on:
         type: boolean
         default: true
   schedule:
-    # Segunda, 6h em Fortaleza (9h UTC): atualiza a base de lançamento.
+    # Segunda, 6h em Fortaleza (9h UTC): atualiza Fortaleza e a Grande Fortaleza.
     - cron: "0 9 * * 1"
   push:
     branches-ignore: [main]
@@ -39,12 +39,18 @@ jobs:
     # Disparo manual e agendado usam o ambiente de produção (DATABASE_URL).
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     environment: producao
     permissions:
       contents: read
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        # Agendado: Fortaleza e vizinhas (DDD 85). Disparo manual: só a cidade escolhida.
+        cidade: ${{ fromJSON(github.event_name == 'schedule' && '["Fortaleza","Caucaia","Eusébio","Aquiraz","Maracanaú"]' || '["_"]') }}
     env:
-      CIDADE: ${{ inputs.cidade || 'Fortaleza' }}
+      CIDADE: ${{ matrix.cidade != '_' && matrix.cidade || inputs.cidade || 'Fortaleza' }}
       UF: ${{ inputs.uf || 'CE' }}
       DDD: ${{ inputs.ddd || '85' }}
       GRAVAR: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.gravar)) && '1' || '0' }}
@@ -59,6 +65,12 @@ jobs:
         env:
           DATABASE_URL: ${{ env.GRAVAR == '1' && secrets.DATABASE_URL || '' }}
         run: bun scripts/prospeccao/coletar-osm.ts
+      - name: E-mail de contato nos sites dos restaurantes
+        if: env.GRAVAR == '1'
+        continue-on-error: true
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: bun scripts/prospeccao/emails-sites.ts
       - name: Resumo
         if: always()
         run: |

@@ -3,9 +3,11 @@
 //   a cada 5 minutos: POST /api/public/payments/reconcile (pagamentos presos)
 //   a cada minuto:   POST /api/public/menu/review (só roda quem venceu o next_run; traduções
 //                    em andamento voltam em 1 minuto, o resto segue a cada 5)
+//   dias úteis 9h10 (Fortaleza): POST /api/public/prospeccao/email-diario (lote de prospecção)
 const JOBS = {
   "* * * * *": ["/api/public/pdv/sync", "/api/internal/fiscal/process", "/api/public/menu/review"],
   "*/5 * * * *": ["/api/public/payments/reconcile"],
+  "10 12 * * 1-5": ["/api/public/prospeccao/email-diario"],
 };
 
 export default {

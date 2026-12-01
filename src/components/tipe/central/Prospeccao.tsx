@@ -47,6 +47,7 @@ import {
   RESULTADOS,
   STATUS_PROSPECT,
   canalDoPasso,
+  mensagemGuia,
   faixa,
   filaDoDia,
   foneLegivel,
@@ -450,11 +451,17 @@ function FichaProspect({
   const p = f?.prospect as any;
   const ativo = p && !["convertido", "opt_out", "descartado"].includes(p.status);
   const passo = p
-    ? Math.min(5, p.status === "respondeu" ? Math.max(1, p.cadence_step) : p.cadence_step + 1)
+    ? Math.min(CADENCIA.length, p.status === "respondeu" ? Math.max(1, p.cadence_step) : p.cadence_step + 1)
     : 1;
   const canal = p ? canalDoPasso(passo, p) : "whatsapp";
   const plano = CADENCIA.find((c) => c.passo === passo)!;
-  const rascunho = texto ?? (p ? mensagem(passo, p, meu.data?.nome || "Roberto") : "");
+  const rascunho =
+    texto ??
+    (p
+      ? p.status === "respondeu"
+        ? mensagemGuia(p)
+        : mensagem(passo, p, meu.data?.nome || "Roberto")
+      : "");
   const endereco = p
     ? [
         p.street && `${p.street}${p.number ? `, ${p.number}` : ""}`,

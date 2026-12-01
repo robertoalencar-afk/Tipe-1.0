@@ -76,6 +76,7 @@ import { Route as CrmRelatoriosRouteImport } from './routes/crm.relatorios'
 import { Route as CrmSuporteRouteImport } from './routes/crm.suporte'
 import { Route as CrmTarefasRouteImport } from './routes/crm.tarefas'
 import { Route as CrmWhatsappRouteImport } from './routes/crm.whatsapp'
+import { Route as GuiaGirarMesasRouteImport } from './routes/guia.girar-mesas'
 import { Route as InternoComoFuncionaRouteImport } from './routes/interno.como-funciona'
 import { Route as InternoFocinhoRouteImport } from './routes/interno.focinho'
 import { Route as InternoPropostasEcossistemaRouteImport } from './routes/interno.propostas-ecossistema'
@@ -107,6 +108,7 @@ import { Route as ApiPublicPaymentsReconcileRouteImport } from './routes/api/pub
 import { Route as ApiPublicPdvPagamentosRouteImport } from './routes/api/public/pdv.pagamentos'
 import { Route as ApiPublicPdvSyncRouteImport } from './routes/api/public/pdv.sync'
 import { Route as ApiPublicPosSlugRouteImport } from './routes/api/public/pos.$slug'
+import { Route as ApiPublicProspeccaoEmailDiarioRouteImport } from './routes/api/public/prospeccao.email-diario'
 import { Route as ApiPublicResendWebhookRouteImport } from './routes/api/public/resend.webhook'
 import { Route as ApiPublicWhatsappWebhookRouteImport } from './routes/api/public/whatsapp.webhook'
 import { Route as ApiPublicPagarmeRestauranteSlugRouteImport } from './routes/api/public/pagarme/restaurante.$slug'
@@ -446,6 +448,11 @@ const CrmWhatsappRoute = CrmWhatsappRouteImport.update({
   path: '/whatsapp',
   getParentRoute: () => CrmRoute,
 } as any)
+const GuiaGirarMesasRoute = GuiaGirarMesasRouteImport.update({
+  id: '/guia/girar-mesas',
+  path: '/guia/girar-mesas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InternoComoFuncionaRoute = InternoComoFuncionaRouteImport.update({
   id: '/interno/como-funciona',
   path: '/interno/como-funciona',
@@ -604,6 +611,12 @@ const ApiPublicPosSlugRoute = ApiPublicPosSlugRouteImport.update({
   path: '/api/public/pos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicProspeccaoEmailDiarioRoute =
+  ApiPublicProspeccaoEmailDiarioRouteImport.update({
+    id: '/api/public/prospeccao/email-diario',
+    path: '/api/public/prospeccao/email-diario',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicResendWebhookRoute = ApiPublicResendWebhookRouteImport.update({
   id: '/api/public/resend/webhook',
   path: '/api/public/resend/webhook',
@@ -693,6 +706,7 @@ export interface FileRoutesByFullPath {
   '/crm/suporte': typeof CrmSuporteRoute
   '/crm/tarefas': typeof CrmTarefasRoute
   '/crm/whatsapp': typeof CrmWhatsappRoute
+  '/guia/girar-mesas': typeof GuiaGirarMesasRoute
   '/interno/como-funciona': typeof InternoComoFuncionaRoute
   '/interno/focinho': typeof InternoFocinhoRoute
   '/interno/propostas-ecossistema': typeof InternoPropostasEcossistemaRoute
@@ -726,6 +740,7 @@ export interface FileRoutesByFullPath {
   '/api/public/pdv/pagamentos': typeof ApiPublicPdvPagamentosRoute
   '/api/public/pdv/sync': typeof ApiPublicPdvSyncRoute
   '/api/public/pos/$slug': typeof ApiPublicPosSlugRoute
+  '/api/public/prospeccao/email-diario': typeof ApiPublicProspeccaoEmailDiarioRoute
   '/api/public/resend/webhook': typeof ApiPublicResendWebhookRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
   '/api/public/pagarme/restaurante/$slug': typeof ApiPublicPagarmeRestauranteSlugRoute
@@ -795,6 +810,7 @@ export interface FileRoutesByTo {
   '/crm/suporte': typeof CrmSuporteRoute
   '/crm/tarefas': typeof CrmTarefasRoute
   '/crm/whatsapp': typeof CrmWhatsappRoute
+  '/guia/girar-mesas': typeof GuiaGirarMesasRoute
   '/interno/como-funciona': typeof InternoComoFuncionaRoute
   '/interno/focinho': typeof InternoFocinhoRoute
   '/interno/propostas-ecossistema': typeof InternoPropostasEcossistemaRoute
@@ -828,6 +844,7 @@ export interface FileRoutesByTo {
   '/api/public/pdv/pagamentos': typeof ApiPublicPdvPagamentosRoute
   '/api/public/pdv/sync': typeof ApiPublicPdvSyncRoute
   '/api/public/pos/$slug': typeof ApiPublicPosSlugRoute
+  '/api/public/prospeccao/email-diario': typeof ApiPublicProspeccaoEmailDiarioRoute
   '/api/public/resend/webhook': typeof ApiPublicResendWebhookRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
   '/api/public/pagarme/restaurante/$slug': typeof ApiPublicPagarmeRestauranteSlugRoute
@@ -900,6 +917,7 @@ export interface FileRoutesById {
   '/crm/suporte': typeof CrmSuporteRoute
   '/crm/tarefas': typeof CrmTarefasRoute
   '/crm/whatsapp': typeof CrmWhatsappRoute
+  '/guia/girar-mesas': typeof GuiaGirarMesasRoute
   '/interno/como-funciona': typeof InternoComoFuncionaRoute
   '/interno/focinho': typeof InternoFocinhoRoute
   '/interno/propostas-ecossistema': typeof InternoPropostasEcossistemaRoute
@@ -933,6 +951,7 @@ export interface FileRoutesById {
   '/api/public/pdv/pagamentos': typeof ApiPublicPdvPagamentosRoute
   '/api/public/pdv/sync': typeof ApiPublicPdvSyncRoute
   '/api/public/pos/$slug': typeof ApiPublicPosSlugRoute
+  '/api/public/prospeccao/email-diario': typeof ApiPublicProspeccaoEmailDiarioRoute
   '/api/public/resend/webhook': typeof ApiPublicResendWebhookRoute
   '/api/public/whatsapp/webhook': typeof ApiPublicWhatsappWebhookRoute
   '/api/public/pagarme/restaurante/$slug': typeof ApiPublicPagarmeRestauranteSlugRoute
@@ -1005,6 +1024,7 @@ export interface FileRouteTypes {
     | '/crm/suporte'
     | '/crm/tarefas'
     | '/crm/whatsapp'
+    | '/guia/girar-mesas'
     | '/interno/como-funciona'
     | '/interno/focinho'
     | '/interno/propostas-ecossistema'
@@ -1038,6 +1058,7 @@ export interface FileRouteTypes {
     | '/api/public/pdv/pagamentos'
     | '/api/public/pdv/sync'
     | '/api/public/pos/$slug'
+    | '/api/public/prospeccao/email-diario'
     | '/api/public/resend/webhook'
     | '/api/public/whatsapp/webhook'
     | '/api/public/pagarme/restaurante/$slug'
@@ -1107,6 +1128,7 @@ export interface FileRouteTypes {
     | '/crm/suporte'
     | '/crm/tarefas'
     | '/crm/whatsapp'
+    | '/guia/girar-mesas'
     | '/interno/como-funciona'
     | '/interno/focinho'
     | '/interno/propostas-ecossistema'
@@ -1140,6 +1162,7 @@ export interface FileRouteTypes {
     | '/api/public/pdv/pagamentos'
     | '/api/public/pdv/sync'
     | '/api/public/pos/$slug'
+    | '/api/public/prospeccao/email-diario'
     | '/api/public/resend/webhook'
     | '/api/public/whatsapp/webhook'
     | '/api/public/pagarme/restaurante/$slug'
@@ -1211,6 +1234,7 @@ export interface FileRouteTypes {
     | '/crm/suporte'
     | '/crm/tarefas'
     | '/crm/whatsapp'
+    | '/guia/girar-mesas'
     | '/interno/como-funciona'
     | '/interno/focinho'
     | '/interno/propostas-ecossistema'
@@ -1244,6 +1268,7 @@ export interface FileRouteTypes {
     | '/api/public/pdv/pagamentos'
     | '/api/public/pdv/sync'
     | '/api/public/pos/$slug'
+    | '/api/public/prospeccao/email-diario'
     | '/api/public/resend/webhook'
     | '/api/public/whatsapp/webhook'
     | '/api/public/pagarme/restaurante/$slug'
@@ -1290,6 +1315,7 @@ export interface RootRouteChildren {
   RestauranteSenhasRoute: typeof RestauranteSenhasRoute
   RestauranteTotemRoute: typeof RestauranteTotemRoute
   ConviteTokenRoute: typeof ConviteTokenRoute
+  GuiaGirarMesasRoute: typeof GuiaGirarMesasRoute
   InternoComoFuncionaRoute: typeof InternoComoFuncionaRoute
   InternoFocinhoRoute: typeof InternoFocinhoRoute
   InternoPropostasEcossistemaRoute: typeof InternoPropostasEcossistemaRoute
@@ -1317,6 +1343,7 @@ export interface RootRouteChildren {
   ApiPublicPdvPagamentosRoute: typeof ApiPublicPdvPagamentosRoute
   ApiPublicPdvSyncRoute: typeof ApiPublicPdvSyncRoute
   ApiPublicPosSlugRoute: typeof ApiPublicPosSlugRoute
+  ApiPublicProspeccaoEmailDiarioRoute: typeof ApiPublicProspeccaoEmailDiarioRoute
   ApiPublicResendWebhookRoute: typeof ApiPublicResendWebhookRoute
   ApiPublicWhatsappWebhookRoute: typeof ApiPublicWhatsappWebhookRoute
   ApiPublicPagarmeRestauranteSlugRoute: typeof ApiPublicPagarmeRestauranteSlugRoute
@@ -1794,6 +1821,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CrmWhatsappRouteImport
       parentRoute: typeof CrmRoute
     }
+    '/guia/girar-mesas': {
+      id: '/guia/girar-mesas'
+      path: '/guia/girar-mesas'
+      fullPath: '/guia/girar-mesas'
+      preLoaderRoute: typeof GuiaGirarMesasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/interno/como-funciona': {
       id: '/interno/como-funciona'
       path: '/interno/como-funciona'
@@ -2011,6 +2045,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicPosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/prospeccao/email-diario': {
+      id: '/api/public/prospeccao/email-diario'
+      path: '/api/public/prospeccao/email-diario'
+      fullPath: '/api/public/prospeccao/email-diario'
+      preLoaderRoute: typeof ApiPublicProspeccaoEmailDiarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/resend/webhook': {
       id: '/api/public/resend/webhook'
       path: '/api/public/resend/webhook'
@@ -2163,6 +2204,7 @@ const rootRouteChildren: RootRouteChildren = {
   RestauranteSenhasRoute: RestauranteSenhasRoute,
   RestauranteTotemRoute: RestauranteTotemRoute,
   ConviteTokenRoute: ConviteTokenRoute,
+  GuiaGirarMesasRoute: GuiaGirarMesasRoute,
   InternoComoFuncionaRoute: InternoComoFuncionaRoute,
   InternoFocinhoRoute: InternoFocinhoRoute,
   InternoPropostasEcossistemaRoute: InternoPropostasEcossistemaRoute,
@@ -2190,6 +2232,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicPdvPagamentosRoute: ApiPublicPdvPagamentosRoute,
   ApiPublicPdvSyncRoute: ApiPublicPdvSyncRoute,
   ApiPublicPosSlugRoute: ApiPublicPosSlugRoute,
+  ApiPublicProspeccaoEmailDiarioRoute: ApiPublicProspeccaoEmailDiarioRoute,
   ApiPublicResendWebhookRoute: ApiPublicResendWebhookRoute,
   ApiPublicWhatsappWebhookRoute: ApiPublicWhatsappWebhookRoute,
   ApiPublicPagarmeRestauranteSlugRoute: ApiPublicPagarmeRestauranteSlugRoute,

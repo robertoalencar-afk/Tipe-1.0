@@ -66,6 +66,9 @@ export const Route = createFileRoute("/api/public/email-inbound")({
         if (error && error.code !== "23505") return new Response(null, { status: 500 });
         // Aviso no celular só para mensagem nova fora do spam (reentrega não avisa de novo).
         if (!error && !spam) {
+          // Restaurante em prospecção respondeu: sai da sequência de e-mails (SAIR vira opt-out).
+          const { prospectRespondeuEmail } = await import("@/lib/tipe/prospeccao-email.server");
+          await prospectRespondeuEmail(db, de.email, texto).catch(() => 0);
           const { avisarEmailCentral } = await import("@/lib/tipe/avisos-equipe.server");
           await avisarEmailCentral(supabaseAdmin, { caixa, de: de.email, nome: de.nome || null, assunto: corpo.subject, resumo: resumo(texto), conversa });
         }
