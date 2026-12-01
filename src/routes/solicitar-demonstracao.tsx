@@ -214,7 +214,7 @@ const GRUPOS: { id: string; nome: string; cor: string; slides: Slide[] }[] = [
         eyebrow: "Para a equipe",
         titulo: "A gorjeta extra tem destino claro.",
         texto:
-          "70% da gorjeta extra vai para quem atendeu e 30% para a Tipe. Saques seguem ciclos quinzenais e confirmação do Pix.",
+          "A gorjeta extra entra no saldo de quem atendeu. Saques seguem ciclos quinzenais e confirmação do Pix.",
         scene: "cena-garcom",
         alt: "Garçom sorrindo no salão, ao lado do totem da Tipe na mesa",
         selo: ["Gorjeta extra da Mesa 12", "R$ 7,00 no seu saldo"],

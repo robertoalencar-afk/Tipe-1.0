@@ -8,7 +8,7 @@ const cenas: Cena[] = [
   { titulo: "A conta chega pelo QR.", texto: "O cliente aponta a câmera para o totem e abre a conta da mesa no próprio celular.", foto: "cena-familia-larga", alt: "Família à mesa com o totem da Tipe e o celular na mão", tela: "conta", legenda: "Conta da mesa" },
   { titulo: "Cada um escolhe sua parte.", texto: "Quem dividiu um prato escolhe uma fração. Quem vai embora primeiro pode pagar só o que consumiu.", foto: "cena-amigos-larga", alt: "Amigos reunidos à mesa", tela: "dividir", legenda: "Divisão por item" },
   { titulo: "O total fica claro.", texto: "Itens, taxa de serviço e valor da sua parte aparecem antes de escolher como pagar.", foto: "cena-executiva", alt: "Cliente conferindo o celular no restaurante", tela: "metodos", legenda: "Formas de pagamento" },
-  { titulo: "O atendimento ganha um obrigado.", texto: "Depois de pagar, o cliente pode deixar uma gorjeta extra. O garçom recebe 70% e a Tipe fica com 30%.", foto: "cena-garconete", alt: "Garçonete durante o atendimento", tela: "gorjeta", legenda: "Gorjeta opcional" },
+  { titulo: "O atendimento ganha um obrigado.", texto: "Depois de pagar, o cliente pode deixar uma gorjeta extra. Ela vai para o saldo de quem atendeu.", foto: "cena-garconete", alt: "Garçonete durante o atendimento", tela: "gorjeta", legenda: "Gorjeta opcional" },
   { titulo: "A equipe vê a mesa livre.", texto: "No painel do salão, a equipe acompanha o que já foi pago e identifica as mesas que pode liberar.", foto: "cena-mesa-liberada", alt: "Garçom recolhendo a mesa com o totem da Tipe ao lado", legenda: "Gestão do salão" },
 ];
 

@@ -89,8 +89,8 @@ export function MontagemStaff({
       </div>
       <figcaption className="mx-auto mt-4 flex max-w-[34rem] items-start gap-2 text-[0.8rem] leading-snug text-muted-foreground">
         <span aria-hidden className="mt-[0.4em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#0FC9BD]" />
-        Valores demonstrativos. A gorjeta extra é opcional: dos R$ 54,00 deixados na Mesa 14, 70%
-        vão para quem atendeu.
+        Valores demonstrativos. A gorjeta extra é opcional: o valor deixado na Mesa 14 vai
+        para o saldo de quem atendeu.
       </figcaption>
     </figure>
   );

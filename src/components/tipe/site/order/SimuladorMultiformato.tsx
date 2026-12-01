@@ -7,7 +7,7 @@
  * Tudo roda no navegador com o restaurante fictício "Maré Alta": nada é enviado, nenhum
  * pagamento é real. Regras preservadas: a mesa só pede depois que a equipe libera; conta
  * paga com Pix, Apple Pay, Google Pay ou no estabelecimento (sem cartão digitado); gorjeta
- * extra como segundo pagamento (3/5/8%, 5% sugerida e não marcada, 70% para quem atendeu);
+ * extra como segundo pagamento (3/5/8%, 5% sugerida e não marcada; divisão só nas letras miúdas);
  * balcão, retirada e totem pagam antes de produzir; delivery chega de canal externo.
  */
 import { useEffect, useReducer, useRef, useState, type ReactNode } from "react";
@@ -741,7 +741,7 @@ function TelaPagar({ estado, agir, conta: c, irPedir }: { estado: EstadoSim; agi
         </div>
         <div className="mt-5 rounded-2xl border border-[#021E34]/10 p-4">
           <p className="flex items-center gap-2 text-sm font-semibold"><HandCoins className="h-4 w-4" aria-hidden /> Quer deixar uma gorjeta extra para {GARCOM}?</p>
-          <p className="mt-0.5 text-xs text-[#5b6b78]">Opcional e separada da conta. 70% vai para {GARCOM}.</p>
+          <p className="mt-0.5 text-xs text-[#5b6b78]">Opcional e separada da conta, para agradecer {GARCOM}.</p>
           <div className="mt-3 grid grid-cols-3 gap-2">
             {[3, 5, 8].map((pct) => (
               <button key={pct} type="button" onClick={() => gorjeta(Math.round((ultimo.valor * pct) / 100))} className="relative min-h-14 rounded-xl border border-[#021E34]/15 text-sm font-semibold hover:border-[#0FC9BD]">

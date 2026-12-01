@@ -190,7 +190,7 @@ const PASSOS: Passo[] = [
     },
     aviso: {
       rotulo: "Para a Joyce",
-      texto: "70% da gorjeta extra vai para quem atendeu a mesa",
+      texto: "A gorjeta extra vai para o saldo de quem atendeu a mesa",
       icone: <HandCoins />,
     },
   },

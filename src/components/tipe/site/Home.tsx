@@ -162,8 +162,8 @@ const PESSOAS: {
     quem: "Garçom",
     foto: "gorjeta-mao",
     posicao: "50% 45%",
-    v: "70%",
-    t: "da gorjeta extra vai para o saldo de quem atendeu a mesa.",
+    v: "Pix",
+    t: "para o garçom sacar a gorjeta extra que entra no saldo dele.",
     href: "/equipe",
     aviso: (
       <>

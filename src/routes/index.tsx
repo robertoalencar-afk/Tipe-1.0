@@ -89,7 +89,7 @@ const FAQ: { label: string; faqs: [string, string][] }[] = [
       ],
       [
         "Como funciona a gorjeta extra?",
-        "Ela vem depois que a conta está paga, como um segundo pagamento, separado. A taxa de serviço é definida pelo restaurante e entra na conta; pela Lei 13.419/2017, gorjeta e taxa de serviço pertencem aos trabalhadores. A gorjeta extra é opcional, nunca vem marcada, e o cliente vê o valor antes de confirmar. A Tipe recebe a gorjeta extra e separa 70% para o garçom e 30% para a Tipe.",
+        "Ela vem depois que a conta está paga, como um segundo pagamento, separado. A taxa de serviço é definida pelo restaurante e entra na conta; pela Lei 13.419/2017, gorjeta e taxa de serviço pertencem aos trabalhadores. A gorjeta extra é opcional, nunca vem marcada, e o cliente vê o valor antes de confirmar. A divisão do valor está nos termos de uso.",
       ],
     ],
   },

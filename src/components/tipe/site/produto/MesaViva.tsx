@@ -74,7 +74,7 @@ const CAPITULOS: Capitulo[] = [
   {
     nome: "Agradece",
     titulo: "Depois de pagar, a gorjeta com o nome da Joyce.",
-    texto: "Opcional e separada da conta. 70% vai para o saldo do garçom da mesa.",
+    texto: "Opcional e separada da conta. Vai para o saldo do garçom da mesa.",
     cena: "cena-garcom",
     foco: "50% 30%",
     telas: ["gorjeta", "gorjeta-pix"],
