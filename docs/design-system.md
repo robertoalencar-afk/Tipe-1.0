@@ -143,3 +143,12 @@ Regra do Roberto: toda tela de celular em imagem, simulador, vídeo ou post most
 - Vídeos: `docs/landing-v5/video-produto/produto-fluxo.html` tem a barra (`#sb`); o hero recebe a barra nas telas compostas pelo script `/mnt/project-files/tipe-hero/scripts/v6/barra_status.py` (rodar de novo a cada nova versão do hero).
 - Instagram: o `motion.html` da skin coloca a barra por padrão (`"sb":0` desliga), ver `skins/COMO-USAR.md`.
 - Fotos: telas compostas em foto ganham a barra pelo mesmo `aplicar()` do script do hero. A câmera do iPhone (leitura de QR) não tem barra, como no aparelho.
+
+## Skins das áreas internas
+
+Painel do restaurante, área do garçom (ambos via `AreaShell`) e CRM têm um seletor de skin (ícone de paleta no topo). A escolha é pessoal, salva só no navegador (`localStorage` `tipe:skin`), e liga `data-skin` no `<html>` enquanto a área está aberta.
+
+- **Tipe** (padrão): tokens de `src/styles.css`.
+- **Duet**: inspirada no app Claude Duet. Papel creme, tinta quase preta, argila como único destaque, títulos `h1`/`h2` em Newsreader (serifa, OFL, `public/fonts/newsreader-latin-var.woff2`, baixada só com a skin ativa). Tokens em `src/styles/skin-duet.css`.
+
+Site, conta do cliente (QR), simuladores da landing e logo oficial não mudam com a skin. Nova skin: adicionar em `SKINS` (`src/lib/tipe/skin.ts`) e criar `src/styles/skin-<id>.css` com `html[data-skin="<id>"]` e `html[data-skin="<id>"] .crm-theme`.

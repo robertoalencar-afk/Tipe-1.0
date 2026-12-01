@@ -1,0 +1,112 @@
+/* ------------------------------------------------------------------
+ * Skin "Duet": visual opcional das áreas internas (painel, garçom, CRM),
+ * inspirado no app Claude Duet. Papel creme quente, tinta quase preta,
+ * argila (terracota) como único destaque e títulos em serifa editorial.
+ *
+ * Só vale com <html data-skin="duet">, que src/lib/tipe/skin.ts liga nas
+ * áreas internas quando a pessoa escolhe a skin. Site, conta do cliente (QR)
+ * e logo oficial não mudam. Fonte Newsreader: SIL OFL 1.1 (Fontsource),
+ * baixada só quando a skin está ativa.
+ * ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/newsreader-latin-var.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Também sobre .crm-theme, que redefine as cores no próprio contêiner do CRM. */
+html[data-skin="duet"],
+html[data-skin="duet"] .crm-theme {
+  color-scheme: light;
+  --radius: 0.875rem;
+
+  /* Papel e tinta */
+  --background: oklch(0.982 0.006 95);
+  --foreground: oklch(0.19 0.004 100);
+  --card: oklch(0.997 0.002 95);
+  --card-foreground: oklch(0.19 0.004 100);
+  --popover: oklch(0.997 0.002 95);
+  --popover-foreground: oklch(0.19 0.004 100);
+  --muted: oklch(0.953 0.009 92);
+  --muted-foreground: oklch(0.52 0.01 95);
+  --border: oklch(0.912 0.012 92);
+  --input: oklch(0.87 0.014 92);
+  --background-muted: oklch(0.953 0.009 92);
+  --surface: var(--card);
+  --surface-elevated: var(--popover);
+
+  /* Argila: destaque único. O tom de botão é mais fechado para o texto branco ter contraste AA. */
+  --primary: oklch(0.565 0.135 40);
+  --primary-foreground: oklch(0.99 0.004 95);
+  --accent: oklch(0.94 0.028 55);
+  --accent-foreground: oklch(0.32 0.08 40);
+  --secondary: oklch(0.19 0.004 100);
+  --secondary-foreground: oklch(0.982 0.006 95);
+  --ring: oklch(0.68 0.13 42);
+  --focus-ring: oklch(0.565 0.135 40);
+
+  /* Estados em tons terrosos, sem neon */
+  --success: oklch(0.56 0.1 150);
+  --success-foreground: oklch(0.99 0.004 95);
+  --warning: oklch(0.7 0.13 75);
+  --warning-foreground: oklch(0.22 0.02 80);
+  --highlight: oklch(0.72 0.12 75);
+  --highlight-foreground: oklch(0.22 0.02 80);
+  --info: oklch(0.5 0.08 245);
+  --info-foreground: oklch(0.99 0.004 95);
+  --destructive: oklch(0.55 0.18 28);
+  --destructive-foreground: oklch(0.99 0.004 95);
+
+  --chart-1: oklch(0.66 0.13 42);
+  --chart-2: oklch(0.32 0.01 100);
+  --chart-3: oklch(0.72 0.12 75);
+  --chart-4: oklch(0.85 0.05 55);
+  --chart-5: oklch(0.62 0.01 95);
+
+  --sidebar: oklch(0.965 0.008 92);
+  --sidebar-foreground: oklch(0.19 0.004 100);
+  --sidebar-primary: oklch(0.565 0.135 40);
+  --sidebar-primary-foreground: oklch(0.99 0.004 95);
+  --sidebar-accent: oklch(0.935 0.012 90);
+  --sidebar-accent-foreground: oklch(0.19 0.004 100);
+  --sidebar-border: oklch(0.912 0.012 92);
+  --sidebar-ring: oklch(0.68 0.13 42);
+
+  --shadow-glow: 0 18px 40px -22px oklch(0.565 0.135 40 / 0.45);
+  background-color: var(--background);
+}
+
+html[data-skin="duet"] body {
+  background-color: var(--background);
+}
+
+/* Texto em argila (no CRM o padrão é turquesa forte). */
+html[data-skin="duet"] .text-primary {
+  color: var(--primary);
+}
+
+/* Títulos de página e de seção em serifa editorial; números e dados seguem na sans. */
+html[data-skin="duet"] :is(h1, h2) {
+  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
+  font-weight: 450;
+  letter-spacing: -0.012em;
+  font-optical-sizing: auto;
+}
+
+/* Cartões: borda quente e sombra difusa tingida no papel, nunca cinza-azulada. */
+html[data-skin="duet"] :is(.surface-card, .crm-panel) {
+  border-color: var(--border);
+  box-shadow:
+    0 1px 2px oklch(0.45 0.03 70 / 0.05),
+    0 14px 32px -26px oklch(0.45 0.03 70 / 0.35);
+}
+
+html[data-skin="duet"] ::selection {
+  background: oklch(0.88 0.06 50);
+  color: oklch(0.19 0.004 100);
+}

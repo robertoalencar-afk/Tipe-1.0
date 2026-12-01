@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { TipeLogo } from "@/components/tipe/Logo";
 import { cn } from "@/lib/utils";
+import { SkinPicker } from "@/components/tipe/SkinPicker";
+import { useSkin } from "@/lib/tipe/skin";
 
 /**
  * Moldura das áreas internas (restaurante e garçom): barra superior leve e
@@ -22,6 +24,7 @@ export function AreaShell({
   wide?: boolean;
 }) {
   const w = wide ? "max-w-[88rem]" : "max-w-3xl";
+  useSkin(true);
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-30 border-b border-border bg-background/85 backdrop-blur-xl print:hidden">
@@ -33,7 +36,10 @@ export function AreaShell({
               {eyebrow}
             </span>
           </div>
-          <div className="flex items-center gap-1">{actions}</div>
+          <div className="flex items-center gap-1">
+            <SkinPicker />
+            {actions}
+          </div>
         </div>
       </header>
       <main className={cn("mx-auto px-4 pb-24 pt-8 sm:px-6 lg:pb-16 lg:pt-10", w)}>

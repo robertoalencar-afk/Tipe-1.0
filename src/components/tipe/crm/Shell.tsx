@@ -59,6 +59,8 @@ import { resetDemo } from "@/lib/tipe/crm/store";
 import { useCrm, useOrgData } from "./context";
 import { QuickCreate } from "./forms";
 import { Avatar, relative } from "./ui";
+import { SkinPicker } from "@/components/tipe/SkinPicker";
+import { useSkin } from "@/lib/tipe/skin";
 
 // Moldura do CRM: logotipo oficial da Tipe, navegação em pílula por camada do ecossistema
 // (comercial, restaurantes, clientes) e, logo abaixo, as páginas da camada ativa.
@@ -672,6 +674,7 @@ function UserMenu() {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
+  useSkin(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { org } = useCrm();
   const path = useRouterState({ select: (r) => r.location.pathname });
@@ -709,6 +712,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <GlobalSearch />
             <QuickActions />
             <Notifications />
+            <SkinPicker className="hidden sm:grid" />
             <UserMenu />
           </div>
         </div>
