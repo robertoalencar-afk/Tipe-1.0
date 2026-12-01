@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SenhaForteInput } from "@/components/tipe/SenhaForte";
 import { avaliarSenha, mensagemErroSenha, SENHA_MAX, SENHA_MIN } from "@/lib/tipe/senha";
-import { PLANS, SETUP_PROMO, type PlanId } from "@/lib/tipe/plans";
+import { idealEmFrase, PLANS, SETUP_PROMO, type PlanId } from "@/lib/tipe/plans";
 import { signupRestaurant } from "@/lib/tipe/subscription.functions";
 import { recordLegalAcceptance } from "@/lib/tipe/legal.functions";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -401,6 +401,9 @@ function Cadastro() {
                       : p.setupPrice
                         ? `+ ${reais(p.setupPrice)} implantação`
                         : "Implantação grátis"}
+                  </span>
+                  <span className="col-span-2 mt-2 text-sm text-foreground/80">
+                    Ideal para {idealEmFrase(p.idealPara)}
                   </span>
                   {p.id === "profissional" && (
                     <span className="col-span-2 mt-2 text-[0.8rem] font-medium text-brand-strong">

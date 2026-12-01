@@ -13,6 +13,7 @@ export const PLANS = [
     maxTables: 10,
     setupPrice: 0,
     setupRegular: 200,
+    idealPara: ["Lanchonetes", "Cafés", "Barracas de praia", "Açaí e sorveterias", "Quiosques"],
     features: [
       "Pagamento na mesa por QR Code",
       "Gorjeta extra para a equipe",
@@ -32,6 +33,13 @@ export const PLANS = [
     setupPrice: 0,
     setupRegular: 200,
     popular: true,
+    idealPara: [
+      "Restaurantes",
+      "Bares",
+      "Pizzarias",
+      "Hamburguerias",
+      "Barracas de praia",
+    ],
     features: [
       "Tudo do Essencial",
       "Integração via API TIPE",
@@ -47,9 +55,22 @@ export const PLANS = [
     maxTables: 40,
     setupPrice: 0,
     setupRegular: 0,
+    idealPara: [
+      "Restaurantes grandes",
+      "Churrascarias",
+      "Beach clubs",
+      "Cervejarias",
+      "Casas de show",
+    ],
     features: ["Tudo do Profissional", "Controle de caixa", "Suporte prioritário"],
   },
 ] as const;
+export const IDEAL_PERSONALIZADO = ["Redes e franquias", "Food halls", "Hotéis e resorts"];
+/** "lanchonetes, cafés e barracas de praia": os primeiros tipos do plano, em frase. */
+export const idealEmFrase = (tipos: readonly string[], n = 3) => {
+  const t = tipos.slice(0, n).map((x) => x.toLowerCase());
+  return t.length > 1 ? `${t.slice(0, -1).join(", ")} e ${t[t.length - 1]}` : (t[0] ?? "");
+};
 export type PlanId = (typeof PLANS)[number]["id"];
 export const planById = (id: string) => PLANS.find((p) => p.id === id);
 export const priceLabel = (v: number) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2 });
