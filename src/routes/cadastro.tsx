@@ -4,19 +4,30 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
-import { MailCheck } from "lucide-react";
+import { MailCheck, Minus, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { TipeLogo } from "@/components/tipe/Logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SenhaForteInput } from "@/components/tipe/SenhaForte";
 import { avaliarSenha, mensagemErroSenha, SENHA_MAX, SENHA_MIN } from "@/lib/tipe/senha";
-import { PLANS, type PlanId } from "@/lib/tipe/plans";
+import { PLANS, SETUP_PROMO, type PlanId } from "@/lib/tipe/plans";
 import { signupRestaurant } from "@/lib/tipe/subscription.functions";
 import { recordLegalAcceptance } from "@/lib/tipe/legal.functions";
 import { Checkbox } from "@/components/ui/checkbox";
 import { MSG_CAPTCHA_FALHOU, ehErroCaptcha, useTurnstile } from "@/components/tipe/Turnstile";
-import { SalaoMesas } from "@/components/tipe/contratacao/SalaoMesas";
+import mesaV720 from "@/assets/cenas/cena-mesa-liberada-vertical-720.webp";
+import mesaV1440 from "@/assets/cenas/cena-mesa-liberada-vertical-1440.webp";
+import mesa800 from "@/assets/cenas/cena-mesa-liberada-800.webp";
+import mesa1600 from "@/assets/cenas/cena-mesa-liberada-1600.webp";
+import donoV720 from "@/assets/cenas/cena-dono-vertical-720.webp";
+import donoV1440 from "@/assets/cenas/cena-dono-vertical-1440.webp";
+import dono800 from "@/assets/cenas/cena-dono-800.webp";
+import dono1600 from "@/assets/cenas/cena-dono-1600.webp";
+import caixaV720 from "@/assets/cenas/cena-caixa-vertical-720.webp";
+import caixaV1440 from "@/assets/cenas/cena-caixa-vertical-1440.webp";
+import caixa800 from "@/assets/cenas/cena-caixa-800.webp";
+import caixa1600 from "@/assets/cenas/cena-caixa-1600.webp";
 import { PagamentoPlano } from "@/components/tipe/contratacao/PagamentoPlano";
 
 export const Route = createFileRoute("/cadastro")({
@@ -32,16 +43,17 @@ export const Route = createFileRoute("/cadastro")({
   }),
   head: () => ({
     meta: [
-      { title: "Contrate a Tipe para o seu restaurante | Tipe" },
+      { title: "Aderir à Tipe | Tipe" },
       {
         name: "description",
         content:
           "Escolha o plano pelo número de mesas, pague com Pix e comece a receber pelas mesas hoje.",
       },
-      { property: "og:title", content: "Contrate a Tipe para o seu restaurante" },
+      { property: "og:title", content: "Aderir à Tipe" },
       {
         property: "og:description",
-        content: "Planos mensais pelo número de mesas, sem fidelidade. Pagamento na hora com Pix.",
+        content:
+          "Planos mensais pelo número de mesas, sem fidelidade e com implantação grátis por tempo limitado. Pagamento na hora com Pix.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -51,6 +63,34 @@ export const Route = createFileRoute("/cadastro")({
 });
 
 const PENDING = "tipe:cadastro-pendente";
+
+// Foto do salão à esquerda: uma por passo, troca conforme o passo entra na tela.
+const CENAS = [
+  {
+    v: `${mesaV720} 720w, ${mesaV1440} 1440w`,
+    h: `${mesa800} 800w, ${mesa1600} 1600w`,
+    src: mesa800,
+    alt: "Mesa posta no salão de um restaurante",
+    titulo: "Do tamanho do seu salão.",
+    sub: "O plano acompanha o número de mesas.",
+  },
+  {
+    v: `${donoV720} 720w, ${donoV1440} 1440w`,
+    h: `${dono800} 800w, ${dono1600} 1600w`,
+    src: dono800,
+    alt: "Dono acompanhando o salão pelo painel da Tipe",
+    titulo: "Seu painel, seu salão.",
+    sub: "Mesas, cardápio e equipe no mesmo lugar.",
+  },
+  {
+    v: `${caixaV720} 720w, ${caixaV1440} 1440w`,
+    h: `${caixa800} 800w, ${caixa1600} 1600w`,
+    src: caixa800,
+    alt: "Caixa de restaurante",
+    titulo: "Pix confirmado, painel aberto.",
+    sub: "Sem boleto, sem esperar compensar.",
+  },
+] as const;
 type Dados = {
   displayName: string;
   name: string;
@@ -118,6 +158,35 @@ function Cadastro() {
   const [pagamento, setPagamento] = useState<{ slug: string; plan: PlanId } | null>(
     pagar ? { slug: pagar, plan: plano ?? "essencial" } : null,
   );
+  const [etapa, setEtapa] = useState<0 | 1 | 2>(pagar ? 2 : 0);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) =>
+        es.forEach((e) => {
+          if (e.isIntersecting)
+            setEtapa(Number((e.target as HTMLElement).dataset["etapa"]) as 0 | 1 | 2);
+        }),
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    document.querySelectorAll("[data-etapa]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [aguardandoEmail]);
+  // A barra do total fica fixa embaixo: WhatsApp e Lebre sobem acima dela.
+  const barra = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = barra.current;
+    const raiz = document.documentElement.style;
+    if (!el) {
+      raiz.removeProperty("--barra-fixa");
+      return;
+    }
+    const ro = new ResizeObserver(() => raiz.setProperty("--barra-fixa", `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      raiz.removeProperty("--barra-fixa");
+    };
+  }, [pagamento, aguardandoEmail]);
   const abrirPainel = async (slug: string) => {
     await qc.invalidateQueries({ queryKey: ["access"] });
     navigate({ to: "/$restaurante", params: { restaurante: slug } });
@@ -125,6 +194,16 @@ function Cadastro() {
   // A régua de mesas escolhe o menor plano que comporta o salão.
   const planoDasMesas = (n: number): PlanId => (PLANS.find((p) => n <= p.maxTables) ?? PLANS[2]).id;
   const plan = PLANS.find((p) => p.id === f.plan) ?? PLANS[0];
+  // Escolher o plano leva a contagem de mesas para dentro da faixa dele.
+  const escolherPlano = (id: PlanId) => {
+    const i = PLANS.findIndex((p) => p.id === id);
+    const min = i > 0 ? PLANS[i - 1]!.maxTables + 1 : 1;
+    setF((v) => ({
+      ...v,
+      plan: id,
+      tables: Math.min(Math.max(v.tables, min), PLANS[i]!.maxTables),
+    }));
+  };
   const mudarMesas = (n: number) => setF((v) => ({ ...v, tables: n, plan: planoDasMesas(n) }));
 
   async function criarRestaurante(d: Dados) {
@@ -216,7 +295,9 @@ function Cadastro() {
 
   const campo = "block text-sm font-medium";
   const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  const reais = (v: number) => brl(v).replace(",00", "");
   const hoje = plan.fullPrice + plan.setupPrice;
+  const bloqueado = enviando || logado === null || (!logado && captcha.pendente);
 
   if (aguardandoEmail) {
     return (
@@ -234,280 +315,337 @@ function Cadastro() {
     );
   }
 
+  const cena = CENAS[etapa];
   return (
-    <main className="min-h-screen bg-background">
-      <section className="bg-brand-soft">
-        <header className="mx-auto flex max-w-[90rem] items-center justify-between px-4 py-4 sm:px-14 sm:py-5">
-          <Link to="/" aria-label="Tipe, voltar ao site">
-            <TipeLogo variant="dark" className="h-7 sm:h-8" />
-          </Link>
-          {logado === false && (
-            <Link
-              to="/entrar"
-              search={{ r: "/cadastro" }}
-              className="text-[0.95rem] font-medium hover:underline"
-            >
+    <main className="min-h-screen bg-background lg:grid lg:grid-cols-2">
+      <aside
+        aria-label="Fotos de restaurantes"
+        className="relative h-[42svh] overflow-hidden bg-ink lg:sticky lg:top-0 lg:h-svh"
+      >
+        {CENAS.map((c, i) => (
+          <picture key={c.src}>
+            <source media="(min-width: 1024px)" srcSet={c.v} sizes="50vw" />
+            <img
+              src={c.src}
+              srcSet={c.h}
+              sizes="100vw"
+              alt={i === etapa ? c.alt : ""}
+              aria-hidden={i !== etapa}
+              fetchPriority={i === 0 ? "high" : "low"}
+              className={`absolute inset-0 h-full w-full object-cover motion-safe:transition-[opacity,transform] motion-safe:duration-[800ms,6000ms] motion-safe:ease-out ${i === etapa ? "scale-100 opacity-100" : "scale-[1.06] opacity-0"}`}
+            />
+          </picture>
+        ))}
+        <Link
+          to="/"
+          aria-label="Tipe, voltar ao site"
+          className="absolute left-5 top-4 z-10 sm:left-10 sm:top-7"
+        >
+          <TipeLogo variant="light" className="h-6 sm:h-7" />
+        </Link>
+        <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-[oklch(0.15_0.02_250/0.8)] to-transparent px-5 pb-5 pt-24 text-white sm:px-10 sm:pb-9">
+          <p
+            aria-live="polite"
+            className="text-[clamp(1.4rem,1.1rem+1.2vw,2rem)] font-medium leading-tight tracking-[-0.03em]"
+          >
+            {cena.titulo}
+          </p>
+          <p className="mt-1 text-[0.95rem] text-white/85">{cena.sub}</p>
+        </div>
+      </aside>
+
+      <form
+        id="cadastro-form"
+        onSubmit={enviar}
+        className="mx-auto w-full max-w-[42rem] px-5 pb-40 pt-7 sm:px-10 lg:px-16 lg:pt-10"
+      >
+        {logado === false && (
+          <p className="hidden text-right text-[0.95rem] lg:block">
+            Já tem conta?{" "}
+            <Link to="/entrar" search={{ r: "/cadastro" }} className="font-medium underline">
               Entrar
             </Link>
-          )}
-        </header>
+          </p>
+        )}
+        <h1 className="text-[clamp(2.6rem,1.6rem+3.4vw,4rem)] font-medium leading-[0.98] tracking-[-0.05em] lg:mt-6">
+          Aderir à Tipe.
+        </h1>
+        <p className="mt-3 max-w-[38ch] text-[clamp(1.05rem,1rem+0.3vw,1.2rem)]">
+          Três passos, um Pix e a sua casa recebe pelas mesas hoje à noite.
+        </p>
 
-        <div className="mx-auto grid max-w-[90rem] items-center gap-8 px-4 pb-12 pt-2 sm:px-14 sm:pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
-          <div>
-            <h1 className="text-balance text-[clamp(2.6rem,1.5rem+4.2vw,5rem)] font-medium leading-[0.95] tracking-[-0.05em]">
-              Quantas mesas tem a sua casa?
-            </h1>
-            <p className="mt-4 max-w-[34ch] text-[clamp(1.05rem,0.95rem+0.4vw,1.25rem)]">
-              A Tipe escolhe o plano pelo tamanho do salão. Pague com Pix e comece a receber pelas
-              mesas hoje.
-            </p>
-            <div className="mt-7 max-w-md">
-              <label
-                htmlFor="mesas"
-                className="flex items-baseline justify-between text-[0.95rem] font-medium"
-              >
-                Mesas no salão{" "}
-                <span className="tabular-nums">
-                  {f.tables} {f.tables === 1 ? "mesa" : "mesas"}
-                </span>
-              </label>
-              <input
-                id="mesas"
-                type="range"
-                min={1}
-                max={40}
-                value={Math.min(f.tables, 40)}
-                onChange={(e) => mudarMesas(Number(e.target.value))}
-                aria-valuetext={`${f.tables} mesas, plano ${plan.name}`}
-                className="mt-3 h-8 w-full cursor-pointer accent-[var(--brand-primary-strong)]"
-              />
-              <p className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="money whitespace-nowrap text-[clamp(2.5rem,2rem+2vw,3.5rem)] font-medium leading-none tracking-[-0.045em]">
-                  {brl(plan.fullPrice).replace(",00", "")}
-                </span>
-                <span className="text-[1.05rem]">
-                  por mês · {plan.name}, até {plan.maxTables} mesas
-                </span>
-              </p>
-              <p className="mt-3 text-sm text-muted-foreground">
-                Mais de 40 mesas?{" "}
-                <Link to="/solicitar-demonstracao" className="text-foreground underline">
-                  Fale com a gente
-                </Link>{" "}
-                para um plano personalizado.
-              </p>
+        <fieldset disabled={!!pagamento} className={pagamento ? "opacity-50" : ""}>
+          <section data-etapa={0} className="mt-12 scroll-mt-8 lg:mt-16">
+            <h2 className="text-[clamp(1.5rem,1.3rem+0.8vw,1.8rem)] font-medium tracking-[-0.03em]">
+              Mesas. <span className="text-muted-foreground">Qual é o tamanho do salão?</span>
+            </h2>
+            <div role="radiogroup" aria-label="Plano" className="mt-5 grid gap-3">
+              {PLANS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={f.plan === p.id}
+                  onClick={() => escolherPlano(p.id)}
+                  className={`grid grid-cols-[1fr_auto] gap-x-4 gap-y-0.5 rounded-[1.25rem] border-2 bg-card px-5 py-5 text-left transition-colors sm:px-6 ${f.plan === p.id ? "border-foreground" : "border-border hover:border-foreground/30"}`}
+                >
+                  <span className="text-[1.35rem] font-medium tracking-[-0.02em]">{p.name}</span>
+                  <span className="money text-right text-[1.25rem] font-medium">
+                    {reais(p.fullPrice)}
+                    <span className="text-sm font-normal text-muted-foreground">/mês</span>
+                  </span>
+                  <span className="text-sm text-muted-foreground">Até {p.maxTables} mesas</span>
+                  <span className="text-right text-sm text-muted-foreground">
+                    {p.setupRegular && !p.setupPrice
+                      ? "Implantação grátis*"
+                      : p.setupPrice
+                        ? `+ ${reais(p.setupPrice)} implantação`
+                        : "Implantação grátis"}
+                  </span>
+                  {p.id === "profissional" && (
+                    <span className="col-span-2 mt-2 text-[0.8rem] font-medium text-brand-strong">
+                      Mais escolhido
+                    </span>
+                  )}
+                </button>
+              ))}
             </div>
-          </div>
-          <SalaoMesas mesas={f.tables} limite={plan.maxTables} />
-        </div>
-      </section>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <span id="mesas-rotulo" className="text-[0.95rem] font-medium">
+                Mesas no salão
+              </span>
+              <div className="flex items-center gap-1" role="group" aria-labelledby="mesas-rotulo">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  aria-label="Menos uma mesa"
+                  disabled={f.tables <= 1}
+                  onClick={() => mudarMesas(f.tables - 1)}
+                >
+                  <Minus />
+                </Button>
+                <output
+                  aria-live="polite"
+                  className="w-16 text-center text-lg font-medium tabular-nums"
+                >
+                  {f.tables}
+                </output>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon"
+                  aria-label="Mais uma mesa"
+                  disabled={f.tables >= 40}
+                  onClick={() => mudarMesas(f.tables + 1)}
+                >
+                  <Plus />
+                </Button>
+              </div>
+            </div>
+            <p className="mt-3 text-sm text-muted-foreground">
+              *{SETUP_PROMO}. Mais de 40 mesas?{" "}
+              <Link to="/solicitar-demonstracao" className="text-foreground underline">
+                Fale com a gente
+              </Link>
+              .
+            </p>
+          </section>
 
-      <div className="mx-auto grid max-w-[90rem] gap-10 px-4 py-12 sm:px-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
-        <form
-          onSubmit={enviar}
-          className={pagamento ? "hidden lg:block lg:opacity-40 lg:[&_*]:pointer-events-none" : ""}
-          aria-hidden={!!pagamento}
-        >
-          <h2 className="text-[clamp(1.9rem,1.5rem+1.4vw,2.6rem)] font-medium leading-none tracking-[-0.04em]">
-            Seu restaurante
-          </h2>
-          <div className="mt-7 space-y-4">
-            <label className={campo}>
-              Nome do restaurante
-              <Input
-                required
-                minLength={2}
-                maxLength={80}
-                autoComplete="organization"
-                className="mt-1.5"
-                value={f.name}
-                onChange={(e) =>
-                  setF({
-                    ...f,
-                    name: e.target.value,
-                    slug: slugEditado ? f.slug : slugDe(e.target.value),
-                  })
-                }
-              />
-            </label>
-            <div className="grid gap-4 sm:grid-cols-2">
+          <section data-etapa={1} className="mt-14 scroll-mt-8 lg:mt-20">
+            <h2 className="text-[clamp(1.5rem,1.3rem+0.8vw,1.8rem)] font-medium tracking-[-0.03em]">
+              Sua casa. <span className="text-muted-foreground">Para o painel e a nota.</span>
+            </h2>
+            <div className="mt-5 space-y-4">
               <label className={campo}>
-                CNPJ
+                Nome do restaurante
                 <Input
                   required
-                  inputMode="numeric"
-                  placeholder="00.000.000/0000-00"
+                  minLength={2}
+                  maxLength={80}
+                  autoComplete="organization"
+                  placeholder="Ex.: Bistrô da Praia"
                   className="mt-1.5"
-                  value={mascaraCnpj(f.cnpj)}
+                  value={f.name}
                   onChange={(e) =>
-                    setF({ ...f, cnpj: e.target.value.replace(/\D/g, "").slice(0, 14) })
+                    setF({
+                      ...f,
+                      name: e.target.value,
+                      slug: slugEditado ? f.slug : slugDe(e.target.value),
+                    })
                   }
                 />
               </label>
-              <label className={campo}>
-                WhatsApp
-                <Input
-                  type="tel"
-                  autoComplete="tel"
-                  placeholder="(85) 90000-0000"
-                  maxLength={30}
-                  className="mt-1.5"
-                  value={f.phone}
-                  onChange={(e) => setF({ ...f, phone: e.target.value })}
-                />
-              </label>
-            </div>
-            <label className={campo}>
-              Endereço completo
-              <Input
-                required
-                minLength={8}
-                maxLength={160}
-                autoComplete="street-address"
-                placeholder="Rua, número, bairro, cidade – UF"
-                className="mt-1.5"
-                value={f.address}
-                onChange={(e) => setF({ ...f, address: e.target.value })}
-              />
-            </label>
-            <label className={campo}>
-              Endereço na Tipe
-              <div className="mt-1.5 flex items-center rounded-[0.9rem] border border-input bg-card pl-4 text-base focus-within:border-foreground">
-                <span className="text-muted-foreground">tipe.digital/</span>
-                <input
-                  required
-                  pattern="[a-z0-9-]{2,64}"
-                  className="h-12 min-w-0 flex-1 bg-transparent px-1 outline-none"
-                  value={f.slug}
-                  onChange={(e) => {
-                    setSlugEditado(true);
-                    setF({ ...f, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") });
-                  }}
-                />
-              </div>
-            </label>
-
-            <h3 className="pt-6 text-xl font-medium tracking-[-0.025em]">Seu acesso</h3>
-            <label className={campo}>
-              Seu nome completo
-              <Input
-                required
-                minLength={2}
-                maxLength={80}
-                autoComplete="name"
-                className="mt-1.5"
-                value={f.displayName}
-                onChange={(e) => setF({ ...f, displayName: e.target.value })}
-              />
-            </label>
-            {logado === false && (
-              <>
+              <div className="grid gap-4 sm:grid-cols-2">
                 <label className={campo}>
-                  E-mail
+                  CNPJ
                   <Input
-                    type="email"
                     required
-                    autoComplete="email"
+                    inputMode="numeric"
+                    placeholder="00.000.000/0000-00"
                     className="mt-1.5"
-                    value={conta.email}
-                    onChange={(e) => setConta({ ...conta, email: e.target.value })}
+                    value={mascaraCnpj(f.cnpj)}
+                    onChange={(e) =>
+                      setF({ ...f, cnpj: e.target.value.replace(/\D/g, "").slice(0, 14) })
+                    }
                   />
                 </label>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <SenhaForteInput
-                    id="cadastro-senha"
-                    className={campo}
-                    value={conta.senha}
-                    onChange={(v) => setConta({ ...conta, senha: v })}
-                    contexto={{ email: conta.email, nomes: [f.displayName] }}
+                <label className={campo}>
+                  WhatsApp
+                  <Input
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder="(85) 90000-0000"
+                    maxLength={30}
+                    className="mt-1.5"
+                    value={f.phone}
+                    onChange={(e) => setF({ ...f, phone: e.target.value })}
                   />
+                </label>
+              </div>
+              <label className={campo}>
+                Endereço completo
+                <Input
+                  required
+                  minLength={8}
+                  maxLength={160}
+                  autoComplete="street-address"
+                  placeholder="Rua, número, bairro, cidade – UF"
+                  className="mt-1.5"
+                  value={f.address}
+                  onChange={(e) => setF({ ...f, address: e.target.value })}
+                />
+              </label>
+              <label className={campo}>
+                Endereço na Tipe
+                <div className="mt-1.5 flex items-center rounded-[0.9rem] border border-input bg-card pl-4 text-base focus-within:border-foreground">
+                  <span className="text-muted-foreground">tipe.digital/</span>
+                  <input
+                    required
+                    pattern="[a-z0-9-]{2,64}"
+                    className="h-12 min-w-0 flex-1 bg-transparent px-1 outline-none"
+                    value={f.slug}
+                    onChange={(e) => {
+                      setSlugEditado(true);
+                      setF({ ...f, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") });
+                    }}
+                  />
+                </div>
+              </label>
+              <label className={campo}>
+                Seu nome completo
+                <Input
+                  required
+                  minLength={2}
+                  maxLength={80}
+                  autoComplete="name"
+                  className="mt-1.5"
+                  value={f.displayName}
+                  onChange={(e) => setF({ ...f, displayName: e.target.value })}
+                />
+              </label>
+              {logado === false && (
+                <>
                   <label className={campo}>
-                    Confirmar senha
+                    E-mail de acesso
                     <Input
-                      type="password"
+                      type="email"
                       required
-                      minLength={SENHA_MIN}
-                      maxLength={SENHA_MAX}
-                      autoComplete="new-password"
+                      autoComplete="email"
+                      placeholder="voce@restaurante.com.br"
                       className="mt-1.5"
-                      value={conta.senha2}
-                      onChange={(e) => setConta({ ...conta, senha2: e.target.value })}
+                      value={conta.email}
+                      onChange={(e) => setConta({ ...conta, email: e.target.value })}
                     />
                   </label>
-                </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <SenhaForteInput
+                      id="cadastro-senha"
+                      className={campo}
+                      value={conta.senha}
+                      onChange={(v) => setConta({ ...conta, senha: v })}
+                      contexto={{ email: conta.email, nomes: [f.displayName] }}
+                    />
+                    <label className={campo}>
+                      Confirmar senha
+                      <Input
+                        type="password"
+                        required
+                        minLength={SENHA_MIN}
+                        maxLength={SENHA_MAX}
+                        autoComplete="new-password"
+                        className="mt-1.5"
+                        value={conta.senha2}
+                        onChange={(e) => setConta({ ...conta, senha2: e.target.value })}
+                      />
+                    </label>
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    Senhas vazadas na internet são recusadas. Já tem conta?{" "}
+                    <Link
+                      to="/entrar"
+                      search={{ r: "/cadastro" }}
+                      className="text-foreground underline"
+                    >
+                      Entre aqui
+                    </Link>
+                    .
+                  </p>
+                </>
+              )}
+              {logado && (
                 <p className="text-sm text-muted-foreground">
-                  Senhas vazadas na internet são recusadas. Já tem conta?{" "}
+                  Você está conectado; o restaurante será vinculado à sua conta.
+                </p>
+              )}
+              <div className="flex items-start gap-3 pt-2">
+                <Checkbox
+                  id="aceite-parceiro"
+                  checked={aceite}
+                  onCheckedChange={(v) => setAceite(v === true)}
+                  className="mt-0.5"
+                />
+                <label htmlFor="aceite-parceiro" className="text-sm text-muted-foreground">
+                  Li e aceito os{" "}
                   <Link
-                    to="/entrar"
-                    search={{ r: "/cadastro" }}
+                    to="/legal/$livro"
+                    params={{ livro: "parceiros" }}
+                    target="_blank"
                     className="text-foreground underline"
                   >
-                    Entre aqui
+                    Termos para Parceiros
+                  </Link>{" "}
+                  e a{" "}
+                  <Link
+                    to="/legal/$livro"
+                    params={{ livro: "privacidade" }}
+                    target="_blank"
+                    className="text-foreground underline"
+                  >
+                    Política de Privacidade
                   </Link>
-                  .
-                </p>
-              </>
-            )}
-            {logado && (
-              <p className="text-sm text-muted-foreground">
-                Você está conectado; o restaurante será vinculado à sua conta.
-              </p>
-            )}
-
-            <div className="flex items-start gap-3 pt-2">
-              <Checkbox
-                id="aceite-parceiro"
-                checked={aceite}
-                onCheckedChange={(v) => setAceite(v === true)}
-                className="mt-0.5"
-              />
-              <label htmlFor="aceite-parceiro" className="text-sm text-muted-foreground">
-                Li e aceito os{" "}
-                <Link
-                  to="/legal/$livro"
-                  params={{ livro: "parceiros" }}
-                  target="_blank"
-                  className="text-foreground underline"
-                >
-                  Termos para Parceiros
-                </Link>{" "}
-                e a{" "}
-                <Link
-                  to="/legal/$livro"
-                  params={{ livro: "privacidade" }}
-                  target="_blank"
-                  className="text-foreground underline"
-                >
-                  Política de Privacidade
-                </Link>
-                . Nada é cobrado até você confirmar o pagamento.
-              </label>
+                  . Nada é cobrado até você confirmar o pagamento.
+                </label>
+              </div>
+              {!logado && captcha.elemento}
             </div>
-            {!logado && captcha.elemento}
-            <Button
-              type="submit"
-              size="lg"
-              className="w-full lg:hidden"
-              disabled={enviando || logado === null || (!logado && captcha.pendente)}
-            >
-              {enviando ? "Cadastrando…" : `Continuar para o pagamento`}
-            </Button>
-          </div>
-        </form>
+          </section>
+        </fieldset>
 
         <section
           id="pagamento"
+          data-etapa={2}
           aria-labelledby="pagamento-titulo"
-          className="order-first h-fit scroll-mt-6 rounded-[1.75rem] bg-ink lg:order-none p-6 text-white sm:rounded-[2rem] sm:p-10 lg:sticky lg:top-6"
+          className="mt-14 scroll-mt-8 lg:mt-20"
         >
           <h2
             id="pagamento-titulo"
-            className="text-[clamp(1.9rem,1.5rem+1.4vw,2.6rem)] font-medium leading-none tracking-[-0.04em]"
+            className="text-[clamp(1.5rem,1.3rem+0.8vw,1.8rem)] font-medium tracking-[-0.03em]"
           >
-            {pagamento ? "Pague e libere o painel" : "Total hoje"}
+            Pagamento. <span className="text-muted-foreground">Liberado na hora.</span>
           </h2>
           {pagamento ? (
-            <div className="mt-6">
+            <div className="mt-5 rounded-[1.75rem] bg-ink p-6 text-white sm:p-8">
               <PagamentoPlano
                 slug={pagamento.slug}
                 plan={pagamento.plan}
@@ -517,61 +655,68 @@ function Cadastro() {
             </div>
           ) : (
             <>
-              <p className="money mt-6 text-[clamp(3rem,2rem+4vw,4.5rem)] font-medium leading-none tracking-[-0.05em]">
-                {brl(hoje)}
-              </p>
-              <p className="money mt-3 text-[0.95rem] text-white/75">
-                {brl(plan.fullPrice)} da mensalidade
-                {plan.setupPrice
-                  ? ` + ${brl(plan.setupPrice)} de implantação (uma vez só)`
-                  : ", implantação grátis"}
-                . Depois, {brl(plan.fullPrice)} por mês, sem fidelidade.
-              </p>
-              <div role="radiogroup" aria-label="Plano" className="mt-6 grid grid-cols-3 gap-2">
-                {PLANS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={f.plan === p.id}
-                    onClick={() =>
-                      setF({ ...f, plan: p.id, tables: Math.min(f.tables, p.maxTables) })
-                    }
-                    className={`rounded-2xl border-2 p-3 text-left transition-colors ${f.plan === p.id ? "border-white bg-white text-foreground" : "border-transparent bg-white/10 hover:bg-white/15"}`}
+              <ul className="mt-5 grid gap-2.5">
+                {(
+                  [
+                    ["PIX", "Pix", "bg-[oklch(0.62_0.12_180)] text-white"],
+                    ["G Pay", "Google Pay", "border border-black/10 bg-white text-neutral-700"],
+                    ["Pay", "Apple Pay", "bg-black text-white"],
+                  ] as const
+                ).map(([marca, nome, cor]) => (
+                  <li
+                    key={nome}
+                    className="flex h-16 items-center gap-3 rounded-2xl border border-border bg-card px-4 font-medium"
                   >
-                    <span className="block font-medium">{p.name}</span>
                     <span
-                      className={`money block text-xs ${f.plan === p.id ? "text-muted-foreground" : "text-white/70"}`}
+                      className={`grid h-6 w-9 shrink-0 place-items-center rounded-md text-[0.6rem] font-bold ${cor}`}
                     >
-                      até {p.maxTables} mesas
+                      {marca}
                     </span>
-                  </button>
+                    {nome}
+                    <span className="ml-auto text-sm font-normal text-muted-foreground">
+                      Aprovado na hora
+                    </span>
+                  </li>
                 ))}
-              </div>
-              <ul className="mt-6 space-y-2 text-[0.95rem] text-white/85">
-                <li>Pix, Google Pay e Apple Pay, aprovados na hora</li>
-                <li>{plan.features.slice(-3).join(" · ")}</li>
               </ul>
-              <Button
-                type="button"
-                variant="brand"
-                size="lg"
-                className="mt-6 hidden w-full text-[1.05rem] lg:flex"
-                disabled={enviando || logado === null || (!logado && captcha.pendente)}
-                onClick={() =>
-                  (document.querySelector("main form") as HTMLFormElement | null)?.requestSubmit()
-                }
-              >
-                {enviando ? "Cadastrando…" : "Continuar para o pagamento"}
-              </Button>
-              <p className="mt-4 text-sm text-white/70">
-                Pagamento processado pelo Pagar.me. O painel libera sozinho quando o pagamento é
-                confirmado.
+              <p className="mt-4 text-sm text-muted-foreground">
+                Você escolhe a forma de pagamento logo depois de criar a conta, nesta mesma tela.
+                Processado pelo Pagar.me; o painel libera sozinho quando o pagamento é confirmado.
               </p>
             </>
           )}
         </section>
-      </div>
+      </form>
+
+      {!pagamento && (
+        <div
+          ref={barra}
+          className="fixed inset-x-0 bottom-0 z-20 border-t border-border bg-background/95 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:px-10 lg:left-1/2 lg:px-16 lg:py-4"
+        >
+          <div className="mx-auto flex max-w-[42rem] items-center gap-4 lg:max-w-none">
+            <p className="text-sm text-muted-foreground">
+              Total hoje
+              <span className="money block text-[clamp(1.35rem,1.2rem+0.6vw,1.65rem)] font-medium leading-tight tracking-[-0.03em] text-foreground">
+                {brl(hoje)}
+              </span>
+            </p>
+            <p className="hidden whitespace-nowrap text-sm text-muted-foreground sm:block">
+              Depois {reais(plan.fullPrice)}/mês, sem fidelidade
+              <span className="block">Implantação grátis*</span>
+            </p>
+            <Button
+              type="submit"
+              form="cadastro-form"
+              variant="brand"
+              size="lg"
+              className="ml-auto px-6 sm:px-8"
+              disabled={bloqueado}
+            >
+              {enviando ? "Cadastrando…" : "Continuar para o pagamento"}
+            </Button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

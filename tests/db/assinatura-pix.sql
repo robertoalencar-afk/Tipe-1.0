@@ -10,7 +10,7 @@ DO $$
 DECLARE v_rid uuid; r text; a jsonb; v_end timestamptz;
 BEGIN
   INSERT INTO restaurants (slug, name) VALUES ('pix-plano', 'Plano Pix') RETURNING id INTO v_rid;
-  PERFORM pg_temp.ok((SELECT setup_price FROM plan_catalog WHERE id = 'essencial') = 200, 'Essencial tem implantação de R$ 200');
+  PERFORM pg_temp.ok((SELECT setup_price FROM plan_catalog WHERE id = 'essencial') = 0, 'Implantação grátis no Essencial');
   PERFORM pg_temp.ok((SELECT setup_price FROM plan_catalog WHERE id = 'premium') = 0, 'Premium não cobra implantação');
 
   INSERT INTO plan_payments (restaurant_id, plan, method, monthly_cents, setup_cents, amount_cents, idempotency_key, provider_order_id)

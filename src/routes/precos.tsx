@@ -46,7 +46,7 @@ const PERGUNTAS: [string, string][] = [
   ],
   [
     "Tem fidelidade?",
-    "Os planos mensais não têm fidelidade. A implantação custa R$ 200 no Essencial e no Profissional e é grátis a partir do Premium.",
+    "Os planos mensais não têm fidelidade. A implantação está grátis em todos os planos, por tempo limitado.",
   ],
   [
     "Como contratar?",

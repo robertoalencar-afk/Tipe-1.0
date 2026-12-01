@@ -3009,3 +3009,9 @@
     opacity: 1;
   }
 }
+
+/* Página com barra fixa embaixo (ex.: total da contratação): WhatsApp e Lebre sobem acima dela. */
+.flutuante-tipe {
+  translate: 0 calc(-1 * var(--barra-fixa, 0px));
+  transition-property: translate, transform;
+}

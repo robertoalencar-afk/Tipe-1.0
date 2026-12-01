@@ -6,7 +6,7 @@
  * Fonte dos planos: src/lib/tipe/plans.ts (preços só aparecem com SHOW_PLAN_PRICES).
  */
 import { Check, Minus, Sparkles } from "lucide-react";
-import { PLANS, SHOW_PLAN_PRICES } from "@/lib/tipe/plans";
+import { PLANS, SETUP_PROMO, SHOW_PLAN_PRICES } from "@/lib/tipe/plans";
 import { Reveal } from "@/components/tipe/landing/motion";
 import { cn } from "@/lib/utils";
 import { SetaFios } from "./Bigode";
@@ -49,7 +49,9 @@ const CARTOES: Cartao[] = [
       mesas: `Até ${p.maxTables} mesas`,
       implantacao: p.setupPrice
         ? `Implantação única de R$ ${reais(p.setupPrice)}`
-        : "Implantação grátis",
+        : p.setupRegular
+          ? SETUP_PROMO
+          : "Implantação grátis",
       popular: "popular" in p ? Boolean(p.popular) : false,
       base,
       itens: base ? itens.slice(1) : itens,
@@ -256,7 +258,7 @@ const COMPARACAO: { grupo: string; linhas: Linha[] }[] = [
     grupo: "Integração e suporte",
     linhas: [
       ["Integração via API TIPE", false, true, true],
-      ["Implantação acompanhada", "R$ 200", "R$ 200", "Grátis"],
+      ["Implantação acompanhada", "Grátis", "Grátis", "Grátis"],
       ["Suporte prioritário", false, false, true],
     ],
   },

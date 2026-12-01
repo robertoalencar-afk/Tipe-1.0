@@ -10,8 +10,8 @@
 
 ALTER TABLE public.plan_catalog ADD COLUMN IF NOT EXISTS setup_price numeric(10,2) NOT NULL DEFAULT 0
   CHECK (setup_price >= 0);
--- Implantação aprovada por Roberto em 13/11/2026 (plans.ts): R$ 200 no Essencial e no Profissional; grátis a partir do Premium.
-UPDATE public.plan_catalog SET setup_price = 200 WHERE id IN ('essencial', 'profissional') AND setup_price = 0;
+-- Preço de implantação por plano. Desde 01/12/2026 está grátis em todos (promoção por tempo limitado);
+-- para voltar a cobrar, basta um UPDATE aqui em nova migração.
 
 ALTER TABLE public.restaurant_subscriptions
   ADD COLUMN IF NOT EXISTS manual_billing boolean NOT NULL DEFAULT false,
