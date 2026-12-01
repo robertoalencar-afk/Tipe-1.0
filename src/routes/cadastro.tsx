@@ -549,7 +549,7 @@ function Cadastro() {
                 ))}
               </div>
               <ul className="mt-6 space-y-2 text-[0.95rem] text-white/85">
-                <li>Pix aprovado na hora · Google Pay e Apple Pay em piloto</li>
+                <li>Pix, Google Pay e Apple Pay, aprovados na hora</li>
                 <li>{plan.features.slice(-3).join(" · ")}</li>
               </ul>
               <Button

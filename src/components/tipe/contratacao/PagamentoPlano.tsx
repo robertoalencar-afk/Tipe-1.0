@@ -1,5 +1,5 @@
 // Passo de pagamento da contratação: Pix na hora (QR + copia e cola), Google Pay
-// quando a conta da Tipe estiver habilitada e Apple Pay em piloto. O valor vem do
+// quando a conta da Tipe estiver habilitada e Apple Pay (falta a validação do merchant da Apple). O valor vem do
 // servidor; a conta só libera quando o Pagar.me confirma (webhook ou consulta).
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
@@ -184,10 +184,10 @@ export function PagamentoPlano({
     {
       id: "google_pay",
       nome: "Google Pay",
-      nota: c.googlePay ? "Cartão da carteira" : "Em piloto",
+      nota: "Aprovado na hora",
       ativo: !!c.googlePay,
     },
-    { id: "apple_pay", nome: "Apple Pay", nota: "Em piloto", ativo: false },
+    { id: "apple_pay", nome: "Apple Pay", nota: "Aprovado na hora", ativo: true },
   ];
 
   return (

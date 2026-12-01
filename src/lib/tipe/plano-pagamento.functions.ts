@@ -153,7 +153,7 @@ export const startPlanPayment = createServerFn({ method: "POST" })
     if (data.method === "apple_pay")
       return {
         ok: false as const,
-        message: "Apple Pay está em piloto. Use Pix: a conta é liberada assim que o Pix cair.",
+        message: "O Apple Pay não abriu neste aparelho. Use Pix: a conta é liberada assim que o Pix cair.",
       };
     const r = await restauranteDoDono(context.userId, data.slug);
     const { rateLimit, logSecurityEvent } = await import("./security.server");

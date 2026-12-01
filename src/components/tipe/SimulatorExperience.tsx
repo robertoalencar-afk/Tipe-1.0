@@ -1241,7 +1241,7 @@ function PaymentScreen<M extends Method | Exclude<Method, "at_establishment">>({
   cashReceived?: string;
   setCashReceived?: (value: string) => void;
 }) {
-  // Restaurante fictício: Pix, Apple Pay e Google Pay (em piloto no produto) são aprovados na hora, sem cobrança real.
+  // Restaurante fictício: Pix, Apple Pay e Google Pay são aprovados na hora, sem cobrança real.
   // REGRA: quando o fluxo real da plataforma mudar, este simulador deve mudar junto (ver docs/simuladores.md).
   const methods = (Object.keys(METHOD_DETAILS) as Method[]).filter(
     (item) => allowEstablishment || item !== "at_establishment",
