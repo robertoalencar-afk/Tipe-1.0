@@ -184,7 +184,7 @@ export const PRODUTOS: Produto[] = [
       },
       {
         t: "Gorjeta para a equipe",
-        d: "Depois de pagar, o cliente pode agradecer quem atendeu. É opcional e 70% vai para o garçom.",
+        d: "Depois de pagar, o cliente pode agradecer quem atendeu. É opcional e vai para o saldo do garçom.",
         foto: "cena-garconete",
         posicao: "40% 35%",
         telaReal: "gorjeta",
@@ -201,7 +201,7 @@ export const PRODUTOS: Produto[] = [
       { v: "0", t: "aplicativos para baixar" },
       { v: "1", t: "conta compartilhada por mesa" },
       { v: "R$ 0", t: "de taxa para quem paga a conta" },
-      { v: "70%", t: "da gorjeta extra vai para quem atendeu" },
+      { v: "0", t: "gorjeta marcada por padrão" },
     ],
     recursos: [
       {
@@ -391,14 +391,14 @@ export const PRODUTOS: Produto[] = [
       titulo: "Gorjeta extra · Mesa 12",
       linhas: [
         ["Valor deixado", "R$ 10,00"],
-        ["Seu saldo (70%)", "R$ 7,00"],
+        ["Seu saldo", "R$ 7,00"],
       ],
       rodape: "Avaliação: 5 estrelas",
     },
     beneficios: [
       {
         t: "Gorjeta extra no saldo",
-        d: "70% do valor vai para o garçom da mesa.",
+        d: "Cada gorjeta entra no saldo do garçom da mesa.",
         foto: "garcom",
         posicao: "50% 40%",
       },
@@ -424,7 +424,7 @@ export const PRODUTOS: Produto[] = [
       altTela: "Tela real de gorjeta extra: dos R$ 4,46, R$ 3,12 vão para a Joyce",
     },
     fatos: [
-      { v: "70%", t: "da gorjeta extra para o garçom da mesa" },
+      { v: "1", t: "saldo por garçom, com cada gorjeta registrada" },
       { v: "2×", t: "por mês: saque nos ciclos 1–15 e 16–fim" },
       { v: "Pix", t: "para receber o saldo" },
     ],
@@ -449,7 +449,7 @@ export const PRODUTOS: Produto[] = [
       ],
       [
         "Quem paga o saque?",
-        "A Tipe separa 70% da gorjeta extra para o garçom e paga por Pix ao fim de cada ciclo quinzenal.",
+        "A Tipe paga o saldo da gorjeta extra ao garçom por Pix ao fim de cada ciclo quinzenal.",
       ],
     ],
   },
@@ -973,7 +973,7 @@ export const DUVIDAS_COMUNS: Record<string, [string, string]> = {
   ],
   gorjeta: [
     "Como funciona a gorjeta extra?",
-    "Ela vem depois que a conta está paga, como um segundo pagamento, separado. É opcional, nunca vem marcada, e o cliente vê o valor antes de confirmar. A Tipe separa 70% para quem atendeu e 30% como taxa da plataforma.",
+    "Ela vem depois que a conta está paga, como um segundo pagamento, separado. É opcional, nunca vem marcada, e o cliente vê o valor antes de confirmar. A divisão do valor está nos termos de uso.",
   ],
 };
 

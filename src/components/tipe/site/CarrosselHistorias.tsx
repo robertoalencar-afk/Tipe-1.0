@@ -61,7 +61,7 @@ const HISTORIAS: Historia[] = [
     foco: "50% 25%",
     frase: "Menos tempo levando conta e maquininha.",
     dado: "Tipe Equipe",
-    legenda: "Mais tempo na mesa. 70% da gorjeta extra vai para o garçom da mesa.",
+    legenda: "Mais tempo na mesa. A gorjeta extra vai para o saldo do garçom.",
     alt: "Garçom sorrindo ao lado de uma mesa com o totem da Tipe",
   },
   {

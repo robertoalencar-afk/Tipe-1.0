@@ -4,7 +4,7 @@ export const publicFacts = `
 A TIPE é uma plataforma para restaurantes, bares e cafés. O carro chefe é o Tipe Pay; os outros produtos se somam a ele.
 Tipe Pay: a conta abre no celular pelo QR Code da mesa, sem baixar nada. O cliente vê os itens, escolhe o que vai pagar e pode dividir um item por duas, três ou quatro pessoas. Pix e carteiras digitais dependem de habilitação e validação por restaurante e provedor. O cliente pode pagar no estabelecimento (dinheiro ou maquininha), que aparece para o restaurante confirmar. Não há cartão digitado na conta.
 Os pagamentos digitais são processados pelo Pagar.me e o dinheiro cai direto na conta do restaurante. A TIPE não retém o valor das contas e não cobra taxa do cliente.
-Gorjeta extra: depois da conta paga, o cliente pode dar uma gorjeta extra como um segundo pagamento, separado e opcional (3%, 5%, 8% ou outro valor). 70% vão para quem atendeu e 30% são a taxa da plataforma.
+Gorjeta extra: depois da conta paga, o cliente pode dar uma gorjeta extra como um segundo pagamento, separado e opcional (3%, 5%, 8% ou outro valor). Ela vai para o saldo de quem atendeu. Não cite percentuais da divisão; se perguntarem a divisão, diga que está nos termos de uso.
 Tipe Order: o mesmo QR Code abre o cardápio, o cliente pede pelo celular, o pedido vai para a cozinha e entra na conta da mesa. É incluído em todos os planos da Tipe, já disponível.
 Tipe Cozinha: tela da cozinha e do bar (KDS) com os pedidos por ordem de chegada e por setor.
 Tipe Equipe: área do garçom com gorjetas, saldo e avaliações.

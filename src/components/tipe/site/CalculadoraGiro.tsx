@@ -801,13 +801,13 @@ export function CalculadoraGiro() {
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#021E34]/55">Garçom da mesa (70%)</dt>
+                    <dt className="text-[#021E34]/55">Garçom da mesa</dt>
                     <dd className="mt-0.5 tabular-nums text-[#021E34]">
                       {brl(r.gorjeta.garcomMes)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-[#021E34]/55">Tipe (30%)</dt>
+                    <dt className="text-[#021E34]/55">Taxa da plataforma</dt>
                     <dd className="mt-0.5 tabular-nums text-[#021E34]">{brl(r.gorjeta.tipeMes)}</dd>
                   </div>
                 </dl>

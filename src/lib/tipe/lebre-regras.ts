@@ -106,7 +106,7 @@ const FAQ: Array<{ chave: RegExp; resposta: string }> = [
   {
     chave: /\b(gorjeta|gorjetas)\b/,
     resposta:
-      "Depois que a conta está paga, o cliente pode dar uma gorjeta extra, como um segundo pagamento separado e opcional. 70% vão para quem atendeu e 30% são a taxa da plataforma.",
+      "Depois que a conta está paga, o cliente pode dar uma gorjeta extra, como um segundo pagamento separado e opcional, para agradecer quem atendeu. A divisão do valor está nos termos de uso.",
   },
   {
     chave: /\b(cadastrar|cadastro|criar (a |minha )?conta|comecar)\b/,

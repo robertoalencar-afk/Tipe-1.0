@@ -153,7 +153,7 @@ export function GuestPaySecao() {
         <Titulo
           rotulo="Com o Tipe Pay"
           titulo="Reserva, conta e gorjeta no mesmo lugar."
-          texto="Na mesa, a conta sai pelo Tipe Pay: Pix, Apple Pay, Google Pay ou no estabelecimento. A garantia, quando o restaurante cobra, vira crédito na conta. A gorjeta extra é separada da garantia e vai 70% para o garçom."
+          texto="Na mesa, a conta sai pelo Tipe Pay: Pix, Apple Pay, Google Pay ou no estabelecimento. A garantia, quando o restaurante cobra, vira crédito na conta. A gorjeta extra é separada da garantia e vai para o saldo do garçom."
         />
         <ul className="grid content-start gap-2 text-sm">
           {[
