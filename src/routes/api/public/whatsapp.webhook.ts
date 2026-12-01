@@ -41,6 +41,15 @@ async function persistir(events: WaEvent[]): Promise<{ db: any; novos: Novo[] }>
 }
 
 /** A Lebre responde cada mensagem nova. Falha dela nunca derruba o webhook: a conversa fica para a equipe. */
+/** Avisa no celular da equipe da Central (fundador e perfis com WhatsApp). Nunca derruba o webhook. */
+async function avisar(novos: Novo[]) {
+  if (!novos.length) return;
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { avisarWhatsappCentral } = await import("@/lib/tipe/avisos-equipe.server");
+  for (const n of novos)
+    await avisarWhatsappCentral(supabaseAdmin, { conversa: n.conv.id, nome: n.conv.name, telefone: n.conv.phone, texto: n.texto });
+}
+
 async function atender(db: any, novos: Novo[]) {
   if (!db || !novos.length) return;
   const { atenderComLebre } = await import("@/lib/tipe/crm/lebre-whatsapp.server");
@@ -93,7 +102,7 @@ export const Route = createFileRoute("/api/public/whatsapp/webhook")({
           return new Response(null, { status: 500 });
         }
         // Só depois de gravar: uma mensagem repetida pela Meta não chega aqui de novo (wa_message_id único).
-        await atender(gravado.db, gravado.novos);
+        await Promise.all([avisar(gravado.novos), atender(gravado.db, gravado.novos)]);
         return new Response(null, { status: 200 });
       },
     },

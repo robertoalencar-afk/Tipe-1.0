@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { avisoDeChamado, avisoDeNota, avisoDePagamento, avisoDeSaque, querReceber } from "./avisos-equipe";
+import { avisoDeChamado, avisoDeEmail, avisoDeNota, avisoDePagamento, avisoDeSaque, avisoDeWhatsapp, querReceber } from "./avisos-equipe";
 
 const base = {
   id: "p1",
@@ -78,5 +78,29 @@ describe("avisos por tipo", () => {
     expect(querReceber(["gorjeta"], "gorjeta")).toBe(false);
     expect(querReceber(["gorjeta"], "nota")).toBe(true);
     expect(querReceber(null, "saque")).toBe(true);
+  });
+});
+
+describe("avisos da Central", () => {
+  it("e-mail mostra quem mandou, assunto e abre a caixa", () => {
+    const a = avisoDeEmail({ caixa: "contato@tipe.digital", de: "ana@bar.com", nome: "Ana", assunto: "Quero uma demo", resumo: "Oi,   tudo bem?", conversa: "t1" });
+    expect(a.titulo).toBe("E-mail de Ana");
+    expect(a.corpo).toBe("Quero uma demo\nOi, tudo bem?");
+    expect(a.url).toBe("/central?s=comunicacao");
+    expect(a.para).toEqual(["central"]);
+    expect(a.tipo).toBe("email");
+  });
+  it("e-mail sem nome nem assunto continua legível", () => {
+    const a = avisoDeEmail({ caixa: "roberto@tipe.digital", de: "x@y.com", conversa: "t2" });
+    expect(a.titulo).toBe("E-mail de x@y.com");
+    expect(a.corpo).toBe("(sem assunto)");
+  });
+  it("WhatsApp usa o nome, corta texto longo e agrupa por conversa", () => {
+    const a = avisoDeWhatsapp({ conversa: "c1", nome: null, telefone: "5585999990000", texto: "a".repeat(300) });
+    expect(a.titulo).toBe("WhatsApp de +5585999990000");
+    expect(a.corpo.length).toBe(160);
+    expect(a.corpo.endsWith("…")).toBe(true);
+    expect(a.tag).toBe("whatsapp-c1");
+    expect(a.url).toBe("/central?s=whatsapp");
   });
 });

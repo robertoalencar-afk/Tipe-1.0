@@ -15,6 +15,7 @@ const LISTAS = {
     "WHATSAPP_TOKEN", "WHATSAPP_PHONE_NUMBER_ID", "WHATSAPP_APP_SECRET", "WHATSAPP_VERIFY_TOKEN", "WHATSAPP_RESERVA_MODELOS",
     "EMAIL_INBOUND_SECRET",
     "GITHUB_SCANNER_TOKEN",
+    "VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT",
   ],
   cron: ["CRON_SECRET"],
   email: ["EMAIL_INBOUND_SECRET"],
@@ -24,6 +25,17 @@ const LISTAS = {
 if (!process.env.EMAIL_INBOUND_SECRET && process.env.CRON_SECRET) {
   const { createHmac } = await import("node:crypto");
   process.env.EMAIL_INBOUND_SECRET = createHmac("sha256", process.env.CRON_SECRET).update("tipe-email-inbound-v1").digest("hex");
+}
+// Chaves dos avisos no celular (Web Push, VAPID P-256). Sem par definido à mão, deriva-se do CRON_SECRET:
+// o mesmo par sai a cada publicação, então os celulares já inscritos continuam recebendo.
+if (!(process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) && process.env.CRON_SECRET) {
+  const { createHmac, createECDH } = await import("node:crypto");
+  const d = createHmac("sha256", process.env.CRON_SECRET).update("tipe-vapid-v1").digest();
+  const ecdh = createECDH("prime256v1");
+  ecdh.setPrivateKey(d);
+  const b64u = (b) => Buffer.from(b).toString("base64url");
+  process.env.VAPID_PRIVATE_KEY = b64u(d);
+  process.env.VAPID_PUBLIC_KEY = b64u(ecdh.getPublicKey());
 }
 const nomes = LISTAS[process.argv[2]];
 if (!nomes) { console.error("uso: segredos.mjs app|cron|email"); process.exit(1); }

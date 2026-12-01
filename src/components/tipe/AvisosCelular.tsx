@@ -38,13 +38,20 @@ function estadoInicial(): Estado {
 }
 
 // Cada área mostra só os tipos que chegam para ela (gorjeta e saque são do garçom).
-const TIPOS_POR_PAPEL: Record<"garcom" | "gestao", TipoAviso[]> = {
+type Papel = "garcom" | "gestao" | "central";
+const TIPOS_POR_PAPEL: Record<Papel, TipoAviso[]> = {
   garcom: ["pagamento", "gorjeta", "nota", "saque"],
   gestao: ["pagamento", "nota"],
+  central: ["email", "whatsapp"],
+};
+const LIGADOS: Record<Papel, string> = {
+  garcom: "Avisos ligados. Você recebe pagamentos e notas baixas mesmo com o app fechado.",
+  gestao: "Avisos ligados. Você recebe pagamentos e notas baixas mesmo com o app fechado.",
+  central: "Avisos ligados. Você recebe e-mails e mensagens do WhatsApp da Tipe mesmo com o app fechado.",
 };
 
 /** Botão "Avisos" da equipe: liga o aviso no celular mesmo com o app fechado. */
-export function AvisosCelular({ papel = "garcom" }: { papel?: "garcom" | "gestao" }) {
+export function AvisosCelular({ papel = "garcom" }: { papel?: Papel }) {
   const [estado, setEstado] = useState<Estado>("carregando");
   const [silenciados, setSilenciados] = useState<TipoAviso[]>([]);
   const lerPreferencias = useServerFn(getPushPreferences);
@@ -72,7 +79,7 @@ export function AvisosCelular({ papel = "garcom" }: { papel?: "garcom" | "gestao
     setOcupado(true);
     try {
       const { publicKey } = await chave();
-      if (!publicKey) throw new Error("Os avisos no celular ainda não foram ativados pela TIPE.");
+      if (!publicKey) throw new Error("Os avisos no celular ainda não foram ativados pela Tipe.");
       const permissao = await Notification.requestPermission();
       if (permissao !== "granted") {
         setEstado(permissao === "denied" ? "bloqueado" : "desligado");
@@ -95,9 +102,7 @@ export function AvisosCelular({ papel = "garcom" }: { papel?: "garcom" | "gestao
         },
       });
       setEstado("ligado");
-      toast.success(
-        "Avisos ligados. Você recebe pagamentos e notas baixas mesmo com o app fechado.",
-      );
+      toast.success(LIGADOS[papel]);
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Não foi possível ligar os avisos");
     } finally {
@@ -155,11 +160,11 @@ export function AvisosCelular({ papel = "garcom" }: { papel?: "garcom" | "gestao
   const clique = () => {
     if (estado === "iphone")
       return toast(
-        'No iPhone, toque em Compartilhar e depois em "Adicionar à Tela de Início". Abra a TIPE por lá e ligue os avisos.',
+        'No iPhone, toque em Compartilhar e depois em "Adicionar à Tela de Início". Abra a Tipe por lá e ligue os avisos.',
       );
     if (estado === "bloqueado")
       return toast(
-        "Os avisos estão bloqueados neste navegador. Libere as notificações da TIPE nos ajustes do navegador.",
+        "Os avisos estão bloqueados neste navegador. Libere as notificações da Tipe nos ajustes do navegador.",
       );
     return ligar();
   };
