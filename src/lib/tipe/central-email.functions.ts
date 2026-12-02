@@ -183,3 +183,33 @@ export const saveMailSignature = createServerFn({ method: "POST" })
     if (error) throw new Error("Não foi possível salvar a assinatura");
     return { ok: true };
   });
+
+/** Remetentes bloqueados da caixa (e-mail novo deles vai direto para o Spam). */
+export const listBlockedSenders = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ caixa: Caixa }).parse(d))
+  .handler(async ({ data, context }) => {
+    const { db, permitidas } = await founder(context);
+    checar(permitidas, data.caixa);
+    const { data: rows } = await db.from("mail_blocked_senders").select("addr,created_at").eq("mailbox", data.caixa).order("created_at", { ascending: false }).limit(500);
+    return { itens: (rows ?? []) as { addr: string; created_at: string }[] };
+  });
+
+/** Bloqueia (move o que já chegou dele para o Spam) ou desbloqueia um remetente na caixa. */
+export const blockSender = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ caixa: Caixa, endereco: z.string().trim().toLowerCase().email().max(254), bloquear: z.boolean() }).parse(d))
+  .handler(async ({ data, context }) => {
+    const { db, permitidas, userId } = await founder(context);
+    checar(permitidas, data.caixa);
+    if (data.endereco === data.caixa) throw new Error("Não dá para bloquear a própria caixa");
+    if (data.bloquear) {
+      const { error } = await db.from("mail_blocked_senders").upsert({ mailbox: data.caixa, addr: data.endereco, created_by: userId }, { onConflict: "mailbox,addr", ignoreDuplicates: true });
+      if (error) throw new Error("Não foi possível bloquear o remetente");
+      await db.from("mail_messages").update({ folder: "spam" }).eq("mailbox", data.caixa).eq("direction", "in").ilike("from_addr", data.endereco).in("folder", ["inbox", "archive"]);
+    } else {
+      const { error } = await db.from("mail_blocked_senders").delete().eq("mailbox", data.caixa).eq("addr", data.endereco);
+      if (error) throw new Error("Não foi possível desbloquear o remetente");
+    }
+    return { ok: true };
+  });
