@@ -22,11 +22,14 @@ export function LazyLebreAssistant({
   onSuggestions,
   notice,
   onNotices,
+  semMascote = false,
 }: {
   slug?: string | undefined;
   onSuggestions?: (() => void) | undefined;
   notice?: { key: string; count: number; itens?: Pendencia[] | undefined } | undefined;
   onNotices?: ((aba?: string) => void) | undefined;
+  /** Sem a Lebre flutuante: abre só pelo botão "Conversar com a Lebre" do cabeçalho (Gestão, como a Central). */
+  semMascote?: boolean | undefined;
 }) {
   const [aberta, setAberta] = useState(false);
   // Mesma consulta (mesma chave) do mascote: o número do botão também conta as ideias do cardápio.
@@ -48,15 +51,17 @@ export function LazyLebreAssistant({
   if (slug)
     return (
       <>
-        <Suspense fallback={null}>
-          <LebreMascote
-            slug={slug}
-            notice={notice}
-            onNotices={onNotices}
-            onSuggestions={onSuggestions}
-            onOpen={() => window.dispatchEvent(new Event(OPEN_LEBRE))}
-          />
-        </Suspense>
+        {!semMascote && (
+          <Suspense fallback={null}>
+            <LebreMascote
+              slug={slug}
+              notice={notice}
+              onNotices={onNotices}
+              onSuggestions={onSuggestions}
+              onOpen={() => window.dispatchEvent(new Event(OPEN_LEBRE))}
+            />
+          </Suspense>
+        )}
         {aberta && (
           <Suspense
             fallback={
