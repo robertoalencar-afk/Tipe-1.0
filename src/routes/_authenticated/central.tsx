@@ -121,12 +121,10 @@ function Central() {
   const gruposTodos: GrupoNav[] = [
     { l: "Visão geral", itens: [{ k: "inicio", l: "Início", i: LayoutDashboard, badge: k?.pendencias, badgeTone: "warning", busca: "atenção pendências dashboard" }] },
     { l: "Comercial", itens: [{ k: "comercial", l: "Funil e leads", i: Target, badge: k?.oportunidadesAbertas, badgeTone: "neutral", busca: "crm kanban tarefas etapas" }] },
-    { l: "Comunicação", itens: [{ k: "whatsapp", l: "WhatsApp", i: MessageCircle, badge: k?.mensagensAguardando, badgeTone: "warning", busca: "whatsapp conversas lebre leads demonstração" }, { k: "comunicacao", l: "E-mail", i: Mail, busca: "resend inbox caixa e-mail modelos" }] },
-    { l: "Restaurantes", itens: [{ k: "restaurantes", l: "Clientes", i: Building2, badge: k?.emImplantacao, badgeTone: "neutral", busca: "assinaturas implantação integrações pdv" }] },
+    { l: "Atendimento", itens: [{ k: "whatsapp", l: "WhatsApp", i: MessageCircle, badge: k?.mensagensAguardando, badgeTone: "warning", busca: "whatsapp conversas lebre leads demonstração" }, { k: "comunicacao", l: "E-mail", i: Mail, busca: "resend inbox caixa e-mail modelos" }] },
+    { l: "Restaurantes", itens: [{ k: "restaurantes", l: "Clientes", i: Building2, badge: k?.emImplantacao, badgeTone: "neutral", busca: "assinaturas implantação integrações pdv" }, { k: "reserva", l: "Tipe Reserva", i: CalendarCheck, busca: "reservas fundador parceiros etapas piloto guest" }] },
     { l: "Financeiro", itens: [{ k: "financeiro", l: "Financeiro", i: Banknote, badge: k?.saquesPendentes, badgeTone: "warning", busca: "receita gmv gorjetas saques planos" }] },
-    { l: "Inteligência", itens: [{ k: "inteligencia", l: "Lebre e automações", i: Bot, badge: k?.automacoesFalhas, badgeTone: "warning", busca: "ia assistente regras limites" }] },
-    { l: "Produtos", itens: [{ k: "reserva", l: "Tipe Reserva", i: CalendarCheck, busca: "reservas fundador parceiros etapas piloto guest" }] },
-    { l: "Operações", itens: [{ k: "operacoes", l: "Operações e produto", i: GitPullRequest, busca: "projetos prs github cloudflare supabase domínio produtos pulse nfc testes publicação" }] },
+    { l: "Plataforma", itens: [{ k: "inteligencia", l: "Lebre e automações", i: Bot, badge: k?.automacoesFalhas, badgeTone: "warning", busca: "ia assistente regras limites" }, { k: "operacoes", l: "Operações e produto", i: GitPullRequest, busca: "projetos prs github cloudflare supabase domínio produtos pulse nfc testes publicação" }] },
     { l: "Administração", itens: [{ k: "administracao", l: "Segurança", i: ShieldCheck, busca: "auditoria privacidade dispositivos lançamentos" }, { k: "perfil", l: "Perfil", i: UserRound, busca: "nome conta senha sair" }] },
   ];
 
@@ -142,6 +140,16 @@ function Central() {
     { aba: "financeiro", rotulo: "Financeiro", n: k?.saquesPendentes ?? 0, texto: plural(k?.saquesPendentes ?? 0, "Um saque de gorjeta espera aprovação.", "# saques de gorjeta esperam aprovação.") },
     { aba: "inteligencia", rotulo: "Lebre e automações", n: k?.automacoesFalhas ?? 0, texto: plural(k?.automacoesFalhas ?? 0, "Uma automação falhou.", "# automações falharam.") },
   ].filter((p) => p.n > 0 && (!permitidas || permitidas.includes(p.aba)));
+
+  // Botão "+" do cabeçalho (padrão do CRM): atalhos só das seções liberadas para esta pessoa.
+  const atalhos = ([
+    ["comercial", "Ver funil e leads", Target],
+    ["whatsapp", "Responder no WhatsApp", MessageCircle],
+    ["comunicacao", "Abrir o e-mail", Mail],
+    ["restaurantes", "Ver restaurantes clientes", Building2],
+  ] as const)
+    .filter(([s]) => !permitidas || permitidas.includes(s))
+    .map(([s, l, i]) => ({ l, i, onSelect: () => ir(s) }));
 
   const busca: AcaoBusca[] = (dash.data?.atencao ?? []).slice(0, 30).map((a) => ({
     k: a.id, l: a.titulo, grupo: "Precisa da sua atenção", d: a.quem, onSelect: () => ir(a.abrir.secao as SecaoCentral, a.abrir.aba, a.abrir.id),
@@ -181,6 +189,7 @@ function Central() {
         </span>
       }
       grupos={grupos}
+      atalhos={atalhos}
       ativo={secao}
       onNavegar={(s) => ir(s as SecaoCentral)}
       titulo={TITULOS[secao].t}

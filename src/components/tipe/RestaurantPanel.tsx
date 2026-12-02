@@ -707,6 +707,19 @@ export function RestaurantPanel({
     avatarUrl: meuPerfil.data?.avatarUrl,
   };
   const logoUrl = midia.data?.logoUrl ?? null;
+  // Botão "+" do cabeçalho (padrão do CRM): só atalhos das seções que esta pessoa pode abrir.
+  const ATALHOS: [string, string][] = [
+    ["pdv", "Lançar pedido"],
+    ["caixa", "Abrir o caixa"],
+    ["salao", "Ver o salão"],
+    ["reservas", "Ver reservas"],
+    ["cardapio", "Editar o cardápio"],
+    ["equipe", "Gerenciar a equipe"],
+  ];
+  const atalhos = ATALHOS.flatMap(([k, l]) => {
+    const x = visiveis.find((v) => v.k === k);
+    return x ? [{ l, i: x.i, onSelect: () => ir(k) }] : [];
+  });
 
   return (
     <Shell
@@ -733,6 +746,7 @@ export function RestaurantPanel({
         </span>
       }
       grupos={grupos}
+      atalhos={atalhos}
       ativo={secaoAtual.k}
       onNavegar={ir}
       titulo={secaoAtual.l}

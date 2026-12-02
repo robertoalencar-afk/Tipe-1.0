@@ -4,9 +4,10 @@ Regra do Roberto (17/11/2026): a Central Tipe e o Tipe Gestão têm o mesmo visu
 
 Os dois usam o mesmo `Shell` (`src/components/tipe/painel/Shell.tsx`) e os mesmos componentes de `painel/ui` (Kpi, Painel, Tabela, Segmentado, StatusBadge, Esqueleto, Aviso). Ficam iguais por construção:
 
-- menu lateral agrupado, busca (Ctrl+K), botão Sair, avatar e função da pessoa;
-- cartão de contexto no topo do menu (Gestão: logo e nome do restaurante; Central: marca Tipe e papel);
+- desde 02/12/2026, o mesmo padrão do CRM (`/crm`): cabeçalho com a marca em pílula, um grupo do menu por pílula (até 5 grupos a partir de 1024 px; com mais, a partir de 1280 px) e as páginas do grupo ativo em pílulas menores logo abaixo;
+- botões redondos à direita: busca (Ctrl+K), ações rápidas (+, só com atalhos que a pessoa pode abrir), Lebre e avatar com o menu da conta (Sair);
+- cartão de contexto em pílula à direita da subnavegação (Gestão: logo e nome do restaurante; Central: marca Tipe e papel); no celular ele fica no topo da gaveta, que mostra todos os grupos;
 - Lebre flutuante com sugestões;
-- aparência em tema claro/escuro, espaçamentos e cores pelos tokens do tema (nunca cor fixa).
+- cores do tema `crm-theme` (fundo claro acinzentado, cartões brancos, azul-marinho e turquesa), aplicado no `<html>` pelo `Shell`; espaçamentos e cores sempre pelos tokens (nunca cor fixa).
 
 Ao criar tela nova em qualquer um dos dois: use `painel/ui`, não crie tabela, cartão ou aba próprios. O teste `padrao-paineis.test.ts` falha se um dos dois deixar de usar o `Shell` ou a Lebre.
