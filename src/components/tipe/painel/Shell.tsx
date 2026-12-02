@@ -2,9 +2,11 @@ import { HareOutline } from "../HareOutline";
 /**
  * Moldura dos sistemas internos da Tipe (Central Tipe e Tipe Gestão).
  *
- * Um só esqueleto para os dois ambientes: barra lateral azul-marinho recolhível
- * com grupos de navegação, cabeçalho claro com título, busca global (Ctrl+K) e
- * ações, e gaveta no celular. Os ambientes mudam só o conteúdo dos grupos.
+ * Um só esqueleto para os dois ambientes, no padrão do CRM (/crm): cabeçalho com a
+ * marca em pílula, um grupo de navegação por pílula, as páginas do grupo ativo
+ * logo abaixo, cartão de contexto (restaurante ou Tipe) à direita, botões redondos
+ * de busca (Ctrl+K), atalhos (+), Lebre e conta, e gaveta no celular.
+ * Os ambientes mudam só o conteúdo dos grupos.
  * Tokens: docs/design-system.md. Nada de cor nova aqui.
  */
 import {
@@ -15,20 +17,8 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
-import {
-  ChevronsUpDown,
-  ChevronsLeft,
-  ChevronsRight,
-  LogOut,
-  Menu,
-  Search,
-  X,
-  MoreHorizontal,
-  MessageSquare,
-  PanelLeftClose,
-} from "lucide-react";
+import { ChevronsUpDown, LogOut, Menu, MessageSquare, Plus, Search, X } from "lucide-react";
 import { TipeLogo } from "@/components/tipe/Logo";
-import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -38,6 +28,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   CommandDialog,
   CommandEmpty,
@@ -208,14 +199,36 @@ export type AcaoBusca = {
   onSelect: () => void;
 };
 
-const COLAPSO_KEY = "tipe-painel-recolhido";
+/** Classe dos botões redondos do cabeçalho (mesma medida do CRM). */
+const botaoRedondo =
+  "relative grid size-10 shrink-0 place-items-center rounded-full bg-card text-foreground shadow-xs ring-1 ring-border transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-function lerColapso() {
-  try {
-    return window.localStorage.getItem(COLAPSO_KEY) === "1";
-  } catch {
-    return false;
-  }
+function Dica({ texto, children }: { texto: string; children: ReactNode }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{children}</TooltipTrigger>
+      <TooltipContent className="bg-popover text-popover-foreground ring-1 ring-border">
+        {texto}
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+
+const pendenciasDo = (g: GrupoNav) =>
+  g.itens.reduce((t, i) => t + (i.badgeTone === "warning" ? (i.badge ?? 0) : 0), 0);
+
+function BadgeItem({ n, tom }: { n: number; tom?: "warning" | "neutral" | undefined }) {
+  return (
+    <span
+      aria-label={tom === "warning" ? `${n} pendência${n === 1 ? "" : "s"}` : undefined}
+      className={cn(
+        "grid h-4 min-w-4 place-items-center rounded-full px-1 text-[0.6rem] font-bold leading-none",
+        tom === "warning" ? "bg-destructive text-white" : "bg-foreground/10 text-foreground",
+      )}
+    >
+      {n > 99 ? "99+" : n}
+    </span>
+  );
 }
 
 export function Shell({
@@ -233,12 +246,13 @@ export function Shell({
   onSair,
   busca,
   menuConta,
+  atalhos,
   children,
 }: {
   /** Nome do ambiente: "Central Tipe" ou "Tipe Gestão". */
   ambiente: string;
   mascotScope?: string;
-  /** Linha de apoio sob o nome (restaurante, e-mail do fundador…). */
+  /** Cartão de contexto (logo e nome do restaurante, ou marca Tipe). */
   contexto?: ReactNode;
   grupos: GrupoNav[];
   ativo: string;
@@ -246,39 +260,30 @@ export function Shell({
   titulo?: ReactNode;
   descricao?: ReactNode;
   acoes?: ReactNode;
-  /** Área fixa no fim da barra lateral (sair, perfil). */
+  /** Área extra no fim da gaveta do menu. */
   rodape?: ReactNode;
-  /** Pessoa logada: aparece no cabeçalho, na barra lateral e na gaveta, com botão Sair. */
+  /** Pessoa logada: avatar no cabeçalho, com menu da conta e botão Sair. */
   usuario?: Usuario | undefined;
   onSair?: (() => void) | undefined;
   /** Itens extras da busca global além da navegação (registros, atalhos). */
   busca?: AcaoBusca[] | undefined;
   /** Atalhos no menu da conta (Perfil, Segurança...). */
   menuConta?: OpcaoConta[] | undefined;
+  /** Ações rápidas do botão "+" (só o que a pessoa pode usar). */
+  atalhos?: OpcaoConta[] | undefined;
   children: ReactNode;
 }) {
-  // Central e Gestão têm o mesmo visual (barra clara, Lebre e busca no menu): ver docs/internos/PADRAO-CENTRAL-GESTAO.md.
-  const gestao = ambiente === "Tipe Gestão" || ambiente === "Central Tipe";
+  // Central e Gestão têm o mesmo visual: ver docs/internos/PADRAO-CENTRAL-GESTAO.md.
   const nomeAmbiente = ambiente === "Central Tipe" ? "central" : "gestão";
   const [mascotVisible, setMascotVisible] = useMascotPreference(mascotScope);
-  const [recolhida, setRecolhida] = useState(false);
-  const temPendencia = grupos.some((g) =>
-    g.itens.some((i) => (i.badge ?? 0) > 0 && i.badgeTone === "warning"),
-  );
+  const temPendencia = grupos.some((g) => pendenciasDo(g) > 0);
   const [gaveta, setGaveta] = useState(false);
   const [buscaAberta, setBuscaAberta] = useState(false);
 
-  useEffect(() => setRecolhida(lerColapso()), []);
-  const alternar = useCallback(() => {
-    setRecolhida((v) => {
-      try {
-        window.localStorage.setItem(COLAPSO_KEY, v ? "0" : "1");
-      } catch {
-        // sem armazenamento: só nesta aba
-      }
-      return !v;
-    });
-  }, []);
+  // Até 5 grupos cabem a partir de 1024 px; com mais, as pílulas aparecem a partir de 1280 px
+  // e, abaixo disso, o menu (gaveta) mostra tudo.
+  const cabe = grupos.length <= 5;
+  const grupoAtivo = grupos.find((g) => g.itens.some((i) => i.k === ativo)) ?? grupos[0];
 
   const opcoesConta = (
     <>
@@ -289,12 +294,10 @@ export function Shell({
         </DropdownMenuItem>
       ))}
       {menuConta?.length ? <DropdownMenuSeparator /> : null}
-      {gestao && (
-        <DropdownMenuItem onSelect={() => openLebre()}>
-          <MessageSquare className="mr-2 size-4" />
-          Conversar com a Lebre
-        </DropdownMenuItem>
-      )}
+      <DropdownMenuItem onSelect={() => openLebre()}>
+        <MessageSquare className="mr-2 size-4" />
+        Conversar com a Lebre
+      </DropdownMenuItem>
       {mascotScope && (
         <DropdownMenuItem onSelect={() => setMascotVisible(!mascotVisible)}>
           <HareOutline className="mr-2 size-4" />
@@ -305,12 +308,16 @@ export function Shell({
         <Search className="mr-2 size-4" />
         Buscar na {nomeAmbiente}
       </DropdownMenuItem>
-      <DropdownMenuItem onSelect={alternar} className="hidden lg:flex">
-        <PanelLeftClose className="mr-2 size-4" />
-        {recolhida ? "Expandir menu" : "Recolher menu"}
-      </DropdownMenuItem>
     </>
   );
+
+  // Mesmas cores do CRM (fundo claro acinzentado, cartões brancos, navy e turquesa).
+  // Vai no <html> para que menus, diálogos e avisos em portal herdem os tokens.
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.add("crm-theme");
+    return () => html.classList.remove("crm-theme");
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -345,34 +352,91 @@ export function Shell({
           onSelect: () => ir(it.k),
         })),
       ),
+      ...(atalhos ?? []).map<AcaoBusca>((a) => ({
+        k: `atalho:${a.l}`,
+        l: a.l,
+        grupo: "Ações rápidas",
+        i: a.i,
+        onSelect: () => {
+          setBuscaAberta(false);
+          a.onSelect();
+        },
+      })),
       ...(busca ?? []),
     ],
-    [grupos, busca, ir],
+    [grupos, busca, atalhos, ir],
   );
 
-  const nav = (compacta: boolean) => (
+  // Uma pílula por grupo; abre a primeira página do grupo (como no CRM).
+  const pilulas = (
     <nav
-      aria-label={`Seções de ${ambiente}`}
-      className="flex-1 space-y-4 overflow-y-auto px-2 py-3"
+      aria-label={`Áreas de ${ambiente}`}
+      className={cn(
+        "hidden min-w-0 max-w-full items-center gap-0.5 overflow-x-auto rounded-full bg-card p-1 shadow-xs ring-1 ring-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        cabe ? "lg:flex" : "xl:flex",
+      )}
     >
+      {grupos.map((g) => {
+        const on = g === grupoAtivo;
+        const n = pendenciasDo(g);
+        return (
+          <button
+            key={g.l}
+            type="button"
+            onClick={() => ir(g.itens[0]!.k)}
+            aria-current={on ? "page" : undefined}
+            className={cn(
+              "relative flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[0.8rem] font-medium text-muted-foreground transition-colors hover:text-foreground xl:px-4",
+              on && "bg-secondary text-secondary-foreground hover:text-secondary-foreground",
+            )}
+          >
+            {g.l}
+            {n > 0 && <BadgeItem n={n} tom="warning" />}
+          </button>
+        );
+      })}
+    </nav>
+  );
+
+  // Páginas do grupo ativo, em pílulas menores sob o cabeçalho.
+  const subnav = grupoAtivo ? (
+    <nav
+      aria-label={`Páginas de ${grupoAtivo.l}`}
+      className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      <ul className="flex items-center gap-1">
+        {grupoAtivo.itens.map(({ k, l, i: Icon, badge, badgeTone }) => {
+          const on = ativo === k;
+          return (
+            <li key={k} className="shrink-0">
+              <button
+                type="button"
+                onClick={() => ir(k)}
+                aria-current={on ? "page" : undefined}
+                className={cn(
+                  "flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-card hover:text-foreground",
+                  on && "bg-card text-foreground shadow-xs ring-1 ring-border",
+                )}
+              >
+                <Icon className={cn("size-3.5 shrink-0", on && "text-brand-strong")} />
+                {l}
+                {badge ? <BadgeItem n={badge} tom={badgeTone} /> : null}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  ) : null;
+
+  // Navegação completa (gaveta do celular): todos os grupos e páginas.
+  const navCompleta = (
+    <nav aria-label={`Seções de ${ambiente}`} className="flex flex-col gap-4">
       {grupos.map((g) => (
         <div key={g.l}>
-          {!compacta && (
-            <p
-              className={cn(
-                "px-3 pb-1 text-xs font-medium",
-                gestao ? "text-muted-foreground" : "uppercase tracking-[0.08em] text-white/45",
-              )}
-            >
-              {g.l}
-            </p>
-          )}
-          {compacta && (
-            <div
-              className={cn("mx-3 mb-2 h-px first:hidden", gestao ? "bg-border" : "bg-white/10")}
-              aria-hidden
-            />
-          )}
+          <p className="mb-1 px-2.5 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            {g.l}
+          </p>
           <ul className="space-y-0.5">
             {g.itens.map(({ k, l, i: Icon, badge, badgeTone }) => {
               const on = ativo === k;
@@ -382,45 +446,16 @@ export function Shell({
                     type="button"
                     onClick={() => ir(k)}
                     aria-current={on ? "page" : undefined}
-                    title={compacta ? l : undefined}
                     className={cn(
-                      "group relative flex min-h-10 w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-[0.9rem] transition-colors duration-150",
-                      on
-                        ? gestao
-                          ? "bg-foreground/[0.07] font-medium text-foreground"
-                          : "bg-white/[0.12] font-medium text-white"
-                        : gestao
-                          ? "text-foreground/80 hover:bg-foreground/[0.05] hover:text-foreground"
-                          : "text-white/70 hover:bg-white/[0.07] hover:text-white",
-                      compacta && "justify-center px-0",
+                      "flex min-h-10 w-full items-center gap-2.5 rounded-full px-3 text-left text-[0.85rem] font-medium text-foreground/80 transition-colors hover:bg-muted",
+                      on && "bg-secondary text-secondary-foreground hover:bg-secondary",
                     )}
                   >
-                    {on && !gestao && (
-                      <span
-                        className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-brand"
-                        aria-hidden
-                      />
-                    )}
-                    <Icon className="h-[18px] w-[18px] shrink-0" />
-                    {!compacta && <span className="truncate">{l}</span>}
+                    <Icon className="size-4 shrink-0" />
+                    <span className="truncate">{l}</span>
                     {badge ? (
-                      <span
-                        aria-label={
-                          badgeTone === "warning"
-                            ? `${badge} pendência${badge === 1 ? "" : "s"}`
-                            : undefined
-                        }
-                        className={cn(
-                          "ml-auto rounded-full px-1.5 py-0.5 text-[10.5px] font-semibold leading-none",
-                          badgeTone === "warning"
-                            ? "min-w-[1.25rem] bg-destructive text-center text-white"
-                            : gestao
-                              ? "bg-foreground/10 text-foreground"
-                              : "bg-white/15 text-white",
-                          compacta && "absolute right-1.5 top-1 ml-0",
-                        )}
-                      >
-                        {badge > 99 ? "99+" : badge}
+                      <span className="ml-auto">
+                        <BadgeItem n={badge} tom={badgeTone} />
                       </span>
                     ) : null}
                   </button>
@@ -433,310 +468,223 @@ export function Shell({
     </nav>
   );
 
+  // Cartão de contexto em pílula (o mesmo lugar do seletor de organização do CRM).
+  const chipContexto = contexto ? (
+    <div className="hidden max-w-[18rem] shrink-0 items-center rounded-full bg-card py-1 pl-1 pr-3.5 shadow-xs ring-1 ring-border md:flex [&_.size-9]:size-7 [&_.size-9]:rounded-full">
+      {contexto}
+    </div>
+  ) : null;
+
   return (
-    <div
-      className={cn(
-        "min-h-dvh overflow-x-clip text-foreground",
-        gestao ? "bg-background" : "bg-background-muted",
-      )}
-    >
-      <div
-        className={cn(
-          "lg:grid lg:min-h-dvh lg:transition-[grid-template-columns] lg:duration-200 print:block",
-          recolhida ? "lg:grid-cols-[72px_minmax(0,1fr)]" : "lg:grid-cols-[248px_minmax(0,1fr)]",
-        )}
-      >
-        {/* Barra lateral (computador) */}
-        <aside
-          className={cn(
-            "hidden print:hidden lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col",
-            gestao
-              ? "border-r border-border bg-background-muted text-foreground"
-              : "bg-ink text-white",
-          )}
+    <TooltipProvider delayDuration={250}>
+      <div className="crm-theme min-h-dvh overflow-x-clip bg-background text-foreground">
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-secondary focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-secondary-foreground"
         >
-          <div
-            className={cn(
-              "flex h-16 items-center px-4",
-              recolhida ? "justify-center" : "justify-between",
-            )}
-          >
-            {recolhida ? (
-              <button
-                type="button"
-                onClick={alternar}
-                title="Expandir menu"
-                aria-label="Expandir menu"
-                className="grid size-10 place-items-center rounded-lg hover:bg-foreground/5"
-              >
-                <ChevronsRight className="size-4" />
-              </button>
-            ) : (
-              <div className="min-w-0">
-                <TipeLogo variant={gestao ? "dark" : "light"} className="h-7" />
-                <p
-                  className={cn(
-                    "mt-1 truncate text-[11px]",
-                    gestao ? "text-muted-foreground" : "text-white/55",
-                  )}
-                >
-                  {ambiente}
-                </p>
-              </div>
-            )}
-            {!recolhida && (
-              <button
-                type="button"
-                onClick={alternar}
-                title="Recolher menu"
-                aria-label="Recolher menu"
-                className={cn(
-                  "grid size-9 shrink-0 place-items-center rounded-lg",
-                  gestao
-                    ? "text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
-                    : "text-white/55 hover:bg-white/[0.07] hover:text-white",
-                )}
-              >
-                <PanelLeftClose className="size-[18px]" />
-              </button>
-            )}
-          </div>
-          {!recolhida && contexto && (
-            <div
-              className={cn(
-                "border-b px-4 py-3 text-xs",
-                gestao ? "border-border text-muted-foreground" : "border-white/10 text-white/70",
-              )}
-            >
-              {contexto}
-            </div>
-          )}
-          {gestao && (
-            <div className="space-y-1 px-2 py-3">
-              <button
-                type="button"
-                onClick={openLebre}
-                title="Conversar com a Lebre"
-                className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-sm font-medium hover:bg-foreground/5"
-              >
-                <MessageSquare className="size-[18px] shrink-0" />
-                {!recolhida && "Conversar com a Lebre"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setBuscaAberta(true)}
-                title={`Buscar na ${nomeAmbiente}`}
-                className="flex min-h-11 w-full items-center gap-2.5 rounded-lg px-3 text-sm text-muted-foreground hover:bg-foreground/5"
-              >
-                <Search className="size-[18px] shrink-0" />
-                {!recolhida && (
-                  <>
-                    <span className="flex-1 text-left">Buscar na {nomeAmbiente}</span>
-                    <kbd className="text-[10px]">⌘ K</kbd>
-                  </>
-                )}
-              </button>
-            </div>
-          )}
-          {nav(recolhida)}
-          {mascotScope && <div id={`tipe-lebre-dock-${mascotScope}`} className="@container" />}
-          <div className={cn("border-t p-2", gestao ? "border-border" : "border-white/10")}>
-            {usuario && (
-              <MenuUsuario
-                u={usuario}
-                onSair={onSair}
-                claro={gestao}
-                compacto={recolhida}
-                opcoes={opcoesConta}
-              />
-            )}
-            {!recolhida && rodape}
-          </div>
-        </aside>
-
-        <div className="min-w-0">
-          {/* Cabeçalho */}
-          <header className="sticky top-0 z-30 border-b border-border bg-background print:hidden">
-            <div className="flex h-14 items-center gap-2 px-3 sm:px-6 lg:h-16">
-              <Button
-                size="icon"
-                variant="ghost"
-                className="relative lg:hidden"
-                onClick={() => setGaveta(true)}
-                aria-label={temPendencia ? "Abrir menu, há pendências" : "Abrir menu"}
-              >
-                <Menu className="h-5 w-5" />
-                {temPendencia && (
-                  <span
-                    aria-hidden
-                    className="absolute right-1.5 top-1.5 size-2.5 rounded-full bg-destructive ring-2 ring-background"
-                  />
-                )}
-              </Button>
-              <TipeLogo variant="dark" className="h-6 lg:hidden" />
-              <div className="min-w-0 flex-1" />
-              <button
-                type="button"
-                onClick={() => setBuscaAberta(true)}
-                className={cn(
-                  "hidden h-9 w-72 items-center gap-2 rounded-full border border-border bg-card px-3 text-sm text-muted-foreground transition-colors hover:border-foreground/25",
-                  gestao ? "md:hidden" : "md:flex",
-                )}
-              >
-                <Search className="h-4 w-4" />
-                <span className="flex-1 text-left">Buscar</span>
-                <kbd className="rounded-md border border-border px-1.5 text-[10.5px] font-medium">
-                  Ctrl K
-                </kbd>
-              </button>
-              <Button
-                size="icon"
-                variant="ghost"
-                className="md:hidden"
-                onClick={() => setBuscaAberta(true)}
-                aria-label="Buscar"
-              >
-                <Search className="h-5 w-5" />
-              </Button>
-              {acoes && <div className="flex items-center gap-1.5">{acoes}</div>}
-              {usuario && (
-                <div className="lg:hidden">
-                  <MenuUsuario
-                    u={usuario}
-                    onSair={onSair}
-                    claro
-                    compacto
-                    lado="bottom"
-                    opcoes={opcoesConta}
-                  />
-                </div>
-              )}
-            </div>
-          </header>
-
-          <main className="mx-auto w-full min-w-0 max-w-[1440px] px-3 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-16 lg:pt-7">
-            {(titulo || descricao) && (
-              <div className="mb-5 flex flex-wrap items-end justify-between gap-3 lg:mb-7">
-                <div className="min-w-0">
-                  {titulo && (
-                    <h1 className="font-display text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] font-medium leading-[1.08] tracking-[-0.03em]">
-                      {titulo}
-                    </h1>
-                  )}
-                  {descricao && (
-                    <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{descricao}</p>
-                  )}
-                </div>
-              </div>
-            )}
-            {children}
-          </main>
-        </div>
-      </div>
-
-      {/* Gaveta (celular) */}
-      <Sheet open={gaveta} onOpenChange={setGaveta}>
-        <SheetContent
-          side="left"
-          className={cn(
-            "w-[280px] border-0 p-0 [&>button]:hidden",
-            gestao ? "bg-background-muted text-foreground" : "bg-ink text-white",
-          )}
-        >
-          <SheetTitle className="sr-only">Menu de {ambiente}</SheetTitle>
-          <div
-            className={cn(
-              "flex h-16 items-center justify-between border-b px-4",
-              gestao ? "border-border" : "border-white/10",
-            )}
-          >
-            <div>
-              <TipeLogo variant={gestao ? "dark" : "light"} className="h-7" />
-              <p className={cn("mt-1 text-[11px]", gestao ? "text-muted-foreground" : "text-white/55")}>{ambiente}</p>
-            </div>
+          Pular para o conteúdo
+        </a>
+        <header className="sticky top-0 z-30 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/75 print:hidden">
+          <div className="mx-auto flex h-[4.25rem] w-full max-w-[1480px] items-center gap-2 px-3 sm:gap-3 sm:px-5 lg:px-6">
             <button
               type="button"
-              onClick={() => setGaveta(false)}
-              className={cn(
-                "rounded-full p-2",
-                gestao
-                  ? "text-muted-foreground hover:bg-foreground/5"
-                  : "text-white/70 hover:bg-white/10",
-              )}
-              aria-label="Fechar menu"
+              className={cn(botaoRedondo, cabe ? "lg:hidden" : "xl:hidden")}
+              onClick={() => setGaveta(true)}
+              aria-label={temPendencia ? "Abrir menu, há pendências" : "Abrir menu"}
             >
-              <X className="h-5 w-5" />
+              <Menu className="size-4" />
+              {temPendencia && (
+                <span
+                  aria-hidden
+                  className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-destructive ring-2 ring-background"
+                />
+              )}
             </button>
-          </div>
-          {contexto && (
-            <div
-              className={cn(
-                "border-b px-4 py-3 text-xs",
-                gestao ? "border-border text-muted-foreground" : "border-white/10 text-white/70",
-              )}
+            <button
+              type="button"
+              onClick={() => ir(grupos[0]?.itens[0]?.k ?? ativo)}
+              className="flex h-10 shrink-0 items-center gap-2 rounded-full bg-card px-4 shadow-xs ring-1 ring-border"
+              aria-label={`Tipe, início de ${ambiente}`}
             >
-              {contexto}
+              <TipeLogo variant="dark" className="h-6" />
+              <span className="hidden border-l border-border pl-2 text-[0.7rem] font-medium text-muted-foreground xl:inline">
+                {ambiente.replace(/^Tipe /, "")}
+              </span>
+            </button>
+            <div className="flex min-w-0 flex-1 justify-center">{pilulas}</div>
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <Dica texto="Buscar (Ctrl K)">
+                <button
+                  type="button"
+                  onClick={() => setBuscaAberta(true)}
+                  className={botaoRedondo}
+                  aria-label={`Buscar na ${nomeAmbiente}`}
+                >
+                  <Search className="size-4" />
+                </button>
+              </Dica>
+              {atalhos && atalhos.length > 0 && (
+                <DropdownMenu>
+                  <Dica texto="Ações rápidas">
+                    <DropdownMenuTrigger
+                      className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-xs transition-colors hover:bg-primary/90"
+                      aria-label="Ações rápidas"
+                    >
+                      <Plus className="size-4" />
+                    </DropdownMenuTrigger>
+                  </Dica>
+                  <DropdownMenuContent align="end" className="w-56">
+                    <DropdownMenuLabel className="text-xs text-muted-foreground">
+                      Ações rápidas
+                    </DropdownMenuLabel>
+                    {atalhos.map((a) => (
+                      <DropdownMenuItem key={a.l} onSelect={a.onSelect} className="gap-2 text-xs">
+                        <a.i className="size-3.5" />
+                        {a.l}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+              <Dica texto="Conversar com a Lebre">
+                <button
+                  type="button"
+                  onClick={openLebre}
+                  className={cn(botaoRedondo, "hidden sm:grid")}
+                  aria-label="Conversar com a Lebre"
+                >
+                  <MessageSquare className="size-4" />
+                </button>
+              </Dica>
+              {usuario && (
+                <MenuUsuario
+                  u={usuario}
+                  onSair={onSair}
+                  claro
+                  compacto
+                  lado="bottom"
+                  opcoes={opcoesConta}
+                />
+              )}
+            </div>
+          </div>
+          <div className="mx-auto flex w-full max-w-[1480px] items-center gap-3 px-3 pb-2 sm:px-5 lg:px-6">
+            {subnav}
+            {acoes && <div className="flex shrink-0 items-center gap-1.5">{acoes}</div>}
+            {chipContexto}
+          </div>
+        </header>
+
+        <main
+          id="conteudo"
+          className="mx-auto w-full min-w-0 max-w-[1480px] px-3 pb-24 pt-3 sm:px-5 lg:px-6 lg:pb-16 lg:pt-4"
+        >
+          {(titulo || descricao) && (
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3 lg:mb-6">
+              <div className="min-w-0">
+                {titulo && (
+                  <h1 className="font-display text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] font-medium leading-[1.08] tracking-[-0.03em]">
+                    {titulo}
+                  </h1>
+                )}
+                {descricao && (
+                  <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{descricao}</p>
+                )}
+              </div>
             </div>
           )}
-          <div className="flex h-[calc(100%-4rem)] flex-col">
-            {gestao && (
+          {children}
+        </main>
+        {mascotScope && <div id={`tipe-lebre-dock-${mascotScope}`} className="@container" />}
+
+        {/* Gaveta (celular e tablet) */}
+        <Sheet open={gaveta} onOpenChange={setGaveta}>
+          <SheetContent
+            side="left"
+            className="w-[288px] border-0 bg-card p-0 text-foreground [&>button]:hidden"
+          >
+            <SheetTitle className="sr-only">Menu de {ambiente}</SheetTitle>
+            <div className="flex h-16 items-center justify-between border-b border-border px-4">
+              <div>
+                <TipeLogo variant="dark" className="h-6" />
+                <p className="mt-1 text-[11px] text-muted-foreground">{ambiente}</p>
+              </div>
               <button
                 type="button"
-                onClick={() => {
-                  setGaveta(false);
-                  openLebre();
-                }}
-                className="mx-2 mt-2 flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium hover:bg-foreground/5"
+                onClick={() => setGaveta(false)}
+                className="rounded-full p-2 text-muted-foreground hover:bg-muted"
+                aria-label="Fechar menu"
               >
-                <MessageSquare className="size-4" />
-                Conversar com a Lebre
+                <X className="size-5" />
               </button>
-            )}
-            {nav(false)}
-            {(rodape || usuario) && (
-              <div className={cn("border-t p-2", gestao ? "border-border" : "border-white/10")}>
-                {usuario && (
-                  <MenuUsuario u={usuario} onSair={onSair} claro={gestao} opcoes={opcoesConta} />
-                )}
-                {rodape}
+            </div>
+            <div className="flex h-[calc(100%-4rem)] flex-col">
+              {contexto && (
+                <div className="border-b border-border px-4 py-3 text-xs text-muted-foreground">
+                  {contexto}
+                </div>
+              )}
+              <div className="flex-1 overflow-y-auto px-2.5 py-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setGaveta(false);
+                    openLebre();
+                  }}
+                  className="mb-3 flex min-h-10 w-full items-center gap-2.5 rounded-full px-3 text-[0.85rem] font-medium hover:bg-muted"
+                >
+                  <MessageSquare className="size-4" />
+                  Conversar com a Lebre
+                </button>
+                {navCompleta}
               </div>
-            )}
-          </div>
-        </SheetContent>
-      </Sheet>
+              {(rodape || usuario) && (
+                <div className="border-t border-border p-2">
+                  {usuario && (
+                    <MenuUsuario u={usuario} onSair={onSair} claro opcoes={opcoesConta} />
+                  )}
+                  {rodape}
+                </div>
+              )}
+            </div>
+          </SheetContent>
+        </Sheet>
 
-      {/* Busca global */}
-      <CommandDialog open={buscaAberta} onOpenChange={setBuscaAberta}>
-        <CommandInput placeholder="Para onde você quer ir?" />
-        <CommandList>
-          <CommandEmpty>Nada encontrado.</CommandEmpty>
-          {Object.entries(
-            itensBusca.reduce<Record<string, AcaoBusca[]>>((acc, it) => {
-              (acc[it.grupo] ??= []).push(it);
-              return acc;
-            }, {}),
-          ).map(([grupo, itens]) => (
-            <CommandGroup key={grupo} heading={grupo}>
-              {itens.map((it) => {
-                const Icon = it.i;
-                return (
-                  <CommandItem
-                    key={it.k}
-                    value={`${it.l} ${it.d ?? ""} ${grupo}`}
-                    onSelect={it.onSelect}
-                  >
-                    {Icon && <Icon className="h-4 w-4 text-muted-foreground" />}
-                    <span className="truncate">{it.l}</span>
-                    {it.d && (
-                      <span className="ml-auto truncate text-xs text-muted-foreground">{it.d}</span>
-                    )}
-                  </CommandItem>
-                );
-              })}
-            </CommandGroup>
-          ))}
-        </CommandList>
-      </CommandDialog>
-    </div>
+        {/* Busca global */}
+        <CommandDialog open={buscaAberta} onOpenChange={setBuscaAberta}>
+          <CommandInput placeholder="Para onde você quer ir?" />
+          <CommandList>
+            <CommandEmpty>Nada encontrado.</CommandEmpty>
+            {Object.entries(
+              itensBusca.reduce<Record<string, AcaoBusca[]>>((acc, it) => {
+                (acc[it.grupo] ??= []).push(it);
+                return acc;
+              }, {}),
+            ).map(([grupo, itens]) => (
+              <CommandGroup key={grupo} heading={grupo}>
+                {itens.map((it) => {
+                  const Icon = it.i;
+                  return (
+                    <CommandItem
+                      key={it.k}
+                      value={`${it.l} ${it.d ?? ""} ${grupo}`}
+                      onSelect={it.onSelect}
+                    >
+                      {Icon && <Icon className="h-4 w-4 text-muted-foreground" />}
+                      <span className="truncate">{it.l}</span>
+                      {it.d && (
+                        <span className="ml-auto truncate text-xs text-muted-foreground">
+                          {it.d}
+                        </span>
+                      )}
+                    </CommandItem>
+                  );
+                })}
+              </CommandGroup>
+            ))}
+          </CommandList>
+        </CommandDialog>
+      </div>
+    </TooltipProvider>
   );
 }
