@@ -3,6 +3,8 @@
  * e como resolver.
  */
 export type Pendencia = {
+  /** Id do aviso de origem (Central: "email:<id>"...), usado para a Lebre apagar o aviso certo. */
+  id?: string | undefined;
   aba: string;
   rotulo: string;
   texto: string;

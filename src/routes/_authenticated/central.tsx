@@ -170,6 +170,7 @@ function Central() {
   const pendenciasLebre: Pendencia[] = dash.data
     ? [
         ...atencao.map((a) => ({
+          id: a.id,
           aba: a.abrir.secao,
           rotulo: TITULOS[a.abrir.secao as SecaoCentral]?.t ?? a.origem,
           texto: a.quem ? `${a.titulo} (${a.quem})` : a.titulo,
