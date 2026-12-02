@@ -1,6 +1,6 @@
-// Passo de pagamento da contratação: Pix na hora (QR + copia e cola), Google Pay
-// quando a conta da Tipe estiver habilitada e Apple Pay (falta a validação do merchant da Apple). O valor vem do
-// servidor; a conta só libera quando o Pagar.me confirma (webhook ou consulta).
+// Passo de pagamento da contratação. No celular: Pix (copia e cola), Google Pay e Apple Pay.
+// No computador: Pix (QR Code) e cartão de crédito com cobrança mensal automática. O valor vem
+// do servidor; a conta só libera quando o Pagar.me confirma (webhook ou consulta).
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
@@ -13,6 +13,10 @@ import {
   getPlanPaymentStatus,
   startPlanPayment,
 } from "@/lib/tipe/plano-pagamento.functions";
+import { startSubscription } from "@/lib/tipe/subscription.functions";
+import { getPaymentConfig } from "@/lib/tipe/payments.functions";
+import { CardFields } from "@/components/tipe/CardFields";
+import { cardValid, tokenizeCard, type CardInput } from "@/lib/tipe/pagarme-client";
 import { GooglePayCancelado, pedirTokenGooglePay } from "@/lib/tipe/google-pay";
 import type { MetodoPlano } from "@/lib/tipe/plano-pagamento";
 import type { PlanId } from "@/lib/tipe/plans";
@@ -20,6 +24,11 @@ import type { PlanId } from "@/lib/tipe/plans";
 const brl = (cents: number) =>
   (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const novaChave = () => `plano_${crypto.randomUUID().replace(/-/g, "")}`;
+
+type Metodo = MetodoPlano | "cartao";
+// Celular = tela de toque; lá as carteiras abrem nativas e o Pix vai pelo copia e cola.
+const ehCelular = () =>
+  typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
 
 type Pix = { id: string; code: string | null; qrUrl: string | null; expiresAt: string | null };
 
@@ -37,11 +46,22 @@ export function PagamentoPlano({
   const checkoutFn = useServerFn(getPlanCheckout);
   const startFn = useServerFn(startPlanPayment);
   const statusFn = useServerFn(getPlanPaymentStatus);
+  const assinarFn = useServerFn(startSubscription);
+  const [celular] = useState(ehCelular);
+  const [pk, setPk] = useState<string | null>(null);
+  const [cartao, setCartao] = useState<CardInput>({ number: "", holder: "", exp: "", cvv: "" });
+  const [aguardandoCartao, setAguardandoCartao] = useState(false);
+  useEffect(() => {
+    if (celular) return;
+    getPaymentConfig({ data: {} })
+      .then((c) => setPk(c.publicKey))
+      .catch(() => undefined);
+  }, [celular]);
   const q = useQuery({
     queryKey: ["plan-checkout", slug, plan],
     queryFn: () => checkoutFn({ data: { slug, plan } }),
   });
-  const [metodo, setMetodo] = useState<MetodoPlano>("pix");
+  const [metodo, setMetodo] = useState<Metodo>("pix");
   const [pix, setPix] = useState<Pix | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [pago, setPago] = useState(false);
@@ -86,6 +106,19 @@ export function PagamentoPlano({
     };
   }, [pix, pago, slug, statusFn]);
 
+  // Cartão: a assinatura ativa quando o Pagar.me confirma a 1ª cobrança (webhook).
+  useEffect(() => {
+    if (!aguardandoCartao || pago) return;
+    const t = setInterval(async () => {
+      const r = await q.refetch();
+      if (r.data?.status === "active") {
+        setPago(true);
+        clearInterval(t);
+      }
+    }, 4000);
+    return () => clearInterval(t);
+  }, [aguardandoCartao, pago, q]);
+
   useEffect(() => {
     if (!pago) return;
     const t = setTimeout(onPago, 2200);
@@ -97,6 +130,18 @@ export function PagamentoPlano({
     setEnviando(true);
     setAviso(null);
     try {
+      if (metodo === "cartao") {
+        if (!pk) throw new Error("O cartão ainda não está ativo. Use Pix.");
+        const cardToken = await tokenizeCard(pk, cartao);
+        const r = await assinarFn({ data: { slug, cardToken } });
+        if (!r.ok) {
+          setAviso(r.message);
+          return;
+        }
+        setAviso("Cartão enviado. Aguardando a aprovação do Pagar.me…");
+        setAguardandoCartao(true);
+        return;
+      }
       let walletToken: string | undefined;
       if (metodo === "google_pay") {
         if (!q.data.googlePay)
@@ -107,7 +152,7 @@ export function PagamentoPlano({
         data: {
           slug,
           plan,
-          method: metodo,
+          method: metodo as MetodoPlano,
           idempotencyKey: chave.current,
           ...(walletToken ? { walletToken } : {}),
         },
@@ -179,16 +224,16 @@ export function PagamentoPlano({
     );
   }
 
-  const metodos: { id: MetodoPlano; nome: string; nota: string; ativo: boolean }[] = [
-    { id: "pix", nome: "Pix", nota: "Aprovado na hora", ativo: true },
-    {
-      id: "google_pay",
-      nome: "Google Pay",
-      nota: "Aprovado na hora",
-      ativo: !!c.googlePay,
-    },
-    { id: "apple_pay", nome: "Apple Pay", nota: "Aprovado na hora", ativo: true },
-  ];
+  const metodos: { id: Metodo; nome: string; nota: string; ativo: boolean }[] = celular
+    ? [
+        { id: "pix", nome: "Pix", nota: "Copia e cola, na hora", ativo: true },
+        { id: "google_pay", nome: "Google Pay", nota: "Aprovado na hora", ativo: !!c.googlePay },
+        { id: "apple_pay", nome: "Apple Pay", nota: "Aprovado na hora", ativo: true },
+      ]
+    : [
+        { id: "pix", nome: "Pix", nota: "QR Code, na hora", ativo: true },
+        { id: "cartao", nome: "Cartão de crédito", nota: "Mensal automático", ativo: !!pk },
+      ];
 
   return (
     <div>
@@ -205,22 +250,27 @@ export function PagamentoPlano({
 
       {pix ? (
         <div className="mt-6 rounded-[1.5rem] bg-white p-5 text-foreground sm:flex sm:items-center sm:gap-6">
-          <div className="mx-auto w-fit rounded-2xl bg-white p-2 sm:mx-0">
-            {pix.code ? (
-              <QRCodeSVG value={pix.code} size={168} level="M" aria-label="QR Code do Pix" />
-            ) : pix.qrUrl ? (
-              <img src={pix.qrUrl} alt="QR Code do Pix" className="size-[168px]" />
-            ) : null}
-          </div>
+          {!celular && (
+            <div className="mx-auto w-fit rounded-2xl bg-white p-2 sm:mx-0">
+              {pix.code ? (
+                <QRCodeSVG value={pix.code} size={168} level="M" aria-label="QR Code do Pix" />
+              ) : pix.qrUrl ? (
+                <img src={pix.qrUrl} alt="QR Code do Pix" className="size-[168px]" />
+              ) : null}
+            </div>
+          )}
           <div className="mt-4 sm:mt-0">
             <p className="text-lg font-medium">Pix de {brl(c.amountCents)} gerado</p>
             <p className="mt-1 text-[0.95rem] text-muted-foreground">
-              Abra o app do banco e leia o QR Code. Esta tela muda sozinha quando o Pix cair.
+              {celular
+                ? "Copie o código, abra o app do banco e escolha Pix copia e cola. Esta tela muda sozinha quando o Pix cair."
+                : "Abra o app do banco e leia o QR Code. Esta tela muda sozinha quando o Pix cair."}
             </p>
             {pix.code && (
               <Button
-                variant="default"
-                className="mt-4"
+                variant={celular ? "brand" : "default"}
+                size={celular ? "lg" : "default"}
+                className={celular ? "mt-4 w-full" : "mt-4"}
                 onClick={() =>
                   navigator.clipboard.writeText(pix.code!).then(
                     () => toast.success("Código Pix copiado"),
@@ -259,17 +309,24 @@ export function PagamentoPlano({
               </button>
             ))}
           </div>
+          {metodo === "cartao" && (
+            <div className="mt-4 text-foreground">
+              <CardFields value={cartao} onChange={setCartao} />
+            </div>
+          )}
           <Button
             variant="brand"
             size="lg"
             className="mt-5 w-full text-[1.05rem]"
-            disabled={enviando}
+            disabled={enviando || aguardandoCartao || (metodo === "cartao" && !cardValid(cartao))}
             onClick={pagar}
           >
             {enviando ? <Loader2 className="animate-spin" /> : null}
             {metodo === "pix"
               ? `Gerar Pix de ${brl(c.amountCents)}`
-              : `Pagar ${brl(c.amountCents)} com ${metodo === "google_pay" ? "Google Pay" : "Apple Pay"}`}
+              : metodo === "cartao"
+                ? `Pagar ${brl(c.amountCents)} no cartão`
+                : `Pagar ${brl(c.amountCents)} com ${metodo === "google_pay" ? "Google Pay" : "Apple Pay"}`}
           </Button>
         </>
       )}
@@ -291,8 +348,14 @@ export function PagamentoPlano({
   );
 }
 
-function MarcaMetodo({ id }: { id: MetodoPlano }) {
+function MarcaMetodo({ id }: { id: Metodo }) {
   const base = "grid h-6 w-9 shrink-0 place-items-center rounded-md text-[0.6rem] font-bold";
+  if (id === "cartao")
+    return (
+      <span className={`${base} bg-gradient-to-br from-slate-700 to-slate-900 text-white`}>
+        CARD
+      </span>
+    );
   if (id === "pix")
     return <span className={`${base} bg-[oklch(0.62_0.12_180)] text-white`}>PIX</span>;
   if (id === "apple_pay") return <span className={`${base} bg-black text-white`}>Pay</span>;

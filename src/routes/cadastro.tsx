@@ -14,6 +14,8 @@ import { avaliarSenha, mensagemErroSenha, SENHA_MAX, SENHA_MIN } from "@/lib/tip
 import { idealEmFrase, PLANS, SETUP_PROMO, type PlanId } from "@/lib/tipe/plans";
 import { signupRestaurant } from "@/lib/tipe/subscription.functions";
 import { recordLegalAcceptance } from "@/lib/tipe/legal.functions";
+import { ativarContaNova } from "@/lib/tipe/cadastro-conta.functions";
+import { NONCE_META, novoNonce, sha256Hex } from "@/lib/tipe/cadastro-conta";
 import { Checkbox } from "@/components/ui/checkbox";
 import { MSG_CAPTCHA_FALHOU, ehErroCaptcha, useTurnstile } from "@/components/tipe/Turnstile";
 import mesaV720 from "@/assets/cenas/cena-mesa-liberada-vertical-720.webp";
@@ -63,6 +65,7 @@ export const Route = createFileRoute("/cadastro")({
 });
 
 const PENDING = "tipe:cadastro-pendente";
+const SENHA_PENDENTE = "tipe:cadastro-senha-pendente";
 
 // Foto do salão à esquerda: uma por passo, troca conforme o passo entra na tela.
 const CENAS = [
@@ -130,6 +133,7 @@ function Cadastro() {
   const qc = useQueryClient();
   const signup = useServerFn(signupRestaurant);
   const aceitar = useServerFn(recordLegalAcceptance);
+  const ativar = useServerFn(ativarContaNova);
   const [aceite, setAceite] = useState(false);
   const [logado, setLogado] = useState<boolean | null>(null);
   const [f, setF] = useState<Dados>({
@@ -151,6 +155,45 @@ function Cadastro() {
       .replace(/[^a-z0-9]+/g, "")
       .slice(0, 40);
   const [conta, setConta] = useState({ email: "", senha: "", senha2: "" });
+  // Conta criada aqui com senha aleatória: depois do pagamento o dono cria a senha dele.
+  const [senhaPendente, setSenhaPendente] = useState(() => {
+    try {
+      return localStorage.getItem(SENHA_PENDENTE) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const marcarSenhaPendente = (v: boolean) => {
+    setSenhaPendente(v);
+    try {
+      if (v) localStorage.setItem(SENHA_PENDENTE, "1");
+      else localStorage.removeItem(SENHA_PENDENTE);
+    } catch {
+      /* navegador sem armazenamento: segue sem lembrar */
+    }
+  };
+  const [criarSenha, setCriarSenha] = useState<string | null>(null);
+  const [salvandoSenha, setSalvandoSenha] = useState(false);
+  const depoisDoPagamento = (slug: string) =>
+    senhaPendente ? setCriarSenha(slug) : void abrirPainel(slug);
+  async function salvarSenha(e: React.FormEvent) {
+    e.preventDefault();
+    if (!criarSenha) return;
+    const forca = avaliarSenha(conta.senha, { email: conta.email, nomes: [f.displayName] });
+    if (!forca.ok)
+      return void toast.error(`Senha fraca: ${forca.faltam.join(", ").toLowerCase()}.`);
+    if (conta.senha !== conta.senha2) return void toast.error("As senhas não conferem.");
+    setSalvandoSenha(true);
+    const { error } = await supabase.auth.updateUser({ password: conta.senha });
+    setSalvandoSenha(false);
+    if (error)
+      return void toast.error(
+        mensagemErroSenha(error.message) ?? "Não foi possível salvar a senha.",
+      );
+    marcarSenhaPendente(false);
+    toast.success("Senha criada. Bem-vindo à Tipe!");
+    await abrirPainel(criarSenha);
+  }
   const [aguardandoEmail, setAguardandoEmail] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const captcha = useTurnstile();
@@ -261,16 +304,18 @@ function Cadastro() {
         await criarRestaurante(f);
         return;
       }
-      const forca = avaliarSenha(conta.senha, { email: conta.email, nomes: [f.displayName] });
-      if (!forca.ok) throw new Error(`Senha fraca: ${forca.faltam.join(", ").toLowerCase()}.`);
-      if (conta.senha !== conta.senha2) throw new Error("As senhas não conferem.");
+      // Pagamento primeiro: a conta nasce com uma senha aleatória e o dono cria a dele
+      // depois de pagar (passo "Crie sua senha").
       localStorage.setItem(PENDING, JSON.stringify(f));
+      // Segredo de uso único: só o hash vai no cadastro; com ele a conta entra na hora,
+      // sem esperar o link do e-mail, e o dono paga em seguida.
+      const nonce = novoNonce();
       const { data, error } = await supabase.auth.signUp({
         email: conta.email,
-        password: conta.senha,
+        password: `${novoNonce()}Aa!9`,
         options: {
           emailRedirectTo: `${window.location.origin}/cadastro`,
-          data: { name: f.displayName },
+          data: { name: f.displayName, [NONCE_META]: await sha256Hex(nonce) },
           ...captcha.opcoes,
         },
       });
@@ -281,10 +326,28 @@ function Cadastro() {
             ? "Este e-mail já tem conta. Entre com sua senha para continuar."
             : (mensagemErroSenha(error.message) ?? "Não foi possível criar a conta"),
         );
-      if (data.session) {
-        tentou.current = true;
-        await criarRestaurante(f);
-      } else setAguardandoEmail(true);
+      // E-mail já cadastrado: o Supabase devolve um usuário sem identidades.
+      if (data.user && !data.session && data.user.identities?.length === 0)
+        throw new Error("Este e-mail já tem conta. Entre com sua senha para continuar.");
+      marcarSenhaPendente(true);
+      tentou.current = true;
+      if (!data.session && data.user) {
+        const r = await ativar({ data: { userId: data.user.id, nonce } }).catch(() => null);
+        const ok =
+          r?.ok &&
+          !(await supabase.auth.verifyOtp({ token_hash: r.tokenHash, type: "magiclink" })).error;
+        if (!ok) {
+          tentou.current = false;
+          setAguardandoEmail(true);
+          return;
+        }
+      } else if (!data.session) {
+        tentou.current = false;
+        setAguardandoEmail(true);
+        return;
+      }
+      setLogado(true);
+      await criarRestaurante(f);
     } catch (err) {
       toast.error((err as Error).message);
     } finally {
@@ -315,7 +378,58 @@ function Cadastro() {
     );
   }
 
+  if (criarSenha) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-brand-soft p-6">
+        <form onSubmit={salvarSenha} className="w-full max-w-md rounded-[2rem] bg-white p-8">
+          <h1 className="text-3xl font-medium tracking-[-0.03em]">
+            Pagamento feito. Crie sua senha.
+          </h1>
+          <p className="mt-2 text-muted-foreground">
+            É com ela que você entra no painel com o e-mail{" "}
+            <strong className="text-foreground">{conta.email || "cadastrado"}</strong>.
+          </p>
+          <div className="mt-6 space-y-4">
+            <SenhaForteInput
+              id="cadastro-senha"
+              className={campo}
+              value={conta.senha}
+              onChange={(v) => setConta({ ...conta, senha: v })}
+              contexto={{ email: conta.email, nomes: [f.displayName] }}
+            />
+            <label className={campo}>
+              Confirmar senha
+              <Input
+                type="password"
+                required
+                minLength={SENHA_MIN}
+                maxLength={SENHA_MAX}
+                autoComplete="new-password"
+                className="mt-1.5"
+                value={conta.senha2}
+                onChange={(e) => setConta({ ...conta, senha2: e.target.value })}
+              />
+            </label>
+          </div>
+          <Button
+            type="submit"
+            variant="brand"
+            size="lg"
+            className="mt-6 w-full"
+            disabled={salvandoSenha}
+          >
+            {salvandoSenha ? "Salvando…" : "Criar senha e abrir o painel"}
+          </Button>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Senhas vazadas na internet são recusadas.
+          </p>
+        </form>
+      </main>
+    );
+  }
+
   const cena = CENAS[etapa];
+  const celular = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
   return (
     <main className="min-h-screen bg-background lg:grid lg:grid-cols-2">
       <aside
@@ -561,30 +675,8 @@ function Cadastro() {
                       onChange={(e) => setConta({ ...conta, email: e.target.value })}
                     />
                   </label>
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <SenhaForteInput
-                      id="cadastro-senha"
-                      className={campo}
-                      value={conta.senha}
-                      onChange={(v) => setConta({ ...conta, senha: v })}
-                      contexto={{ email: conta.email, nomes: [f.displayName] }}
-                    />
-                    <label className={campo}>
-                      Confirmar senha
-                      <Input
-                        type="password"
-                        required
-                        minLength={SENHA_MIN}
-                        maxLength={SENHA_MAX}
-                        autoComplete="new-password"
-                        className="mt-1.5"
-                        value={conta.senha2}
-                        onChange={(e) => setConta({ ...conta, senha2: e.target.value })}
-                      />
-                    </label>
-                  </div>
                   <p className="text-sm text-muted-foreground">
-                    Senhas vazadas na internet são recusadas. Já tem conta?{" "}
+                    Você cria a senha logo depois do pagamento. Já tem conta?{" "}
                     <Link
                       to="/entrar"
                       search={{ r: "/cadastro" }}
@@ -652,19 +744,27 @@ function Cadastro() {
               <PagamentoPlano
                 slug={pagamento.slug}
                 plan={pagamento.plan}
-                onPago={() => abrirPainel(pagamento.slug)}
-                onPular={() => abrirPainel(pagamento.slug)}
+                onPago={() => depoisDoPagamento(pagamento.slug)}
+                onPular={() => depoisDoPagamento(pagamento.slug)}
               />
             </div>
           ) : (
             <>
               <ul className="mt-5 grid gap-2.5">
-                {(
-                  [
-                    ["PIX", "Pix", "bg-[oklch(0.62_0.12_180)] text-white"],
-                    ["G Pay", "Google Pay", "border border-black/10 bg-white text-neutral-700"],
-                    ["Pay", "Apple Pay", "bg-black text-white"],
-                  ] as const
+                {(celular
+                  ? ([
+                      ["PIX", "Pix", "bg-[oklch(0.62_0.12_180)] text-white"],
+                      ["G Pay", "Google Pay", "border border-black/10 bg-white text-neutral-700"],
+                      ["Pay", "Apple Pay", "bg-black text-white"],
+                    ] as const)
+                  : ([
+                      ["PIX", "Pix", "bg-[oklch(0.62_0.12_180)] text-white"],
+                      [
+                        "CARD",
+                        "Cartão de crédito",
+                        "bg-gradient-to-br from-slate-700 to-slate-900 text-white",
+                      ],
+                    ] as const)
                 ).map(([marca, nome, cor]) => (
                   <li
                     key={nome}
@@ -677,14 +777,15 @@ function Cadastro() {
                     </span>
                     {nome}
                     <span className="ml-auto text-sm font-normal text-muted-foreground">
-                      Aprovado na hora
+                      {nome === "Cartão de crédito" ? "Mensal automático" : "Aprovado na hora"}
                     </span>
                   </li>
                 ))}
               </ul>
               <p className="mt-4 text-sm text-muted-foreground">
-                Você escolhe a forma de pagamento logo depois de criar a conta, nesta mesma tela.
-                Processado pelo Pagar.me; o painel libera sozinho quando o pagamento é confirmado.
+                Ao continuar, a forma de pagamento abre aqui mesmo. Depois de pagar, você cria a
+                senha. Processado pelo Pagar.me; o painel libera sozinho quando o pagamento é
+                confirmado.
               </p>
             </>
           )}
