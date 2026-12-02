@@ -1,8 +1,7 @@
 name: Publicar no Instagram
+# Agenda automática agora roda no Worker tipe-cron (/api/public/instagram/publicar, a cada 5 min).
+# Este workflow fica só para publicar na mão um post específico.
 on:
-  schedule:
-    # GitHub pula muitos disparos agendados: 4 tentativas por hora dentro da janela de 75 min
-    - cron: "5,20,35,50 * * * *"
   workflow_dispatch:
     inputs:
       post:
