@@ -50,7 +50,9 @@ export const Route = createFileRoute("/api/public/email-inbound")({
         const de = lerEnderecos(corpo.from)[0];
         if (!de) return new Response(null, { status: 200 });
         const texto = corpo.text ?? (corpo.html ? htmlParaTexto(corpo.html) : "");
-        const spam = pareceSpam(corpo.authResults, corpo.spamHeader);
+        // Remetente bloqueado na Central vai direto para o Spam (sem aviso no celular).
+        const { data: bloqueado } = await db.from("mail_blocked_senders").select("addr").eq("mailbox", caixa).eq("addr", de.email.toLowerCase()).maybeSingle();
+        const spam = Boolean(bloqueado) || pareceSpam(corpo.authResults, corpo.spamHeader);
         const msgId = corpo.messageId?.replace(/[<>]/g, "") ?? null;
         const quando = corpo.date && !Number.isNaN(Date.parse(corpo.date)) ? new Date(corpo.date).toISOString() : new Date().toISOString();
         const conversa = chaveConversa({ messageId: corpo.messageId, inReplyTo: corpo.inReplyTo, references: corpo.references, assunto: corpo.subject, contato: de.email });
