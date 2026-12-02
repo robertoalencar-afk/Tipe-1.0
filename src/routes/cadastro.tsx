@@ -31,6 +31,8 @@ import caixaV1440 from "@/assets/cenas/cena-caixa-vertical-1440.webp";
 import caixa800 from "@/assets/cenas/cena-caixa-800.webp";
 import caixa1600 from "@/assets/cenas/cena-caixa-1600.webp";
 import { PagamentoPlano } from "@/components/tipe/contratacao/PagamentoPlano";
+import { cnpjValido, mascaraCnpj } from "@/lib/tipe/cnpj";
+import { lerCadastroWhatsapp } from "@/lib/tipe/cadastro-whatsapp.functions";
 
 export const Route = createFileRoute("/cadastro")({
   ssr: false,
@@ -40,6 +42,12 @@ export const Route = createFileRoute("/cadastro")({
     pagar: z
       .string()
       .regex(/^[a-z0-9-]{2,64}$/)
+      .optional()
+      .catch(undefined),
+    // Link enviado pela Lebre depois do formulário de cadastro no WhatsApp.
+    wa: z
+      .string()
+      .regex(/^[0-9a-f]{32}$/)
       .optional()
       .catch(undefined),
   }),
@@ -105,30 +113,8 @@ type Dados = {
   plan: PlanId;
 };
 
-function cnpjValido(v: string) {
-  const c = v.replace(/\D/g, "");
-  if (c.length !== 14 || /^(\d)\1+$/.test(c)) return false;
-  const dv = (base: string) => {
-    const pesos =
-      base.length === 12
-        ? [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2]
-        : [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
-    const r = base.split("").reduce((s, n, i) => s + Number(n) * pesos[i]!, 0) % 11;
-    return r < 2 ? 0 : 11 - r;
-  };
-  return dv(c.slice(0, 12)) === Number(c[12]) && dv(c.slice(0, 13)) === Number(c[13]);
-}
-const mascaraCnpj = (v: string) =>
-  v
-    .replace(/\D/g, "")
-    .slice(0, 14)
-    .replace(/^(\d{2})(\d)/, "$1.$2")
-    .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
-    .replace(/\.(\d{3})(\d)/, ".$1/$2")
-    .replace(/(\d{4})(\d)/, "$1-$2");
-
 function Cadastro() {
-  const { plano, pagar } = Route.useSearch();
+  const { plano, pagar, wa } = Route.useSearch();
   const navigate = useNavigate();
   const qc = useQueryClient();
   const signup = useServerFn(signupRestaurant);
@@ -155,6 +141,35 @@ function Cadastro() {
       .replace(/[^a-z0-9]+/g, "")
       .slice(0, 40);
   const [conta, setConta] = useState({ email: "", senha: "", senha2: "" });
+  // Veio do WhatsApp: tudo o que a pessoa já respondeu lá entra preenchido aqui.
+  const lerWhatsapp = useServerFn(lerCadastroWhatsapp);
+  useEffect(() => {
+    if (!wa || pagar) return;
+    let vivo = true;
+    lerWhatsapp({ data: { token: wa } })
+      .then((d) => {
+        if (!vivo || !d) return;
+        setF((v) => ({
+          ...v,
+          displayName: d.responsavel,
+          name: d.restaurante,
+          slug: slugDe(d.restaurante),
+          cnpj: d.cnpj,
+          address: d.endereco || v.address,
+          phone: d.telefone,
+          tables: d.mesas,
+          plan: d.plano,
+        }));
+        setConta((c) => ({ ...c, email: d.email }));
+        toast.success("Seus dados do WhatsApp já estão aqui. Confira e siga para o pagamento.");
+      })
+      .catch(() => {
+        /* link vencido ou inválido: segue o cadastro normal */
+      });
+    return () => {
+      vivo = false;
+    };
+  }, [wa]); // eslint-disable-line react-hooks/exhaustive-deps
   // Conta criada aqui com senha aleatória: depois do pagamento o dono cria a senha dele.
   const [senhaPendente, setSenhaPendente] = useState(() => {
     try {

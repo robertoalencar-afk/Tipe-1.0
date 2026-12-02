@@ -1,0 +1,101 @@
+{
+  "version": "7.1",
+  "screens": [
+    {
+      "id": "CADASTRO",
+      "title": "Aderir à Tipe",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "cnpj": {
+          "type": "string",
+          "__example__": ""
+        },
+        "nome": {
+          "type": "string",
+          "__example__": ""
+        },
+        "email": {
+          "type": "string",
+          "__example__": ""
+        },
+        "mesas": {
+          "type": "string",
+          "__example__": ""
+        },
+        "corrigir": {
+          "type": "boolean",
+          "__example__": false
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextBody",
+            "text": "Leva menos de 1 minuto. O endereço a gente busca pelo CNPJ."
+          },
+          {
+            "type": "TextInput",
+            "name": "cnpj",
+            "label": "CNPJ do restaurante",
+            "input-type": "number",
+            "required": true,
+            "min-chars": 14,
+            "max-chars": 14,
+            "helper-text": "Só os números",
+            "init-value": "${data.cnpj}"
+          },
+          {
+            "type": "TextInput",
+            "name": "nome",
+            "label": "Seu nome",
+            "input-type": "text",
+            "required": true,
+            "init-value": "${data.nome}"
+          },
+          {
+            "type": "TextInput",
+            "name": "email",
+            "label": "Seu e-mail",
+            "input-type": "email",
+            "required": true,
+            "init-value": "${data.email}"
+          },
+          {
+            "type": "TextInput",
+            "name": "mesas",
+            "label": "Quantas mesas tem o salão?",
+            "input-type": "number",
+            "required": true,
+            "max-chars": 3,
+            "init-value": "${data.mesas}"
+          },
+          {
+            "type": "TextInput",
+            "name": "endereco",
+            "label": "Endereço do restaurante",
+            "input-type": "text",
+            "required": false,
+            "visible": "${data.corrigir}",
+            "helper-text": "Só se for diferente do endereço do CNPJ"
+          },
+          {
+            "type": "Footer",
+            "label": "Continuar",
+            "on-click-action": {
+              "name": "complete",
+              "payload": {
+                "cnpj": "${form.cnpj}",
+                "nome": "${form.nome}",
+                "email": "${form.email}",
+                "mesas": "${form.mesas}",
+                "endereco": "${form.endereco}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

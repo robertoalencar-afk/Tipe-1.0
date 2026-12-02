@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { parseWebhook, validSignature, verifySubscription, type WaEvent } from "@/lib/tipe/crm/whatsapp";
+import { parseWebhook, validSignature, verifySubscription, type WaEvent, type WaInterativo } from "@/lib/tipe/crm/whatsapp";
 
-type Novo = { conv: any; texto: string };
+type Novo = { conv: any; texto: string; interativo?: WaInterativo | undefined };
 
 async function persistir(events: WaEvent[]): Promise<{ db: any; novos: Novo[] }> {
   const novos: Novo[] = [];
@@ -35,7 +35,7 @@ async function persistir(events: WaEvent[]): Promise<{ db: any; novos: Novo[] }>
     if (updateError) throw updateError;
     if (conv.lead_id) await db.from("crm_activities").insert({ lead_id: conv.lead_id, kind: "whatsapp", title: "WhatsApp recebido", body: ev.text.slice(0, 2000) });
     conv.unread = (conv.unread ?? 0) + 1;
-    novos.push({ conv, texto: ev.text });
+    novos.push({ conv, texto: ev.text, interativo: ev.interativo });
   }
   return { db, novos };
 }
@@ -55,7 +55,7 @@ async function atender(db: any, novos: Novo[]) {
   const { atenderComLebre } = await import("@/lib/tipe/crm/lebre-whatsapp.server");
   for (const n of novos) {
     try {
-      await atenderComLebre(db, n.conv, n.texto);
+      await atenderComLebre(db, n.conv, n.texto, new Date(), n.interativo);
     } catch (e) {
       console.error("[whatsapp] lebre:", (e as Error).message);
       await db.from("wa_conversations").update({ precisa_humano: true, motivo_humano: "A Lebre não conseguiu responder" }).eq("id", n.conv.id);

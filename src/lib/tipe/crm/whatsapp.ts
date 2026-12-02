@@ -15,8 +15,14 @@ export type WaConfig = {
   phoneNumberId?: string | undefined;
 };
 
+/** Resposta a um botão ou ao formulário nativo (WhatsApp Flow). */
+export type WaInterativo =
+  | { tipo: "botao"; id: string; titulo: string }
+  | { tipo: "formulario"; token: string; dados: Record<string, unknown> };
+
 export type WaInbound = {
   kind: "message";
+  interativo?: WaInterativo | undefined;
   from: string;
   name?: string | undefined;
   text: string;
@@ -82,6 +88,12 @@ type MetaValue = {
         type: string;
         text?: { body?: string };
         button?: { text?: string };
+        interactive?: {
+          type?: string;
+          button_reply?: { id?: string; title?: string };
+          list_reply?: { id?: string; title?: string };
+          nfm_reply?: { response_json?: string; body?: string };
+        };
       }[]
     | undefined;
   statuses?:
@@ -101,6 +113,27 @@ type Payload = {
 
 const STATUSES = ["sent", "delivered", "read", "failed"] as const;
 
+type MetaInteractive = NonNullable<NonNullable<MetaValue["messages"]>[number]["interactive"]>;
+
+function lerInterativo(i: MetaInteractive | undefined): WaInterativo | undefined {
+  if (!i) return undefined;
+  const r = i.button_reply ?? i.list_reply;
+  if ((i.type === "button_reply" || i.type === "list_reply") && r?.id)
+    return { tipo: "botao", id: String(r.id).slice(0, 200), titulo: String(r.title ?? "").slice(0, 100) };
+  if (i.type === "nfm_reply" && typeof i.nfm_reply?.response_json === "string") {
+    try {
+      const j = JSON.parse(i.nfm_reply.response_json) as Record<string, unknown>;
+      if (j && typeof j === "object" && !Array.isArray(j)) {
+        const { flow_token, ...dados } = j;
+        return { tipo: "formulario", token: typeof flow_token === "string" ? flow_token : "", dados };
+      }
+    } catch {
+      /* resposta malformada: vira mensagem comum */
+    }
+  }
+  return undefined;
+}
+
 /** Converte o corpo do webhook em eventos simples (mensagens de texto e status de entrega). */
 export function parseWebhook(body: Payload): WaEvent[] {
   if (body.object !== "whatsapp_business_account") return [];
@@ -114,14 +147,20 @@ export function parseWebhook(body: Payload): WaEvent[] {
         (v.contacts ?? []).map((c) => [String(c.wa_id), String(c.profile?.name ?? "")]),
       );
       for (const m of v.messages ?? []) {
+        const interativo = m.type === "interactive" ? lerInterativo(m.interactive) : undefined;
         const text =
           m.type === "text"
             ? String(m.text?.body ?? "")
             : m.type === "button"
               ? String(m.button?.text ?? "")
-              : `[${m.type}]`;
+              : interativo?.tipo === "botao"
+                ? interativo.titulo
+                : interativo?.tipo === "formulario"
+                  ? "[Formulário de cadastro enviado]"
+                  : `[${m.type}]`;
         out.push({
           kind: "message",
+          ...(interativo ? { interativo } : {}),
           from: String(m.from),
           name: names.get(String(m.from)) || undefined,
           text,
@@ -159,6 +198,16 @@ export async function sendText(
     { messaging_product: "whatsapp", to, type: "text", text: { body, preview_url: false } },
     fetcher,
   );
+}
+
+/** Mensagem interativa (botões de resposta ou formulário nativo). Só dentro da janela de 24 h. */
+export async function sendInteractive(
+  cfg: { token: string; phoneNumberId: string },
+  to: string,
+  interactive: Record<string, unknown>,
+  fetcher: typeof fetch = fetch,
+) {
+  return graph(cfg, { messaging_product: "whatsapp", to, type: "interactive", interactive }, fetcher);
 }
 
 export async function sendTemplate(
