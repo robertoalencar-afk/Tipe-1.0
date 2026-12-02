@@ -9,5 +9,6 @@ export function LebreCentral({
   pendencias?: Pendencia[] | undefined;
   onPendencia?: ((aba: string) => void) | undefined;
 }) {
-  return <LebreAssistant central pendencias={pendencias} onPendencia={onPendencia} />;
+  // Na Central a Lebre abre só pelo botão do cabeçalho (pedido do Roberto, 02/12/2026): sem botão flutuante.
+  return <LebreAssistant central hideLauncher pendencias={pendencias} onPendencia={onPendencia} />;
 }

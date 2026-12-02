@@ -17,7 +17,17 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
-import { ChevronsUpDown, LogOut, Menu, MessageSquare, Plus, Search, X } from "lucide-react";
+import {
+  Bell,
+  ChevronRight,
+  ChevronsUpDown,
+  LogOut,
+  Menu,
+  MessageSquare,
+  Plus,
+  Search,
+  X,
+} from "lucide-react";
 import { TipeLogo } from "@/components/tipe/Logo";
 import {
   DropdownMenu,
@@ -28,6 +38,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   CommandDialog,
@@ -53,6 +64,19 @@ export type ItemNav = {
   badgeTone?: "warning" | "neutral" | undefined;
   /** Palavras extras para a busca global encontrar este item. */
   busca?: string | undefined;
+  /** O que o número quer dizer (ex.: "E-mail com falha de entrega"). Aparece ao passar o mouse. */
+  dica?: string | undefined;
+};
+
+/** Um aviso concreto: o que é, onde está e um clique para resolver. */
+export type Aviso = {
+  k: string;
+  titulo: string;
+  detalhe?: string | undefined;
+  /** Onde fica (seção do menu). */
+  onde?: string | undefined;
+  urgente?: boolean | undefined;
+  onSelect: () => void;
 };
 /** Quem está logado: nome em destaque, função e (opcional) logomarca do restaurante. */
 export type Usuario = {
@@ -214,6 +238,12 @@ function Dica({ texto, children }: { texto: string; children: ReactNode }) {
   );
 }
 
+const dicaDo = (g: GrupoNav) =>
+  g.itens
+    .filter((i) => i.badge && i.dica)
+    .map((i) => i.dica)
+    .join(" · ") || undefined;
+
 const pendenciasDo = (g: GrupoNav) =>
   g.itens.reduce((t, i) => t + (i.badgeTone === "warning" ? (i.badge ?? 0) : 0), 0);
 
@@ -247,6 +277,7 @@ export function Shell({
   busca,
   menuConta,
   atalhos,
+  avisos,
   children,
 }: {
   /** Nome do ambiente: "Central Tipe" ou "Tipe Gestão". */
@@ -271,6 +302,8 @@ export function Shell({
   menuConta?: OpcaoConta[] | undefined;
   /** Ações rápidas do botão "+" (só o que a pessoa pode usar). */
   atalhos?: OpcaoConta[] | undefined;
+  /** Avisos do sino: cada pendência dita por extenso, com link. Sem a prop, o sino não aparece. */
+  avisos?: Aviso[] | undefined;
   children: ReactNode;
 }) {
   // Central e Gestão têm o mesmo visual: ver docs/internos/PADRAO-CENTRAL-GESTAO.md.
@@ -279,6 +312,9 @@ export function Shell({
   const temPendencia = grupos.some((g) => pendenciasDo(g) > 0);
   const [gaveta, setGaveta] = useState(false);
   const [buscaAberta, setBuscaAberta] = useState(false);
+  const [avisosAbertos, setAvisosAbertos] = useState(false);
+  // Número no botão da Lebre: os avisos do sino ou, sem sino, as pendências do menu.
+  const totalAvisos = avisos ? avisos.length : grupos.reduce((t, g) => t + pendenciasDo(g), 0);
 
   // Até 5 grupos cabem a partir de 1024 px; com mais, as pílulas aparecem a partir de 1280 px
   // e, abaixo disso, o menu (gaveta) mostra tudo.
@@ -385,6 +421,7 @@ export function Shell({
             type="button"
             onClick={() => ir(g.itens[0]!.k)}
             aria-current={on ? "page" : undefined}
+            title={n > 0 ? dicaDo(g) : undefined}
             className={cn(
               "relative flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[0.8rem] font-medium text-muted-foreground transition-colors hover:text-foreground xl:px-4",
               on && "bg-secondary text-secondary-foreground hover:text-secondary-foreground",
@@ -405,7 +442,7 @@ export function Shell({
       className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       <ul className="flex items-center gap-1">
-        {grupoAtivo.itens.map(({ k, l, i: Icon, badge, badgeTone }) => {
+        {grupoAtivo.itens.map(({ k, l, i: Icon, badge, badgeTone, dica }) => {
           const on = ativo === k;
           return (
             <li key={k} className="shrink-0">
@@ -413,6 +450,7 @@ export function Shell({
                 type="button"
                 onClick={() => ir(k)}
                 aria-current={on ? "page" : undefined}
+                title={badge ? dica : undefined}
                 className={cn(
                   "flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-card hover:text-foreground",
                   on && "bg-card text-foreground shadow-xs ring-1 ring-border",
@@ -438,7 +476,7 @@ export function Shell({
             {g.l}
           </p>
           <ul className="space-y-0.5">
-            {g.itens.map(({ k, l, i: Icon, badge, badgeTone }) => {
+            {g.itens.map(({ k, l, i: Icon, badge, badgeTone, dica }) => {
               const on = ativo === k;
               return (
                 <li key={k}>
@@ -452,9 +490,16 @@ export function Shell({
                     )}
                   >
                     <Icon className="size-4 shrink-0" />
-                    <span className="truncate">{l}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate">{l}</span>
+                      {badge && dica ? (
+                        <span className="block truncate text-[0.7rem] font-normal opacity-70">
+                          {dica}
+                        </span>
+                      ) : null}
+                    </span>
                     {badge ? (
-                      <span className="ml-auto">
+                      <span className="shrink-0">
                         <BadgeItem n={badge} tom={badgeTone} />
                       </span>
                     ) : null}
@@ -513,11 +558,78 @@ export function Shell({
             </button>
             <div className="flex min-w-0 flex-1 justify-center">{pilulas}</div>
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+              {avisos && (
+                <Popover open={avisosAbertos} onOpenChange={setAvisosAbertos}>
+                  <Dica texto={avisos.length ? "Ver avisos" : "Sem avisos"}>
+                    <PopoverTrigger
+                      className={botaoRedondo}
+                      aria-label={
+                        avisos.length
+                          ? `Avisos: ${avisos.length} pendência${avisos.length === 1 ? "" : "s"}`
+                          : "Avisos: nada pendente"
+                      }
+                    >
+                      <Bell className="size-4" />
+                      {avisos.length > 0 && (
+                        <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[0.6rem] font-bold text-white ring-2 ring-background">
+                          {avisos.length > 99 ? "99+" : avisos.length}
+                        </span>
+                      )}
+                    </PopoverTrigger>
+                  </Dica>
+                  <PopoverContent
+                    align="end"
+                    className="w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl p-0"
+                  >
+                    <div className="border-b border-border px-4 py-3">
+                      <p className="text-sm font-semibold">Avisos</p>
+                      <p className="text-xs text-muted-foreground">
+                        {avisos.length
+                          ? `${avisos.length} pendência${avisos.length === 1 ? "" : "s"}, da mais urgente à mais antiga`
+                          : "Nada pendente agora."}
+                      </p>
+                    </div>
+                    <ul className="max-h-[60vh] overflow-y-auto py-1">
+                      {avisos.map((a) => (
+                        <li key={a.k}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAvisosAbertos(false);
+                              a.onSelect();
+                            }}
+                            className="flex w-full items-start gap-2.5 px-4 py-2.5 text-left hover:bg-muted"
+                          >
+                            <span
+                              aria-hidden
+                              className={cn(
+                                "mt-1.5 size-2 shrink-0 rounded-full",
+                                a.urgente ? "bg-destructive" : "bg-highlight",
+                              )}
+                            />
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-sm font-medium leading-snug">
+                                {a.titulo}
+                              </span>
+                              {(a.detalhe || a.onde) && (
+                                <span className="mt-0.5 block text-xs text-muted-foreground">
+                                  {[a.onde, a.detalhe].filter(Boolean).join(" · ")}
+                                </span>
+                              )}
+                            </span>
+                            <ChevronRight className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </PopoverContent>
+                </Popover>
+              )}
               <Dica texto="Buscar (Ctrl K)">
                 <button
                   type="button"
                   onClick={() => setBuscaAberta(true)}
-                  className={botaoRedondo}
+                  className={cn(botaoRedondo, !mascotScope && "hidden sm:grid")}
                   aria-label={`Buscar na ${nomeAmbiente}`}
                 >
                   <Search className="size-4" />
@@ -546,14 +658,29 @@ export function Shell({
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}
-              <Dica texto="Conversar com a Lebre">
+              <Dica
+                texto={
+                  totalAvisos
+                    ? `Conversar com a Lebre: ${totalAvisos} aviso${totalAvisos === 1 ? "" : "s"}`
+                    : "Conversar com a Lebre"
+                }
+              >
                 <button
                   type="button"
-                  onClick={openLebre}
-                  className={cn(botaoRedondo, "hidden sm:grid")}
-                  aria-label="Conversar com a Lebre"
+                  onClick={() => openLebre()}
+                  className={cn(botaoRedondo, mascotScope && "hidden sm:grid")}
+                  aria-label={
+                    totalAvisos
+                      ? `Conversar com a Lebre, ${totalAvisos} aviso${totalAvisos === 1 ? "" : "s"}`
+                      : "Conversar com a Lebre"
+                  }
                 >
                   <MessageSquare className="size-4" />
+                  {totalAvisos > 0 && (
+                    <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[0.6rem] font-bold text-white ring-2 ring-background">
+                      {totalAvisos > 99 ? "99+" : totalAvisos}
+                    </span>
+                  )}
                 </button>
               </Dica>
               {usuario && (

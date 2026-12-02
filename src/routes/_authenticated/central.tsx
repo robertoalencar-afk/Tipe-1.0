@@ -21,7 +21,7 @@ import {
 import { SimboloTipe } from "@/components/tipe/site/marca/SimboloTipe";
 import { FounderMfaGate } from "@/components/tipe/FounderMfaGate";
 import { AvisosCelular } from "@/components/tipe/AvisosCelular";
-import { Shell, type GrupoNav, type AcaoBusca } from "@/components/tipe/painel/Shell";
+import { Shell, type GrupoNav, type AcaoBusca, type Aviso } from "@/components/tipe/painel/Shell";
 import { supabase } from "@/integrations/supabase/client";
 import { getCentralDashboard } from "@/lib/tipe/central.functions";
 import { getAcessoCentral } from "@/lib/tipe/central-equipe.functions";
@@ -96,6 +96,14 @@ const TITULOS: Record<SecaoCentral, { t: string; d: string }> = {
   perfil: { t: "Perfil", d: "Seu nome, e-mail de acesso e senha." },
 };
 
+/** Texto da pendência do Início: diz qual é o item, não só quantos. */
+function textoAtencao(n: number, itens: { titulo: string }[]) {
+  const primeiro = itens[0]?.titulo;
+  if (!n) return "";
+  if (!primeiro) return n === 1 ? "Um item precisa da sua atenção hoje." : `${n} itens precisam da sua atenção hoje.`;
+  return n === 1 ? `Precisa da sua atenção: ${primeiro}.` : `${n} itens precisam da sua atenção. O primeiro: ${primeiro}.`;
+}
+
 export function useSecao() {
   const navigate = useNavigate({ from: "/central" });
   const search = Route.useSearch();
@@ -135,7 +143,7 @@ function Central() {
   // Pendências: bolinha vermelha no menu e a Lebre explica cada uma.
   const plural = (n: number, um: string, varios: string) => (n === 1 ? um : varios.replace("#", String(n)));
   const pendencias: Pendencia[] = [
-    { aba: "inicio", rotulo: "Início", n: k?.pendencias ?? 0, texto: plural(k?.pendencias ?? 0, "Um item precisa da sua atenção hoje.", "# itens precisam da sua atenção hoje.") },
+    { aba: "inicio", rotulo: "Início", n: k?.pendencias ?? 0, texto: textoAtencao(k?.pendencias ?? 0, dash.data?.atencao ?? []) },
     { aba: "whatsapp", rotulo: "WhatsApp", n: k?.mensagensAguardando ?? 0, texto: plural(k?.mensagensAguardando ?? 0, "Uma mensagem espera resposta.", "# mensagens esperam resposta.") },
     { aba: "financeiro", rotulo: "Financeiro", n: k?.saquesPendentes ?? 0, texto: plural(k?.saquesPendentes ?? 0, "Um saque de gorjeta espera aprovação.", "# saques de gorjeta esperam aprovação.") },
     { aba: "inteligencia", rotulo: "Lebre e automações", n: k?.automacoesFalhas ?? 0, texto: plural(k?.automacoesFalhas ?? 0, "Uma automação falhou.", "# automações falharam.") },
@@ -150,6 +158,29 @@ function Central() {
   ] as const)
     .filter(([s]) => !permitidas || permitidas.includes(s))
     .map(([s, l, i]) => ({ l, i, onSelect: () => ir(s) }));
+
+  // Cada contador diz o que é: dica no menu e sino com a lista (pedido do Roberto, 02/12/2026).
+  const atencao = dash.data?.atencao ?? [];
+  const dicaDe = (k: string) =>
+    k === "inicio"
+      ? atencao.slice(0, 3).map((a) => a.titulo).join(" · ") || undefined
+      : pendencias.find((p) => p.aba === k)?.texto;
+  const gruposComDica: GrupoNav[] = grupos.map((g) => ({ ...g, itens: g.itens.map((i) => ({ ...i, dica: dicaDe(i.k) })) }));
+  const avisos: Aviso[] | undefined = dash.data
+    ? [
+        ...atencao.map((a) => ({
+          k: a.id,
+          titulo: a.titulo,
+          detalhe: [a.quem, a.descricao].filter(Boolean).join(" · ") || undefined,
+          onde: a.origem,
+          urgente: a.prioridade === "alta",
+          onSelect: () => ir(a.abrir.secao as SecaoCentral, a.abrir.aba, a.abrir.id),
+        })),
+        ...pendencias
+          .filter((p) => p.aba !== "inicio" && p.aba !== "whatsapp")
+          .map((p) => ({ k: `menu:${p.aba}`, titulo: p.texto, onde: p.rotulo, urgente: true, onSelect: () => ir(p.aba as SecaoCentral) })),
+      ]
+    : undefined;
 
   const busca: AcaoBusca[] = (dash.data?.atencao ?? []).slice(0, 30).map((a) => ({
     k: a.id, l: a.titulo, grupo: "Precisa da sua atenção", d: a.quem, onSelect: () => ir(a.abrir.secao as SecaoCentral, a.abrir.aba, a.abrir.id),
@@ -188,8 +219,9 @@ function Central() {
           </span>
         </span>
       }
-      grupos={grupos}
+      grupos={gruposComDica}
       atalhos={atalhos}
+      avisos={avisos}
       ativo={secao}
       onNavegar={(s) => ir(s as SecaoCentral)}
       titulo={TITULOS[secao].t}
