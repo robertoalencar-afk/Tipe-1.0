@@ -159,7 +159,7 @@ function Central() {
     await qc.cancelQueries();
     qc.clear();
     await supabase.auth.signOut();
-    navigate({ to: "/entrar", replace: true });
+    navigate({ to: "/admin", replace: true });
   }
 
   if (!acesso.data) return <Carregando tamanho="tela" texto="Carregando seu acesso" />;

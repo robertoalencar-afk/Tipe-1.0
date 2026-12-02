@@ -4,9 +4,13 @@ import { usuarioDaSessao } from "@/integrations/supabase/lazy";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
     const user = await usuarioDaSessao();
-    if (!user) throw redirect({ to: "/entrar" });
+    // Central é da equipe Tipe: o acesso dela é /admin. O resto (restaurantes) segue em /entrar.
+    if (!user)
+      throw redirect({
+        to: /^\/(central|admin|backoffice)(\/|$)/.test(location.pathname) ? "/admin" : "/entrar",
+      });
     return { user };
   },
   // Quem ativou a verificação em duas etapas confirma o código antes de qualquer área.

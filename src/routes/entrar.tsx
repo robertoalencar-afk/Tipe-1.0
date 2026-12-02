@@ -38,11 +38,20 @@ export const Route = createFileRoute("/entrar")({
   component: Entrar,
 });
 
+function Entrar() {
+  const { r } = Route.useSearch();
+  return <TelaEntrar r={r} />;
+}
+
 type Modo = "entrar" | "criar";
 
-function Entrar() {
+/**
+ * Tela de entrada. `admin` é o acesso da equipe Tipe (/admin, único link da Central):
+ * sem criar conta e só deixa seguir quem é fundador ou da equipe interna.
+ * Restaurantes (dono, gerente, caixa, garçom) seguem entrando por /entrar.
+ */
+export function TelaEntrar({ r, admin = false }: { r?: string | undefined; admin?: boolean }) {
   const navigate = useNavigate();
-  const { r } = Route.useSearch();
   const fetchAccess = useServerFn(getMyAccess);
   const [precisaMfa, setPrecisaMfa] = useState(false);
   const destino = async (mfaConfirmado = false) => {
@@ -53,6 +62,15 @@ function Entrar() {
     }
     try {
       const a = await fetchAccess();
+      if (admin) {
+        if (a.isFounder || a.isCentralStaff) return navigate({ to: "/central", replace: true });
+        await supabase.auth.signOut();
+        setEntrando(false);
+        toast.error(
+          "Este acesso é só da equipe Tipe. Restaurantes entram por tipe.digital/entrar.",
+        );
+        return;
+      }
       const soGarcom = a.roles.length > 0 && a.roles.every((x) => x.role === "waiter");
       // Destino pedido (r): só vale se esta conta pode abrir. Garçom vai para a própria área; endereço de
       // restaurante sem vínculo é ignorado (evita erro ao entrar com outra conta depois de sair).
@@ -167,11 +185,21 @@ function Entrar() {
 
   const frente = (
     <div>
-      <TituloCartao titulo={modo === "entrar" ? "Que bom te ver de novo" : "Criar conta da equipe"}>
+      <TituloCartao
+        titulo={
+          admin
+            ? "Acesso da equipe Tipe"
+            : modo === "entrar"
+              ? "Que bom te ver de novo"
+              : "Criar conta da equipe"
+        }
+      >
         <p>
-          {modo === "entrar"
-            ? "Uma entrada só para toda a equipe. Pelo seu e-mail, levamos você direto para a sua área."
-            : "Crie sua conta para fazer parte da equipe do restaurante."}
+          {admin
+            ? "Área administrativa da Tipe. Restaurantes entram por tipe.digital/entrar."
+            : modo === "entrar"
+              ? "Uma entrada só para toda a equipe. Pelo seu e-mail, levamos você direto para a sua área."
+              : "Crie sua conta para fazer parte da equipe do restaurante."}
         </p>
       </TituloCartao>
       <form onSubmit={enviar} className="mt-7 space-y-5">
@@ -183,7 +211,7 @@ function Entrar() {
             id="email"
             type="email"
             required
-            placeholder="voce@restaurante.com.br"
+            placeholder={admin ? "voce@tipe.digital" : "voce@restaurante.com.br"}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
@@ -254,11 +282,19 @@ function Entrar() {
           <span className="h-px flex-1 bg-border" />
         </div>
         <EntrarSocial
-          redirectTo={`${typeof window === "undefined" ? "" : window.location.origin}/entrar${r ? `?r=${encodeURIComponent(r)}` : ""}`}
+          redirectTo={`${typeof window === "undefined" ? "" : window.location.origin}/entrar${admin ? "?r=%2Fcentral" : r ? `?r=${encodeURIComponent(r)}` : ""}`}
         />
       </form>
       <p className="mt-6 text-[0.92rem] text-muted-foreground">
-        {modo === "entrar" ? (
+        {admin ? (
+          <>
+            É de um restaurante?{" "}
+            <Link to="/entrar" className="font-medium text-foreground underline underline-offset-4">
+              Entre por aqui
+            </Link>
+            .
+          </>
+        ) : modo === "entrar" ? (
           <>
             Faz parte da equipe e ainda não tem acesso?{" "}
             <button
