@@ -2,6 +2,7 @@ import { PontosCarregando } from "@/components/tipe/Carregando";
 import { OPEN_LEBRE, tomarPerguntaPendente } from "@/lib/tipe/mascot-preference";
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   ArrowUpRight,
   Check,
@@ -204,6 +205,18 @@ export function LebreAssistant({
   const askPublic = useServerFn(askPublicLebre);
   const askRestaurant = useServerFn(askRestaurantLebre);
   const askFounder = useServerFn(askFounderAssistant);
+  const queryClient = useQueryClient();
+  // Lebre da Central: manda os avisos abertos para ela entender "essa notificação" e poder apagar.
+  const perguntarFundador = async (pergunta: string) => {
+    const avisos = pendencias
+      .filter((p) => p.id)
+      .slice(0, 60)
+      .map((p) => ({ id: p.id!, texto: p.texto.slice(0, 300), onde: p.rotulo.slice(0, 80) }));
+    const r = await askFounder({ data: { pergunta: pergunta.slice(0, 2000), avisos } });
+    if ("apagados" in r && r.apagados?.length)
+      void queryClient.invalidateQueries({ queryKey: ["central-dash"] });
+    return r.resposta;
+  };
   const execute = useServerFn(executeLebreProposal);
   const transcribe = useServerFn(transcribeLebreAudio);
   const [draft, setDraft] = useState("");
@@ -349,7 +362,7 @@ export function LebreAssistant({
       const reply: { answer: string; proposal?: LebreProposal | undefined } = central
         ? {
             answer:
-              (await askFounder({ data: { pergunta: question.slice(0, 2000) } })).resposta +
+              (await perguntarFundador(question)) +
               (files.length ? "\n\n*Anexos ainda não são lidos na Central.*" : ""),
           }
         : slug
