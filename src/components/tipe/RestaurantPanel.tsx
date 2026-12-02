@@ -70,6 +70,8 @@ import { Shell, type GrupoNav } from "@/components/tipe/painel/Shell";
 import { UploadImagem } from "@/components/tipe/UploadImagem";
 import { BancoImagens } from "@/components/tipe/BancoImagens";
 import { ComoFuncionaGestao } from "@/components/tipe/ComoFuncionaGestao";
+import { GuiaLebre } from "@/components/tipe/GuiaLebre";
+import { chaveGuia, passosPara } from "@/lib/tipe/guia-gestao";
 import { PerfilConta, useMeuPerfil } from "@/components/tipe/PerfilConta";
 import { avisoDasPendencias, type Pendencia } from "@/lib/tipe/pendencias";
 import { getMidia, saveLogo } from "@/lib/tipe/midia.functions";
@@ -91,7 +93,7 @@ import { abaLiberada } from "@/lib/tipe/assinatura";
 import { Recebimentos } from "@/components/tipe/Recebimentos";
 import { AvisoPendencias, PendenciasFinanceiras } from "@/components/tipe/PendenciasFinanceiras";
 import { grantWaiterAccess } from "@/lib/tipe/waiter.functions";
-import { Landmark, ShieldCheck } from "lucide-react";
+import { Landmark, ShieldCheck, Sparkles } from "lucide-react";
 import { DesempenhoGarcons } from "@/components/tipe/DesempenhoGarcons";
 import { ReservasPainel } from "@/components/tipe/ReservasPainel";
 import { getReservasAcesso } from "@/lib/tipe/guest/reservas.functions";
@@ -183,42 +185,42 @@ const secoes = [
     k: "inicio",
     l: "Início",
     i: Home,
-    g: "Operação",
+    g: "Dia a dia",
     d: "O resumo do dia e os atalhos mais usados.",
   },
   {
     k: "comofunciona",
     l: "Como funciona",
     i: BookOpen,
-    g: "Operação",
+    g: "Ajuda",
     d: "Passo a passo do Tipe Gestão, do cardápio ao fechamento do caixa.",
   },
   {
     k: "salao",
     l: "Salão",
     i: LayoutGrid,
-    g: "Operação",
+    g: "Dia a dia",
     d: "Cada mesa ao vivo: o que foi pedido, pago e o que falta.",
   },
   {
     k: "pdv",
     l: "Lançamento e balcão",
     i: ShoppingCart,
-    g: "Operação",
+    g: "Dia a dia",
     d: "Lance pedidos nas mesas ou venda no balcão com senha.",
   },
   {
     k: "cozinha",
     l: "Cozinha e bar",
     i: ChefHat,
-    g: "Operação",
+    g: "Dia a dia",
     d: "Pedidos por setor, do recebido ao entregue, e o painel de senhas.",
   },
   {
     k: "reservas",
     l: "Reservas",
     i: CalendarDays,
-    g: "Operação",
+    g: "Dia a dia",
     // Só aparece com a flag guest.reservations ligada para o restaurante (Tipe Reserva).
     flag: "reservas",
     d: "Reservas do dia, chegadas, mesas, lista de espera e regras de horário.",
@@ -227,28 +229,28 @@ const secoes = [
     k: "caixa",
     l: "Caixa",
     i: Wallet,
-    g: "Financeiro",
+    g: "Caixa e vendas",
     d: "Abertura, movimentos, fechamento e pagamentos a confirmar.",
   },
   {
     k: "historico",
     l: "Histórico",
     i: History,
-    g: "Financeiro",
+    g: "Caixa e vendas",
     d: "Confirmações, cancelamentos e reaberturas com data e hora.",
   },
   {
     k: "relatorios",
     l: "Relatórios",
     i: BarChart3,
-    g: "Financeiro",
+    g: "Caixa e vendas",
     d: "Vendas, pagamentos, gorjetas e estornos por período.",
   },
   {
     k: "fiscal",
     l: "Fiscal",
     i: FileText,
-    g: "Financeiro",
+    g: "Caixa e vendas",
     fiscal: true,
     d: "Emitente, conexão fiscal, perfis tributários e documentos do restaurante.",
   },
@@ -256,7 +258,7 @@ const secoes = [
     k: "recebimentos",
     l: "Recebimentos",
     i: Landmark,
-    g: "Financeiro",
+    g: "Caixa e vendas",
     dono: true,
     d: "Conta que recebe os pagamentos digitais.",
   },
@@ -270,7 +272,7 @@ const secoes = [
   },
   {
     k: "garcons",
-    l: "Garçons: avaliações",
+    l: "Avaliações dos garçons",
     i: Star,
     g: "Equipe",
     dono: true,
@@ -280,7 +282,7 @@ const secoes = [
     k: "cardapio",
     l: "Cardápio",
     i: UtensilsCrossed,
-    g: "Configurações",
+    g: "Cardápio e mesas",
     dono: true,
     d: "Produtos, categorias e disponibilidade.",
   },
@@ -288,7 +290,7 @@ const secoes = [
     k: "studio",
     l: "Estúdio de fotos",
     i: Camera,
-    g: "Configurações",
+    g: "Cardápio e mesas",
     dono: true,
     d: "Passo a passo para fotos bonitas e em 3D no cardápio.",
   },
@@ -296,7 +298,7 @@ const secoes = [
     k: "banco",
     l: "Banco de imagens",
     i: Images,
-    g: "Biblioteca",
+    g: "Cardápio e mesas",
     dono: true,
     d: "Fotos do restaurante para usar no cardápio e em outras telas.",
   },
@@ -304,21 +306,21 @@ const secoes = [
     k: "qr",
     l: "Mesas e QR Codes",
     i: QrCode,
-    g: "Configurações",
+    g: "Cardápio e mesas",
     d: "Mesas, códigos de cada mesa e material para impressão.",
   },
   {
     k: "identidade",
     l: "Perfil",
     i: ImagemIcon,
-    g: "Configurações",
+    g: "Restaurante",
     d: "Seu nome e conta, logomarca do restaurante e fotos do cardápio.",
   },
   {
     k: "integracoes",
     l: "Integrações",
     i: Plug,
-    g: "Configurações",
+    g: "Restaurante",
     dono: true,
     d: "Conexão com o seu PDV.",
   },
@@ -326,14 +328,14 @@ const secoes = [
     k: "config",
     l: "Configurações",
     i: Settings,
-    g: "Configurações",
+    g: "Restaurante",
     d: "Dados do restaurante, taxa de serviço e formas de pagamento.",
   },
   {
     k: "atendimento",
     l: "Atendimento",
     i: UtensilsCrossed,
-    g: "Configurações",
+    g: "Restaurante",
     dono: true,
     d: "Modalidades do Tipe Order, totens e pulseiras.",
   },
@@ -341,19 +343,19 @@ const secoes = [
     k: "seguranca",
     l: "Segurança da conta",
     i: ShieldCheck,
-    g: "Configurações",
+    g: "Restaurante",
     d: "Verificação em duas etapas e troca de senha.",
   },
   {
     k: "assinatura",
     l: "Assinatura",
     i: CreditCard,
-    g: "Configurações",
+    g: "Restaurante",
     dono: true,
     d: "Seu plano TIPE.",
   },
 ] as const;
-const GRUPOS = ["Operação", "Financeiro", "Equipe", "Biblioteca", "Configurações"] as const;
+const GRUPOS = ["Dia a dia", "Caixa e vendas", "Cardápio e mesas", "Equipe", "Restaurante", "Ajuda"] as const;
 const PRINCIPAIS_MOBILE = ["inicio", "salao", "caixa", "pdv"] as const;
 
 /** Esqueleto do painel enquanto os dados chegam. */
@@ -452,6 +454,16 @@ export function RestaurantPanel({
   const [abaEscolhida, setAba] = useState("inicio");
   const [mesaPedido, setMesaPedido] = useState<string>("");
   const [maisAberto, setMaisAberto] = useState(false);
+  // Guia da Lebre: abre sozinho no primeiro acesso desta pessoa a este restaurante.
+  const [guiaPasso, setGuiaPasso] = useState<number | null>(null);
+  const guiaKey = chaveGuia(slug, email ?? "anon");
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem(guiaKey)) setGuiaPasso(0);
+    } catch {
+      /* sem armazenamento: não abre sozinho */
+    }
+  }, [guiaKey]);
 
   useEffect(() => {
     const inv = () => qc.invalidateQueries({ queryKey: ["panel", slug] });
@@ -557,6 +569,14 @@ export function RestaurantPanel({
     return <OnboardingPdv slug={slug} nome={nome} onDone={refresh} />;
   }
   const pendentes = d.payments.filter((p) => p.status === "pending");
+  const fecharGuia = () => {
+    setGuiaPasso(null);
+    try {
+      localStorage.setItem(guiaKey, new Date().toISOString());
+    } catch {
+      /* lembra só nesta sessão */
+    }
+  };
   const itemNome = (mesa: string, code: string) =>
     d.items.find((i) => i.table_number === mesa && i.item_code === code)?.item_name ?? code;
   const mesaSel = mesas.find((m) => m.number === mesaAberta);
@@ -569,6 +589,7 @@ export function RestaurantPanel({
       (!("fiscal" in x) || (podeFiscal && tem("caixa.ver"))) &&
       (!(x.k in PERMISSAO_DA_SECAO) || tem(PERMISSAO_DA_SECAO[x.k]!)),
   );
+  const passosGuia = passosPara(visiveis.map((x) => x.k));
   const pdvLabel =
     !integ.data || integ.data.adapter === "lancamento_tipe"
       ? "Lançamento TIPE"
@@ -584,6 +605,13 @@ export function RestaurantPanel({
     setAba(k);
     setMaisAberto(false);
     if (typeof window !== "undefined") window.scrollTo({ top: 0 });
+  };
+
+  const irGuia = (i: number) => {
+    const passo = passosGuia[i];
+    if (!passo) return;
+    setGuiaPasso(i);
+    ir(passo.k);
   };
 
   const confirmacoes = (
@@ -736,7 +764,25 @@ export function RestaurantPanel({
         { l: "Perfil", i: ImagemIcon, onSelect: () => ir("identidade") },
         { l: "Segurança da conta", i: ShieldCheck, onSelect: () => ir("seguranca") },
         { l: "Como funciona", i: BookOpen, onSelect: () => ir("comofunciona") },
+        { l: "Rever o guia da Lebre", i: Sparkles, onSelect: () => irGuia(0) },
       ]}
+      layout="lateral"
+      guia={
+        guiaPasso !== null && (
+          <GuiaLebre
+            passos={passosGuia}
+            atual={guiaPasso}
+            estado={{
+              temLogo: Boolean(logoUrl),
+              pratos: pdv.data.items.length,
+              mesas: pdv.data.tables.length,
+              pessoas: d.staff.length,
+            }}
+            onIr={irGuia}
+            onFechar={fecharGuia}
+          />
+        )
+      }
       contexto={
         <span className="flex items-center gap-2.5">
           {logoUrl ? (
@@ -1037,7 +1083,7 @@ export function RestaurantPanel({
             <EquipePermissoes slug={slug} />
           </div>
         )}
-        {aba === "comofunciona" && <ComoFuncionaGestao ir={ir} />}
+        {aba === "comofunciona" && <ComoFuncionaGestao ir={ir} onGuia={() => irGuia(0)} papel={papel} />}
         {aba === "studio" && podeDono && (
           <StudioFotos
             ir={ir}
