@@ -432,9 +432,17 @@ export const getComunicacao = createServerFn({ method: "GET" })
       !fundador ? Promise.resolve([]) : import("@/lib/email-templates/registry").then((m) => Object.entries(m.TEMPLATES).map(([k, t]) => ({ key: k, nome: t.displayName ?? k, assunto: typeof t.subject === "function" ? "(dinâmico)" : t.subject, fixo: t.to ?? null }))),
       !wa ? Promise.resolve({ data: null }) : db.from("wa_settings").select("lebre_ativa, limite_por_conversa, updated_at").eq("id", true).maybeSingle(),
     ]);
+    // Prévia da última mensagem de cada conversa (lista no padrão de mensageiro).
+    const ids = (convs.data ?? []).map((c: any) => c.id);
+    const ultimas = new Map<string, { body: string; direction: string; status: string; autor: string | null; type: string }>();
+    if (ids.length) {
+      const { data: ult } = await db.from("wa_messages").select("conversation_id, body, direction, status, autor, type, at").in("conversation_id", ids).order("at", { ascending: false }).limit(1500);
+      for (const m of ult ?? []) if (!ultimas.has(m.conversation_id)) ultimas.set(m.conversation_id, { body: m.body, direction: m.direction, status: m.status, autor: m.autor ?? null, type: m.type });
+    }
+    const conversas = (convs.data ?? []).map((c: any) => ({ ...c, ultima: ultimas.get(c.id) ?? null }));
     const env = process.env;
     return {
-      emails: emails.data ?? [], conversas: convs.data ?? [], mensagens: msgs.data ?? [], modelos: templates,
+      emails: emails.data ?? [], conversas, mensagens: msgs.data ?? [], modelos: templates,
       lebre: { ativa: waCfg.data?.lebre_ativa ?? true, limite: waCfg.data?.limite_por_conversa ?? 30, atualizada: waCfg.data?.updated_at ?? null },
       config: {
         resendEnvio: Boolean(env["RESEND_API_KEY"]),
