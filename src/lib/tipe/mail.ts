@@ -126,7 +126,7 @@ ${cargo ? `<div style="${FONTE};font-size:12px;font-weight:700;letter-spacing:.0
 ${contatos.length ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:10px;border-collapse:collapse">${contatos.map(linhaContato).join("")}</table>` : ""}
 ${botao}
 </td></tr>
-<tr><td colspan="2" style="padding-top:16px"><div style="border-top:1px solid ${COR.filete};padding-top:10px;${FONTE};font-size:12px;color:${COR.cinza}"><strong style="color:${COR.tinta}">Tipe Pay &middot; Tipe Order &middot; Tipe Gestão</strong><br>Gorjeta, pedido e gestão do restaurante em um só lugar.</div>
+<tr><td colspan="2" style="padding-top:16px"><div style="border-top:1px solid ${COR.filete};padding-top:10px;${FONTE};font-size:12px;color:${COR.cinza}"><strong style="color:${COR.tinta}">Tipe Pay &middot; Tipe Order &middot; Tipe Gestão</strong><br>Pagamento e pedido direto na mesa, pelo QR Code.</div>
 <div style="${FONTE};font-size:10.5px;line-height:1.5;color:${COR.claro};margin-top:8px;max-width:460px">${ESC(AVISO_CONFIDENCIAL)}</div></td></tr></table>`;
 }
 
