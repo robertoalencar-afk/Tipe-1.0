@@ -23,7 +23,8 @@ import { CAMINHO_PRODUTO, GRUPOS, PRODUTOS } from "@/components/tipe/site/produt
 import { seloDoProduto, useEstadosLancamento } from "@/components/tipe/site/useLancamento";
 import { PrivacyPreferences } from "@/components/tipe/PrivacyPreferences";
 import { COMPANY } from "@/lib/tipe/legal";
-import { WHATSAPP_NUMBER, WHATSAPP_SITE_MESSAGE, whatsappLink } from "@/lib/tipe/contact";
+import { WHATSAPP_NUMBER, mensagemWhatsappPorOrigem, whatsappLink } from "@/lib/tipe/contact";
+import { getAttribution } from "@/lib/tipe/tracking";
 import { cn } from "@/lib/utils";
 import { useHeaderEscondido } from "./motion";
 
@@ -398,7 +399,8 @@ export function LandingFooter() {
     "rodape-link inline-flex min-h-9 items-center text-[0.97rem] text-white/75 transition-colors duration-300 hover:text-white focus-visible:text-white";
   const icone =
     "flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-white/70 transition-colors duration-300 hover:border-[#0FC9BD] hover:text-[#0FC9BD]";
-  const zap = whatsappLink(WHATSAPP_SITE_MESSAGE);
+  const [zap, setZap] = useState(() => whatsappLink(mensagemWhatsappPorOrigem(null)));
+  useEffect(() => setZap(whatsappLink(mensagemWhatsappPorOrigem(getAttribution().utm_source))), []);
   const palco = usePalcoFocinho();
   const [copiado, setCopiado] = useState(false);
   const copiarEmail = () => {

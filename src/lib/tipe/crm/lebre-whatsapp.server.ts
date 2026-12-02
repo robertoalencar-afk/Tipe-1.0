@@ -96,9 +96,17 @@ async function enviar(db: Db, conv: Conversa, texto: string) {
   return r;
 }
 
-/** Cria o lead no CRM quando a ficha tem o mínimo que o funil exige (nome, restaurante e e-mail). */
+/**
+ * Cria o lead no CRM assim que a conversa tem restaurante + (nome, e-mail ou demonstração).
+ * O telefone do WhatsApp já é o contato: e-mail é opcional (antes uma demo pedida sem e-mail
+ * ficava fora do funil, sem oportunidade nem tarefa).
+ */
+export function leadPronto(f: Ficha) {
+  return Boolean(f.restaurante && (f.nome || f.email || f.demo));
+}
+
 async function criarLeadSePronto(db: Db, conv: Conversa, f: Ficha) {
-  if (conv.lead_id || !f.nome || !f.restaurante || !f.email) return;
+  if (conv.lead_id || !leadPronto(f)) return;
   const notas = [
     "Lead do WhatsApp comercial, qualificado pela Lebre.",
     f.dor ? `Dor principal: ${f.dor}` : "",
@@ -111,8 +119,8 @@ async function criarLeadSePronto(db: Db, conv: Conversa, f: Ficha) {
     .from("restaurant_leads")
     .insert({
       restaurant_name: f.restaurante,
-      contact_name: f.nome,
-      email: f.email,
+      contact_name: f.nome ?? conv.name ?? "Contato do WhatsApp",
+      email: f.email ?? null,
       phone: `+${conv.phone}`,
       city: f.cidade ?? null,
       neighborhood: f.bairro ?? null,

@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
-import { WHATSAPP_SITE_MESSAGE, whatsappLink } from "@/lib/tipe/contact";
+import { mensagemWhatsappPorOrigem, whatsappLink } from "@/lib/tipe/contact";
+import { getAttribution, trackCta } from "@/lib/tipe/tracking";
 
 const PUBLICAS = [
   "/",
@@ -22,7 +24,7 @@ const PUBLICAS = [
   "/termos-parceiros",
   "/cookies",
 ];
-const PREFIXOS = ["/legal", "/produtos/", "/privacidade"];
+const PREFIXOS = ["/legal", "/produtos/", "/privacidade", "/guia/"];
 
 /** Páginas públicas do site: lá aparecem o WhatsApp e a Lebre flutuantes. */
 export function ehPaginaPublica(pathname: string) {
@@ -33,13 +35,20 @@ export function ehPaginaPublica(pathname: string) {
 /** Botão flutuante de WhatsApp nas páginas públicas, logo acima do botão da Lebre. */
 export function WhatsAppFloat() {
   const { pathname } = useLocation();
+  // Quem veio do Instagram abre a conversa com a mensagem do Instagram (a Lebre marca a origem).
+  const [href, setHref] = useState(() => whatsappLink(mensagemWhatsappPorOrigem(null)));
+  useEffect(
+    () => setHref(whatsappLink(mensagemWhatsappPorOrigem(getAttribution().utm_source))),
+    [pathname],
+  );
   if (!ehPaginaPublica(pathname)) return null;
   const aboveLebre = true;
   return (
     <a
-      href={whatsappLink(WHATSAPP_SITE_MESSAGE)}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => trackCta("whatsapp_flutuante")}
       aria-label="Fale no WhatsApp"
       className={`flutuante-tipe group fixed right-3 z-40 grid h-11 w-11 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:-translate-y-0.5 print:hidden sm:right-6 sm:h-12 sm:w-12 ${aboveLebre ? "bottom-[4.5rem] sm:bottom-[5.25rem]" : "bottom-4 sm:bottom-6"}`}
     >

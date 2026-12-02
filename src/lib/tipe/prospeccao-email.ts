@@ -2,7 +2,7 @@
  * E-mail de prospecção (Central > Comercial > Prospecção > E-mail).
  *
  * Feito para cair na caixa de entrada: remetente pessoa (roberto@), texto curto,
- * HTML mínimo com uma única imagem leve (GIF de ~125 KB hospedado no próprio domínio),
+ * HTML mínimo sem imagem (o GIF saiu do 1º e-mail em 12/2026 para melhorar a entrega),
  * versão em texto puro, um link principal e descadastro em 1 clique (RFC 8058).
  * Sequência: e-mail 1 (D0, com GIF), lembrete 2 (D3) e 3 (D8), só para quem não respondeu.
  * Sem dependências: usado pelo servidor e pela tela (prévia).
@@ -10,6 +10,7 @@
 
 export const SITE = "https://tipe.digital";
 export const GIF_URL = `${SITE}/email/tipe-conta-na-mesa.gif`;
+const GUIA = "tipe.digital/guia/girar-mesas";
 export const REMETENTE_PADRAO = "roberto@tipe.digital";
 export const LIMITE_DIA_PADRAO = 30;
 
@@ -52,17 +53,16 @@ function corpo(passo: number, nome: string, remetente: string): string[] {
       `Sucesso aí no ${nome}!`,
       remetente,
     ];
+  // 12/2026: primeiro e-mail em texto curto, sem imagem e com um link só (de conteúdo útil).
+  // E-mail frio com imagem + vários links de domínio novo tende a cair em Promoções/Spam.
   return [
-    `Olá, equipe do ${nome},`,
-    `Aqui é ${remetente}, da Tipe, de Fortaleza.`,
-    "Vocês conhecem bem o fim do jantar: a mesa pede a conta, o garçom vai buscar a maquininha, um quer dividir, outro quer pagar no Pix… e a mesa fica parada esperando.",
-    "Com a Tipe, o cliente escaneia o QR Code da mesa, escolhe os itens dele e paga pelo celular, com Pix, Apple Pay ou Google Pay. A gorjeta vai direto para o garçom, e o caixa vê tudo baixado na hora.",
-    "[GIF]",
-    "• Mesa liberada mais cedo, sem fila na maquininha\n• Conta dividida sem confusão\n• Garçom livre para atender, não para cobrar",
-    `Em 1 minuto dá para ver como fica para o cliente: ${SITE.replace("https://", "")}/simulador`,
-    `Posso passar no ${nome} esta semana e mostrar em 15 minutos? Se preferir, me responda com o melhor dia e horário.`,
+    `Olá, pessoal do ${nome}!`,
+    `Sou ${remetente}, da Tipe, aqui de Fortaleza.`,
+    "Pergunta rápida: no movimento de sexta e sábado, quanto tempo uma mesa espera pela maquininha para fechar a conta?",
+    "Com a Tipe, o cliente paga pelo QR Code da mesa, com Pix, Apple Pay ou Google Pay, e divide só o que consumiu. A mesa libera mais cedo e o garçom volta a atender.",
+    `Juntei 5 jeitos de girar mais mesas sem contratar ninguém, leitura de 3 minutos: ${GUIA}`,
+    "Se fizer sentido, me responda com um bom dia e horário que eu passo aí e mostro em 15 minutos.",
     `${remetente}\nTipe · tipe.digital`,
-    "P.S. Estamos escolhendo os primeiros restaurantes parceiros da Tipe em Fortaleza.",
   ];
 }
 
@@ -86,6 +86,7 @@ export function montarEmail(i: {
   const partes = corpo(i.passo, nome, i.remetente);
   const texto = [...partes.filter((p) => p !== "[GIF]"), rodape(nome, i.linkSair)].join("\n\n");
   const linkSim = `${SITE}/simulador?utm_source=email&utm_medium=prospeccao&utm_campaign=fortaleza`;
+  const linkGuia = `${SITE}/guia/girar-mesas?utm_source=email&utm_medium=prospeccao&utm_campaign=fortaleza`;
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;padding:0;background:#ffffff">
 <div style="max-width:560px;padding:16px;${FONTE}">
 ${partes
@@ -97,7 +98,8 @@ ${partes
       .replace(
         "tipe.digital/simulador",
         `<a href="${linkSim}" style="color:#0f7a6c">tipe.digital/simulador</a>`,
-      );
+      )
+      .replace(GUIA, `<a href="${linkGuia}" style="color:#0f7a6c">${GUIA}</a>`);
     return `<p style="margin:0 0 16px">${h}</p>`;
   })
   .join("\n")}

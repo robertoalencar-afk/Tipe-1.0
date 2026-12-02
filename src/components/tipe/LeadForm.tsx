@@ -69,14 +69,11 @@ type Erros = Partial<Record<keyof Campos, string>>;
 function validar(f: Campos): Erros {
   const e: Erros = {};
   const nome = f.nome.trim();
-  if (nome.length < 5 || nome.split(/\s+/).length < 2) e.nome = "Escreva nome e sobrenome.";
+  if (nome.length < 2) e.nome = "Escreva o seu nome.";
   if (!/^\(\d{2}\) 9\d{4}-\d{4}$/.test(f.fone)) e.fone = "Use o formato (DD) 9XXXX-XXXX.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "Confira o e-mail.";
   if (f.restaurante.trim().length < 2) e.restaurante = "Escreva o nome do restaurante.";
-  if (f.cidade.trim().length < 2) e.cidade = "Escreva a cidade.";
-  if (!UFS.includes(f.uf)) e.uf = "Escolha o estado.";
-  if (!f.cargo) e.cargo = "Escolha o seu cargo.";
-  if (!f.mesas) e.mesas = "Escolha o número de mesas.";
+  if (f.cidade.trim() && f.cidade.trim().length < 2) e.cidade = "Escreva a cidade.";
   const pdv = f.pdv === OUTRO ? f.pdvOutro.trim() : f.pdv;
   if (f.pdv && pdv.length < 2)
     e.pdv = f.pdv === OUTRO ? "Escreva qual sistema." : "Escolha o sistema (PDV).";
@@ -211,10 +208,10 @@ export function LeadForm({
           phone: f.fone,
           email: f.email.trim(),
           restaurantName: f.restaurante.trim(),
-          city: f.cidade.trim(),
-          state: f.uf,
-          role: f.cargo as "dono",
-          tablesRange: f.mesas as "ate_10",
+          city: f.cidade.trim() || null,
+          state: f.uf || null,
+          role: (f.cargo || null) as "dono" | null,
+          tablesRange: (f.mesas || null) as "ate_10" | null,
           pdvSystem: f.pdv === OUTRO ? f.pdvOutro.trim() : f.pdv || "Não informado",
           acquirer:
             f.maquininha === OUTRO ? f.maquininhaOutro.trim() : f.maquininha || "Não informado",
@@ -286,8 +283,8 @@ export function LeadForm({
         </p>
       )}
       <p className="mb-5 text-sm text-muted-foreground">
-        Campos de contato e restaurante são obrigatórios. PDV, maquininha e novidades são opcionais.
-        Enviar solicita um contato, sem contratar ou ativar cobranças.
+        Campos de contato e restaurante são obrigatórios. Cidade, mesas, PDV, maquininha e novidades
+        são opcionais. Enviar solicita um contato, sem contratar ou ativar cobranças.
       </p>
       <div aria-hidden="true" className="hidden">
         <label htmlFor={id("website")}>Website</label>
@@ -301,12 +298,7 @@ export function LeadForm({
         />
       </div>
       <fieldset disabled={envio === "enviando"} className="grid gap-4 sm:grid-cols-2">
-        <Campo
-          id={id("nome")}
-          rotulo="Nome e sobrenome"
-          erro={erroDe("nome")}
-          className="sm:col-span-2"
-        >
+        <Campo id={id("nome")} rotulo="Seu nome" erro={erroDe("nome")} className="sm:col-span-2">
           <input
             id={id("nome")}
             required
@@ -365,81 +357,77 @@ export function LeadForm({
             {...aria("restaurante")}
           />
         </Campo>
-        <div className="grid grid-cols-[1fr_6.5rem] gap-4 sm:col-span-2">
-          <Campo id={id("cidade")} rotulo="Cidade" erro={erroDe("cidade")}>
-            <input
-              id={id("cidade")}
-              required
-              autoComplete="address-level2"
-              maxLength={80}
-              className={campo}
-              value={f.cidade}
-              onChange={(e) => mudar("cidade", e.target.value)}
-              onBlur={() => sair("cidade")}
-              {...aria("cidade")}
-            />
-          </Campo>
-          <Campo id={id("uf")} rotulo="Estado" erro={erroDe("uf")}>
-            <select
-              id={id("uf")}
-              required
-              className={campo}
-              value={f.uf}
-              onChange={(e) => mudar("uf", e.target.value)}
-              onBlur={() => sair("uf")}
-              autoComplete="address-level1"
-              {...aria("uf")}
-            >
-              <option value="">Escolha</option>
-              {UFS.map((u) => (
-                <option key={u}>{u}</option>
-              ))}
-            </select>
-          </Campo>
-        </div>
-        <Campo id={id("cargo")} rotulo="Seu cargo" erro={erroDe("cargo")}>
-          <select
-            id={id("cargo")}
-            required
-            className={campo}
-            value={f.cargo}
-            onChange={(e) => mudar("cargo", e.target.value)}
-            onBlur={() => sair("cargo")}
-            {...aria("cargo")}
-          >
-            <option value="">Escolha</option>
-            <option value="dono">Proprietário</option>
-            <option value="gerente">Gerente</option>
-            <option value="outro">Outro</option>
-          </select>
-        </Campo>
-        <Campo id={id("mesas")} rotulo="Número de mesas" erro={erroDe("mesas")}>
-          <select
-            id={id("mesas")}
-            required
-            className={campo}
-            value={f.mesas}
-            onChange={(e) => mudar("mesas", e.target.value)}
-            onBlur={() => sair("mesas")}
-            {...aria("mesas")}
-          >
-            <option value="">Escolha</option>
-            {Object.entries(TABLES).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
-            ))}
-          </select>
-        </Campo>
         <details className="sm:col-span-2">
           <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium underline underline-offset-4">
-            PDV e maquininha (opcional)
+            Cidade, mesas, PDV e maquininha (opcional)
           </summary>
           <p className="mb-3 text-sm text-muted-foreground">
-            Se souber, informe para prepararmos a conversa. Uma marca nesta lista não significa
-            integração disponível.
+            Se quiser, conte um pouco mais para prepararmos a conversa. Uma marca nesta lista não
+            significa integração disponível.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-[1fr_6.5rem] gap-4 sm:col-span-2">
+              <Campo id={id("cidade")} rotulo="Cidade" erro={erroDe("cidade")}>
+                <input
+                  id={id("cidade")}
+                  autoComplete="address-level2"
+                  maxLength={80}
+                  className={campo}
+                  value={f.cidade}
+                  onChange={(e) => mudar("cidade", e.target.value)}
+                  onBlur={() => sair("cidade")}
+                  {...aria("cidade")}
+                />
+              </Campo>
+              <Campo id={id("uf")} rotulo="Estado" erro={erroDe("uf")}>
+                <select
+                  id={id("uf")}
+                  className={campo}
+                  value={f.uf}
+                  onChange={(e) => mudar("uf", e.target.value)}
+                  onBlur={() => sair("uf")}
+                  autoComplete="address-level1"
+                  {...aria("uf")}
+                >
+                  <option value="">Escolha</option>
+                  {UFS.map((u) => (
+                    <option key={u}>{u}</option>
+                  ))}
+                </select>
+              </Campo>
+            </div>
+            <Campo id={id("cargo")} rotulo="Seu cargo" erro={erroDe("cargo")}>
+              <select
+                id={id("cargo")}
+                className={campo}
+                value={f.cargo}
+                onChange={(e) => mudar("cargo", e.target.value)}
+                onBlur={() => sair("cargo")}
+                {...aria("cargo")}
+              >
+                <option value="">Escolha</option>
+                <option value="dono">Proprietário</option>
+                <option value="gerente">Gerente</option>
+                <option value="outro">Outro</option>
+              </select>
+            </Campo>
+            <Campo id={id("mesas")} rotulo="Número de mesas" erro={erroDe("mesas")}>
+              <select
+                id={id("mesas")}
+                className={campo}
+                value={f.mesas}
+                onChange={(e) => mudar("mesas", e.target.value)}
+                onBlur={() => sair("mesas")}
+                {...aria("mesas")}
+              >
+                <option value="">Escolha</option>
+                {Object.entries(TABLES).map(([k, v]) => (
+                  <option key={k} value={k}>
+                    {v}
+                  </option>
+                ))}
+              </select>
+            </Campo>
             <Campo id={id("pdv")} rotulo="Sistema (PDV) que usa hoje" erro={erroDe("pdv")}>
               <select
                 id={id("pdv")}

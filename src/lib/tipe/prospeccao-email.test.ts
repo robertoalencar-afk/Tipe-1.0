@@ -13,20 +13,22 @@ import {
 const p = { id: "3f1c2b8e-1111-4222-8333-444455556661", name: "Cantinho do Peixe" };
 
 describe("montarEmail", () => {
-  it("e-mail 1 tem GIF no HTML, texto puro sem imagem e descadastro nos dois", () => {
+  it("e-mail 1 é curto, sem imagem, com o guia e descadastro nos dois", () => {
     const m = montarEmail({
       passo: 1,
       prospect: p,
       remetente: "Roberto Alencar",
       linkSair: "https://tipe.digital/api/public/sair?p=x&t=y",
     });
-    expect(m.html).toContain(GIF_URL);
-    expect(m.html).toContain('alt="');
+    expect(m.html).not.toContain(GIF_URL);
+    expect(m.html).toContain("guia/girar-mesas?utm_source=email");
+    expect(m.texto.length).toBeLessThan(1000);
+    expect(m.texto).not.toMatch(/70%|gorjeta/i);
     expect(m.texto).not.toContain("[GIF]");
     expect(m.texto).toContain("responda SAIR");
     expect(m.html).toContain("clique aqui");
     expect(m.texto).toContain("Cantinho do Peixe");
-    expect(m.html.match(/<img/g)).toHaveLength(1);
+    expect(m.html).not.toContain("<img");
   });
   it("lembretes são curtos e sem imagem", () => {
     for (const passo of [2, 3]) {
