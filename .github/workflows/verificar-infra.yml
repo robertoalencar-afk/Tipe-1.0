@@ -28,6 +28,10 @@ jobs:
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       CRON_SECRET: ${{ secrets.CRON_SECRET }}
       TIPE_ENCRYPTION_KEY: ${{ secrets.TIPE_ENCRYPTION_KEY }}
+      PAGARME_SECRET_KEY: ${{ secrets.PAGARME_SECRET_KEY }}
+      PAGARME_PUBLIC_KEY: ${{ secrets.PAGARME_PUBLIC_KEY }}
+      PAGARME_WEBHOOK_SECRET: ${{ secrets.PAGARME_WEBHOOK_SECRET }}
+      PAGARME_TIPE_ACCOUNT_ID: ${{ vars.PAGARME_TIPE_ACCOUNT_ID }}
     steps:
       - name: Verificar presenca dos segredos e isolamento da producao
         shell: bash
@@ -147,6 +151,25 @@ jobs:
             exit 1
           fi
 
+      - name: Verificar Pagar.me da Tipe (so leitura, sem cobranca)
+        id: pagarme
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${PAGARME_SECRET_KEY:-}" ]]; then echo "::error::PAGARME_SECRET_KEY nao cadastrada."; exit 1; fi
+          case "$PAGARME_SECRET_KEY" in sk_test_*) modo=teste;; sk_*) modo=producao;; *) echo "::error::PAGARME_SECRET_KEY sem formato sk_."; exit 1;; esac
+          [[ "${PAGARME_PUBLIC_KEY:-}" == pk_* ]] || echo "::warning::PAGARME_PUBLIC_KEY ausente ou sem formato pk_ (cartao no computador fica desligado)."
+          [[ -n "${PAGARME_WEBHOOK_SECRET:-}" ]] || echo "::warning::PAGARME_WEBHOOK_SECRET ausente (webhook recusa tudo)."
+          [[ "${PAGARME_TIPE_ACCOUNT_ID:-}" == acc_* ]] || echo "::warning::PAGARME_TIPE_ACCOUNT_ID ausente (Google Pay do plano fica desligado)."
+          code="$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' --user "$PAGARME_SECRET_KEY:" 'https://api.pagar.me/core/v5/orders?page=1&size=1')"
+          if [[ "$code" == "200" ]]; then
+            echo "Pagar.me OK: a API aceitou a chave da Tipe (modo $modo). Consulta de leitura, nenhuma cobranca criada."
+          else
+            echo "::error::Pagar.me respondeu HTTP $code com a chave da Tipe (modo $modo)."
+            exit 1
+          fi
+
       - name: Checar formato da chave Resend sem enviar email
         id: resend
         continue-on-error: true
@@ -166,6 +189,7 @@ jobs:
           ANTHROPIC_RESULT: ${{ steps.anthropic.outcome }}
           GROQ_RESULT: ${{ steps.groq.outcome }}
           RESEND_RESULT: ${{ steps.resend.outcome }}
+          PAGARME_RESULT: ${{ steps.pagarme.outcome }}
         run: |
           set -euo pipefail
           echo "### Preflight TIPE (somente leitura)" >> "$GITHUB_STEP_SUMMARY"
@@ -175,7 +199,8 @@ jobs:
           echo "- Groq key: $GROQ_RESULT" >> "$GITHUB_STEP_SUMMARY"
           echo "- Anthropic key (opcional): $ANTHROPIC_RESULT" >> "$GITHUB_STEP_SUMMARY"
           echo "- Resend formato: $RESEND_RESULT (envio e dominio nao testados)" >> "$GITHUB_STEP_SUMMARY"
-          if [[ "${DB_URL_VALID:-}" != "true" || "$SUPABASE_RESULT" != "success" || "$CLOUDFLARE_RESULT" != "success" || "$GROQ_RESULT" != "success" || "$ANTHROPIC_RESULT" != "success" || "$RESEND_RESULT" != "success" ]]; then
+          echo "- Pagar.me da Tipe (leitura, sem cobranca): $PAGARME_RESULT" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "${DB_URL_VALID:-}" != "true" || "$SUPABASE_RESULT" != "success" || "$CLOUDFLARE_RESULT" != "success" || "$GROQ_RESULT" != "success" || "$ANTHROPIC_RESULT" != "success" || "$RESEND_RESULT" != "success" || "$PAGARME_RESULT" != "success" ]]; then
             echo "::error::Alguma credencial ainda precisa de correcao. Nenhum deploy foi realizado."
             exit 1
           fi
