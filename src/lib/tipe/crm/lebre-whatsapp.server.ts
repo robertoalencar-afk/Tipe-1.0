@@ -18,6 +18,8 @@ import {
   type Ficha,
   type Turno,
 } from "./lebre-whatsapp";
+import { nomeRestaurante, type Cadastro } from "./cadastro-whatsapp";
+import type { WaInterativo } from "./whatsapp";
 
 type Db = { from: (t: string) => any };
 export type Conversa = {
@@ -33,6 +35,8 @@ export type Conversa = {
   lebre_respostas?: number;
   primeira_resposta_at?: string | null;
   origem?: string | null;
+  cadastro?: Cadastro | null;
+  cadastro_token?: string | null;
 };
 
 const ultimos8 = (fone: string) => fone.replace(/\D/g, "").slice(-8);
@@ -151,8 +155,49 @@ async function criarLeadSePronto(db: Db, conv: Conversa, f: Ficha) {
       .eq("id", conv.prospect_id);
 }
 
+/** O formulário de cadastro do WhatsApp alimenta a mesma ficha e o mesmo lead do CRM. */
+async function cadastroNaFicha(db: Db, conv: Conversa, c: Cadastro) {
+  const ficha = mesclarFicha((conv.ficha as Ficha) ?? {}, {
+    nome: c.nome,
+    email: c.email,
+    restaurante: nomeRestaurante(c),
+    mesas: c.mesas,
+    cidade: c.empresa?.cidade,
+    bairro: c.empresa?.bairro,
+    interesse: `Aderir à Tipe (plano ${c.plano})`,
+  });
+  conv.ficha = ficha;
+  await criarLeadSePronto(db, conv, ficha);
+  await db
+    .from("wa_conversations")
+    .update({
+      ficha,
+      temperatura: "quente",
+      etapa: etapa(ficha, conv.etapa ?? "novo"),
+      ...(conv.name ? {} : { name: c.nome }),
+    })
+    .eq("id", conv.id);
+  if (conv.lead_id)
+    await db.from("crm_activities").insert({
+      lead_id: conv.lead_id,
+      kind: "whatsapp",
+      title: "Formulário de cadastro preenchido no WhatsApp",
+      body: [
+        `CNPJ ${c.cnpj}${c.empresa ? ` (${c.empresa.razao})` : ""}`,
+        `${c.mesas} mesas, plano ${c.plano}`,
+        `Responsável: ${c.nome} <${c.email}>`,
+      ].join("\n"),
+    });
+}
+
 /** Atende uma mensagem que acabou de chegar. Erros aqui nunca impedem o webhook de confirmar. */
-export async function atenderComLebre(db: Db, conv: Conversa, texto: string, agora = new Date()) {
+export async function atenderComLebre(
+  db: Db,
+  conv: Conversa,
+  texto: string,
+  agora = new Date(),
+  interativo?: WaInterativo,
+) {
   if (conv.optout) return;
   const ficha0: Ficha = (conv.ficha as Ficha) ?? {};
 
@@ -189,6 +234,31 @@ export async function atenderComLebre(db: Db, conv: Conversa, texto: string, ago
     .maybeSingle();
   const ligada = cfg?.lebre_ativa ?? true;
   const limite = cfg?.limite_por_conversa ?? 30;
+
+  // Cadastro pelo formulário do WhatsApp: botões e respostas do Flow, ou pedido para aderir.
+  const { tratarCadastro } = await import("./cadastro-whatsapp.server");
+  const atendido = await tratarCadastro(
+    db,
+    conv,
+    texto,
+    interativo,
+    {
+      enviarTexto: (t) => enviar(db, conv, t),
+      aoPreencher: (c) => cadastroNaFicha(db, conv, c),
+    },
+    ligada && conv.lebre_ativa !== false,
+  );
+  if (atendido) {
+    await db
+      .from("wa_conversations")
+      .update({
+        ...(ligada && conv.lebre_ativa !== false ? { unread: 0, status: "waiting" } : {}),
+        last_message_at: new Date().toISOString(),
+        ...(conv.primeira_resposta_at ? {} : { primeira_resposta_at: agora.toISOString() }),
+      })
+      .eq("id", conv.id);
+    return;
+  }
   if (!ligada || conv.lebre_ativa === false) {
     await db.from("wa_conversations").update({ precisa_humano: true }).eq("id", conv.id);
     return;
