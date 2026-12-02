@@ -36,7 +36,7 @@ const BASE = "https://tipe.digital";
   await f.getByLabel("Estado").selectOption("CE");
   await f.getByLabel("Seu cargo").selectOption("dono");
   await f.getByLabel("Número de mesas").selectOption({ index: 1 });
-  await f.locator('input[type=checkbox]').first().check();
+  for (const c of await f.locator('input[type=checkbox]').all()) await c.check();
   const tf = await f.locator('input[type=checkbox]').count();
   await f.locator('button[type=submit]').click();
   await p.waitForTimeout(8000);
