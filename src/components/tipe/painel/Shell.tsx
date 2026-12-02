@@ -17,7 +17,17 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
-import { ChevronsUpDown, LogOut, Menu, MessageSquare, Plus, Search, X } from "lucide-react";
+import {
+  Bell,
+  ChevronRight,
+  ChevronsUpDown,
+  LogOut,
+  Menu,
+  MessageSquare,
+  Plus,
+  Search,
+  X,
+} from "lucide-react";
 import { TipeLogo } from "@/components/tipe/Logo";
 import {
   DropdownMenu,
@@ -53,7 +63,10 @@ export type ItemNav = {
   badgeTone?: "warning" | "neutral" | undefined;
   /** Palavras extras para a busca global encontrar este item. */
   busca?: string | undefined;
+  /** O que o número quer dizer (ex.: "E-mail com falha de entrega"). Aparece ao passar o mouse. */
+  dica?: string | undefined;
 };
+
 /** Quem está logado: nome em destaque, função e (opcional) logomarca do restaurante. */
 export type Usuario = {
   nome: string;
@@ -214,6 +227,12 @@ function Dica({ texto, children }: { texto: string; children: ReactNode }) {
   );
 }
 
+const dicaDo = (g: GrupoNav) =>
+  g.itens
+    .filter((i) => i.badge && i.dica)
+    .map((i) => i.dica)
+    .join(" · ") || undefined;
+
 const pendenciasDo = (g: GrupoNav) =>
   g.itens.reduce((t, i) => t + (i.badgeTone === "warning" ? (i.badge ?? 0) : 0), 0);
 
@@ -247,6 +266,8 @@ export function Shell({
   busca,
   menuConta,
   atalhos,
+  avisos,
+  lebre = true,
   children,
 }: {
   /** Nome do ambiente: "Central Tipe" ou "Tipe Gestão". */
@@ -271,6 +292,10 @@ export function Shell({
   menuConta?: OpcaoConta[] | undefined;
   /** Ações rápidas do botão "+" (só o que a pessoa pode usar). */
   atalhos?: OpcaoConta[] | undefined;
+  /** Número de avisos no botão da Lebre (a Lebre lista cada um ao abrir). Sem a prop, soma as pendências do menu. */
+  avisos?: number | undefined;
+  /** Mostra o botão "Conversar com a Lebre" no cabeçalho (falso onde a Lebre não está disponível). */
+  lebre?: boolean | undefined;
   children: ReactNode;
 }) {
   // Central e Gestão têm o mesmo visual: ver docs/internos/PADRAO-CENTRAL-GESTAO.md.
@@ -279,6 +304,8 @@ export function Shell({
   const temPendencia = grupos.some((g) => pendenciasDo(g) > 0);
   const [gaveta, setGaveta] = useState(false);
   const [buscaAberta, setBuscaAberta] = useState(false);
+  // Número no botão da Lebre: os avisos recebidos ou, sem eles, as pendências do menu.
+  const totalAvisos = avisos ?? grupos.reduce((t, g) => t + pendenciasDo(g), 0);
 
   // Até 5 grupos cabem a partir de 1024 px; com mais, as pílulas aparecem a partir de 1280 px
   // e, abaixo disso, o menu (gaveta) mostra tudo.
@@ -294,10 +321,12 @@ export function Shell({
         </DropdownMenuItem>
       ))}
       {menuConta?.length ? <DropdownMenuSeparator /> : null}
-      <DropdownMenuItem onSelect={() => openLebre()}>
-        <MessageSquare className="mr-2 size-4" />
-        Conversar com a Lebre
-      </DropdownMenuItem>
+      {lebre && (
+        <DropdownMenuItem onSelect={() => openLebre()}>
+          <MessageSquare className="mr-2 size-4" />
+          Conversar com a Lebre
+        </DropdownMenuItem>
+      )}
       {mascotScope && (
         <DropdownMenuItem onSelect={() => setMascotVisible(!mascotVisible)}>
           <HareOutline className="mr-2 size-4" />
@@ -385,6 +414,7 @@ export function Shell({
             type="button"
             onClick={() => ir(g.itens[0]!.k)}
             aria-current={on ? "page" : undefined}
+            title={n > 0 ? dicaDo(g) : undefined}
             className={cn(
               "relative flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[0.8rem] font-medium text-muted-foreground transition-colors hover:text-foreground xl:px-4",
               on && "bg-secondary text-secondary-foreground hover:text-secondary-foreground",
@@ -405,7 +435,7 @@ export function Shell({
       className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       <ul className="flex items-center gap-1">
-        {grupoAtivo.itens.map(({ k, l, i: Icon, badge, badgeTone }) => {
+        {grupoAtivo.itens.map(({ k, l, i: Icon, badge, badgeTone, dica }) => {
           const on = ativo === k;
           return (
             <li key={k} className="shrink-0">
@@ -413,6 +443,7 @@ export function Shell({
                 type="button"
                 onClick={() => ir(k)}
                 aria-current={on ? "page" : undefined}
+                title={badge ? dica : undefined}
                 className={cn(
                   "flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-card hover:text-foreground",
                   on && "bg-card text-foreground shadow-xs ring-1 ring-border",
@@ -438,7 +469,7 @@ export function Shell({
             {g.l}
           </p>
           <ul className="space-y-0.5">
-            {g.itens.map(({ k, l, i: Icon, badge, badgeTone }) => {
+            {g.itens.map(({ k, l, i: Icon, badge, badgeTone, dica }) => {
               const on = ativo === k;
               return (
                 <li key={k}>
@@ -452,9 +483,16 @@ export function Shell({
                     )}
                   >
                     <Icon className="size-4 shrink-0" />
-                    <span className="truncate">{l}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate">{l}</span>
+                      {badge && dica ? (
+                        <span className="block truncate text-[0.7rem] font-normal opacity-70">
+                          {dica}
+                        </span>
+                      ) : null}
+                    </span>
                     {badge ? (
-                      <span className="ml-auto">
+                      <span className="shrink-0">
                         <BadgeItem n={badge} tom={badgeTone} />
                       </span>
                     ) : null}
@@ -517,7 +555,7 @@ export function Shell({
                 <button
                   type="button"
                   onClick={() => setBuscaAberta(true)}
-                  className={botaoRedondo}
+                  className={cn(botaoRedondo, !mascotScope && "hidden sm:grid")}
                   aria-label={`Buscar na ${nomeAmbiente}`}
                 >
                   <Search className="size-4" />
@@ -546,16 +584,33 @@ export function Shell({
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}
-              <Dica texto="Conversar com a Lebre">
-                <button
-                  type="button"
-                  onClick={openLebre}
-                  className={cn(botaoRedondo, "hidden sm:grid")}
-                  aria-label="Conversar com a Lebre"
+              {lebre && (
+                <Dica
+                  texto={
+                    totalAvisos
+                      ? `Conversar com a Lebre: ${totalAvisos} aviso${totalAvisos === 1 ? "" : "s"}`
+                      : "Conversar com a Lebre"
+                  }
                 >
-                  <MessageSquare className="size-4" />
-                </button>
-              </Dica>
+                  <button
+                    type="button"
+                    onClick={() => openLebre()}
+                    className={cn(botaoRedondo, mascotScope && "hidden sm:grid")}
+                    aria-label={
+                      totalAvisos
+                        ? `Conversar com a Lebre, ${totalAvisos} aviso${totalAvisos === 1 ? "" : "s"}`
+                        : "Conversar com a Lebre"
+                    }
+                  >
+                    <MessageSquare className="size-4" />
+                    {totalAvisos > 0 && (
+                      <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[0.6rem] font-bold text-white ring-2 ring-background">
+                        {totalAvisos > 99 ? "99+" : totalAvisos}
+                      </span>
+                    )}
+                  </button>
+                </Dica>
+              )}
               {usuario && (
                 <MenuUsuario
                   u={usuario}
@@ -625,17 +680,19 @@ export function Shell({
                 </div>
               )}
               <div className="flex-1 overflow-y-auto px-2.5 py-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setGaveta(false);
-                    openLebre();
-                  }}
-                  className="mb-3 flex min-h-10 w-full items-center gap-2.5 rounded-full px-3 text-[0.85rem] font-medium hover:bg-muted"
-                >
-                  <MessageSquare className="size-4" />
-                  Conversar com a Lebre
-                </button>
+                {lebre && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGaveta(false);
+                      openLebre();
+                    }}
+                    className="mb-3 flex min-h-10 w-full items-center gap-2.5 rounded-full px-3 text-[0.85rem] font-medium hover:bg-muted"
+                  >
+                    <MessageSquare className="size-4" />
+                    Conversar com a Lebre
+                  </button>
+                )}
                 {navCompleta}
               </div>
               {(rodape || usuario) && (

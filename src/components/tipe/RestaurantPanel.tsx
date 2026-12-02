@@ -694,7 +694,13 @@ export function RestaurantPanel({
         l: x.k === "pdv" ? "Lançar pedido" : x.l,
         i: x.i,
         busca: x.d,
-        ...(pendenciaDa(x.k) > 0 ? { badge: pendenciaDa(x.k), badgeTone: "warning" as const } : {}),
+        ...(pendenciaDa(x.k) > 0
+          ? {
+              badge: pendenciaDa(x.k),
+              badgeTone: "warning" as const,
+              dica: pendencias.filter((p) => p.aba === x.k).map((p) => p.texto).join(" · "),
+            }
+          : {}),
       })),
   })).filter((g) => g.itens.length > 0);
 
