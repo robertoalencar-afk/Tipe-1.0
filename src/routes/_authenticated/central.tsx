@@ -21,7 +21,7 @@ import {
 import { SimboloTipe } from "@/components/tipe/site/marca/SimboloTipe";
 import { FounderMfaGate } from "@/components/tipe/FounderMfaGate";
 import { AvisosCelular } from "@/components/tipe/AvisosCelular";
-import { Shell, type GrupoNav, type AcaoBusca, type Aviso } from "@/components/tipe/painel/Shell";
+import { Shell, type GrupoNav, type AcaoBusca } from "@/components/tipe/painel/Shell";
 import { supabase } from "@/integrations/supabase/client";
 import { getCentralDashboard } from "@/lib/tipe/central.functions";
 import { getAcessoCentral } from "@/lib/tipe/central-equipe.functions";
@@ -166,21 +166,18 @@ function Central() {
       ? atencao.slice(0, 3).map((a) => a.titulo).join(" · ") || undefined
       : pendencias.find((p) => p.aba === k)?.texto;
   const gruposComDica: GrupoNav[] = grupos.map((g) => ({ ...g, itens: g.itens.map((i) => ({ ...i, dica: dicaDe(i.k) })) }));
-  const avisos: Aviso[] | undefined = dash.data
+  // A Lebre lista cada item de "Precisa da sua atenção" pelo nome (o WhatsApp sem resposta já vem nela).
+  const pendenciasLebre: Pendencia[] = dash.data
     ? [
         ...atencao.map((a) => ({
-          k: a.id,
-          titulo: a.titulo,
-          detalhe: [a.quem, a.descricao].filter(Boolean).join(" · ") || undefined,
-          onde: a.origem,
-          urgente: a.prioridade === "alta",
-          onSelect: () => ir(a.abrir.secao as SecaoCentral, a.abrir.aba, a.abrir.id),
+          aba: a.abrir.secao,
+          rotulo: TITULOS[a.abrir.secao as SecaoCentral]?.t ?? a.origem,
+          texto: a.quem ? `${a.titulo} (${a.quem})` : a.titulo,
+          n: 1,
         })),
-        ...pendencias
-          .filter((p) => p.aba !== "inicio" && p.aba !== "whatsapp")
-          .map((p) => ({ k: `menu:${p.aba}`, titulo: p.texto, onde: p.rotulo, urgente: true, onSelect: () => ir(p.aba as SecaoCentral) })),
+        ...pendencias.filter((p) => p.aba !== "inicio" && p.aba !== "whatsapp"),
       ]
-    : undefined;
+    : pendencias;
 
   const busca: AcaoBusca[] = (dash.data?.atencao ?? []).slice(0, 30).map((a) => ({
     k: a.id, l: a.titulo, grupo: "Precisa da sua atenção", d: a.quem, onSelect: () => ir(a.abrir.secao as SecaoCentral, a.abrir.aba, a.abrir.id),
@@ -221,7 +218,8 @@ function Central() {
       }
       grupos={gruposComDica}
       atalhos={atalhos}
-      avisos={avisos}
+      lebre={!interno}
+      avisos={pendenciasLebre.reduce((t, p) => t + p.n, 0)}
       ativo={secao}
       onNavegar={(s) => ir(s as SecaoCentral)}
       titulo={TITULOS[secao].t}
@@ -239,7 +237,7 @@ function Central() {
       {secao === "operacoes" && <Operacoes {...comum} />}
       {secao === "reserva" && <ReservaCentral />}
       {secao === "administracao" && <Administracao {...comum} />}
-      {!interno && secao !== "inteligencia" && <LebreCentral pendencias={pendencias} onPendencia={(a) => ir(a as SecaoCentral)} />}
+      {!interno && <LebreCentral pendencias={pendenciasLebre} onPendencia={(a) => ir(a as SecaoCentral)} />}
       {secao === "perfil" && <div className="max-w-xl"><PerfilConta funcao={interno && acesso.data?.perfil ? PERFIL_INFO[acesso.data.perfil].rotulo : "Fundador"} onSair={sair} /></div>}
     </Shell>
   );

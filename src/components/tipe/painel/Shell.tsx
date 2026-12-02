@@ -38,7 +38,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   CommandDialog,
@@ -68,16 +67,6 @@ export type ItemNav = {
   dica?: string | undefined;
 };
 
-/** Um aviso concreto: o que é, onde está e um clique para resolver. */
-export type Aviso = {
-  k: string;
-  titulo: string;
-  detalhe?: string | undefined;
-  /** Onde fica (seção do menu). */
-  onde?: string | undefined;
-  urgente?: boolean | undefined;
-  onSelect: () => void;
-};
 /** Quem está logado: nome em destaque, função e (opcional) logomarca do restaurante. */
 export type Usuario = {
   nome: string;
@@ -278,6 +267,7 @@ export function Shell({
   menuConta,
   atalhos,
   avisos,
+  lebre = true,
   children,
 }: {
   /** Nome do ambiente: "Central Tipe" ou "Tipe Gestão". */
@@ -302,8 +292,10 @@ export function Shell({
   menuConta?: OpcaoConta[] | undefined;
   /** Ações rápidas do botão "+" (só o que a pessoa pode usar). */
   atalhos?: OpcaoConta[] | undefined;
-  /** Avisos do sino: cada pendência dita por extenso, com link. Sem a prop, o sino não aparece. */
-  avisos?: Aviso[] | undefined;
+  /** Número de avisos no botão da Lebre (a Lebre lista cada um ao abrir). Sem a prop, soma as pendências do menu. */
+  avisos?: number | undefined;
+  /** Mostra o botão "Conversar com a Lebre" no cabeçalho (falso onde a Lebre não está disponível). */
+  lebre?: boolean | undefined;
   children: ReactNode;
 }) {
   // Central e Gestão têm o mesmo visual: ver docs/internos/PADRAO-CENTRAL-GESTAO.md.
@@ -312,9 +304,8 @@ export function Shell({
   const temPendencia = grupos.some((g) => pendenciasDo(g) > 0);
   const [gaveta, setGaveta] = useState(false);
   const [buscaAberta, setBuscaAberta] = useState(false);
-  const [avisosAbertos, setAvisosAbertos] = useState(false);
-  // Número no botão da Lebre: os avisos do sino ou, sem sino, as pendências do menu.
-  const totalAvisos = avisos ? avisos.length : grupos.reduce((t, g) => t + pendenciasDo(g), 0);
+  // Número no botão da Lebre: os avisos recebidos ou, sem eles, as pendências do menu.
+  const totalAvisos = avisos ?? grupos.reduce((t, g) => t + pendenciasDo(g), 0);
 
   // Até 5 grupos cabem a partir de 1024 px; com mais, as pílulas aparecem a partir de 1280 px
   // e, abaixo disso, o menu (gaveta) mostra tudo.
@@ -330,10 +321,12 @@ export function Shell({
         </DropdownMenuItem>
       ))}
       {menuConta?.length ? <DropdownMenuSeparator /> : null}
-      <DropdownMenuItem onSelect={() => openLebre()}>
-        <MessageSquare className="mr-2 size-4" />
-        Conversar com a Lebre
-      </DropdownMenuItem>
+      {lebre && (
+        <DropdownMenuItem onSelect={() => openLebre()}>
+          <MessageSquare className="mr-2 size-4" />
+          Conversar com a Lebre
+        </DropdownMenuItem>
+      )}
       {mascotScope && (
         <DropdownMenuItem onSelect={() => setMascotVisible(!mascotVisible)}>
           <HareOutline className="mr-2 size-4" />
@@ -558,73 +551,6 @@ export function Shell({
             </button>
             <div className="flex min-w-0 flex-1 justify-center">{pilulas}</div>
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-              {avisos && (
-                <Popover open={avisosAbertos} onOpenChange={setAvisosAbertos}>
-                  <Dica texto={avisos.length ? "Ver avisos" : "Sem avisos"}>
-                    <PopoverTrigger
-                      className={botaoRedondo}
-                      aria-label={
-                        avisos.length
-                          ? `Avisos: ${avisos.length} pendência${avisos.length === 1 ? "" : "s"}`
-                          : "Avisos: nada pendente"
-                      }
-                    >
-                      <Bell className="size-4" />
-                      {avisos.length > 0 && (
-                        <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[0.6rem] font-bold text-white ring-2 ring-background">
-                          {avisos.length > 99 ? "99+" : avisos.length}
-                        </span>
-                      )}
-                    </PopoverTrigger>
-                  </Dica>
-                  <PopoverContent
-                    align="end"
-                    className="w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl p-0"
-                  >
-                    <div className="border-b border-border px-4 py-3">
-                      <p className="text-sm font-semibold">Avisos</p>
-                      <p className="text-xs text-muted-foreground">
-                        {avisos.length
-                          ? `${avisos.length} pendência${avisos.length === 1 ? "" : "s"}, da mais urgente à mais antiga`
-                          : "Nada pendente agora."}
-                      </p>
-                    </div>
-                    <ul className="max-h-[60vh] overflow-y-auto py-1">
-                      {avisos.map((a) => (
-                        <li key={a.k}>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setAvisosAbertos(false);
-                              a.onSelect();
-                            }}
-                            className="flex w-full items-start gap-2.5 px-4 py-2.5 text-left hover:bg-muted"
-                          >
-                            <span
-                              aria-hidden
-                              className={cn(
-                                "mt-1.5 size-2 shrink-0 rounded-full",
-                                a.urgente ? "bg-destructive" : "bg-highlight",
-                              )}
-                            />
-                            <span className="min-w-0 flex-1">
-                              <span className="block text-sm font-medium leading-snug">
-                                {a.titulo}
-                              </span>
-                              {(a.detalhe || a.onde) && (
-                                <span className="mt-0.5 block text-xs text-muted-foreground">
-                                  {[a.onde, a.detalhe].filter(Boolean).join(" · ")}
-                                </span>
-                              )}
-                            </span>
-                            <ChevronRight className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  </PopoverContent>
-                </Popover>
-              )}
               <Dica texto="Buscar (Ctrl K)">
                 <button
                   type="button"
@@ -658,31 +584,33 @@ export function Shell({
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}
-              <Dica
-                texto={
-                  totalAvisos
-                    ? `Conversar com a Lebre: ${totalAvisos} aviso${totalAvisos === 1 ? "" : "s"}`
-                    : "Conversar com a Lebre"
-                }
-              >
-                <button
-                  type="button"
-                  onClick={() => openLebre()}
-                  className={cn(botaoRedondo, mascotScope && "hidden sm:grid")}
-                  aria-label={
+              {lebre && (
+                <Dica
+                  texto={
                     totalAvisos
-                      ? `Conversar com a Lebre, ${totalAvisos} aviso${totalAvisos === 1 ? "" : "s"}`
+                      ? `Conversar com a Lebre: ${totalAvisos} aviso${totalAvisos === 1 ? "" : "s"}`
                       : "Conversar com a Lebre"
                   }
                 >
-                  <MessageSquare className="size-4" />
-                  {totalAvisos > 0 && (
-                    <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[0.6rem] font-bold text-white ring-2 ring-background">
-                      {totalAvisos > 99 ? "99+" : totalAvisos}
-                    </span>
-                  )}
-                </button>
-              </Dica>
+                  <button
+                    type="button"
+                    onClick={() => openLebre()}
+                    className={cn(botaoRedondo, mascotScope && "hidden sm:grid")}
+                    aria-label={
+                      totalAvisos
+                        ? `Conversar com a Lebre, ${totalAvisos} aviso${totalAvisos === 1 ? "" : "s"}`
+                        : "Conversar com a Lebre"
+                    }
+                  >
+                    <MessageSquare className="size-4" />
+                    {totalAvisos > 0 && (
+                      <span className="absolute -right-0.5 -top-0.5 grid h-4 min-w-4 place-items-center rounded-full bg-destructive px-1 text-[0.6rem] font-bold text-white ring-2 ring-background">
+                        {totalAvisos > 99 ? "99+" : totalAvisos}
+                      </span>
+                    )}
+                  </button>
+                </Dica>
+              )}
               {usuario && (
                 <MenuUsuario
                   u={usuario}
@@ -752,17 +680,19 @@ export function Shell({
                 </div>
               )}
               <div className="flex-1 overflow-y-auto px-2.5 py-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setGaveta(false);
-                    openLebre();
-                  }}
-                  className="mb-3 flex min-h-10 w-full items-center gap-2.5 rounded-full px-3 text-[0.85rem] font-medium hover:bg-muted"
-                >
-                  <MessageSquare className="size-4" />
-                  Conversar com a Lebre
-                </button>
+                {lebre && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGaveta(false);
+                      openLebre();
+                    }}
+                    className="mb-3 flex min-h-10 w-full items-center gap-2.5 rounded-full px-3 text-[0.85rem] font-medium hover:bg-muted"
+                  >
+                    <MessageSquare className="size-4" />
+                    Conversar com a Lebre
+                  </button>
+                )}
                 {navCompleta}
               </div>
               {(rodape || usuario) && (
