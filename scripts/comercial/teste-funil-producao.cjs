@@ -3,6 +3,7 @@
 const { chromium } = require("playwright");
 const BASE = "https://tipe.digital";
 (async () => {
+  process.on("unhandledRejection", (e) => { console.log("ERRO", e.message); process.exit(1); });
   const b = await chromium.launch();
   const out = [];
   for (const path of ["/", "/?utm_source=instagram&utm_medium=bio", "/solicitar-demonstracao", "/simulador", "/guia/girar-mesas"]) {
@@ -26,9 +27,10 @@ const BASE = "https://tipe.digital";
   p.on("response", async (r) => { if (r.url().includes("_serverFn") || r.request().method() === "POST") erros.push(`POST ${r.status()} ${r.url().slice(0, 100)}`); });
   await p.goto(BASE + "/solicitar-demonstracao?utm_source=qa-claude&utm_medium=teste", { waitUntil: "networkidle" });
   const f = p.locator("form").first();
+  console.log(JSON.stringify(out, null, 2));
   await f.getByLabel("Nome e sobrenome").fill("Teste Claude QA");
-  await f.getByLabel("WhatsApp").pressSequentially("85999990000");
-  await f.getByLabel("E-mail").fill("qa-claude@tipe.digital");
+  await f.getByLabel("WhatsApp", { exact: true }).pressSequentially("85999990000");
+  await f.getByLabel("E-mail", { exact: true }).fill("qa-claude@tipe.digital");
   await f.getByLabel("Nome do restaurante").fill("QA Funil Claude (apagar)");
   await f.getByLabel("Cidade").fill("Fortaleza");
   await f.getByLabel("Estado").selectOption("CE");
