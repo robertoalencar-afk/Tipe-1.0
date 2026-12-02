@@ -6,7 +6,7 @@
  * Fonte dos planos: src/lib/tipe/plans.ts (preços só aparecem com SHOW_PLAN_PRICES).
  */
 import { Check, Minus, Sparkles } from "lucide-react";
-import { PLANS, SETUP_PROMO, SHOW_PLAN_PRICES } from "@/lib/tipe/plans";
+import { IDEAL_PERSONALIZADO, PLANS, SETUP_PROMO, SHOW_PLAN_PRICES } from "@/lib/tipe/plans";
 import { Reveal } from "@/components/tipe/landing/motion";
 import { cn } from "@/lib/utils";
 import { SetaFios } from "./Bigode";
@@ -28,6 +28,7 @@ type Cartao = {
   popular: boolean;
   base: string | null;
   itens: string[];
+  ideal: readonly string[];
 };
 
 const reais = (v: number) => Math.trunc(v).toLocaleString("pt-BR");
@@ -44,6 +45,7 @@ const CARTOES: Cartao[] = [
       id: p.id as string,
       nome: p.name,
       para: PARA[p.id] ?? "",
+      ideal: p.idealPara,
       reais: SHOW_PLAN_PRICES ? reais(p.fullPrice) : null,
       centavos: centavos(p.fullPrice),
       mesas: `Até ${p.maxTables} mesas`,
@@ -61,6 +63,7 @@ const CARTOES: Cartao[] = [
     id: null,
     nome: "Personalizado",
     para: "Redes e casas com mais de 40 mesas, com integrações sob medida.",
+    ideal: IDEAL_PERSONALIZADO,
     reais: null,
     centavos: "",
     mesas: "40+ mesas ou redes",
@@ -114,6 +117,32 @@ function CartaoPlano({ p }: { p: Cartao }) {
       >
         {p.para}
       </p>
+      <div className="relative mt-4">
+        <p
+          className={cn(
+            "text-[0.72rem] font-medium uppercase tracking-[0.08em]",
+            escuro ? "text-[#5fe3d9]" : "text-brand-strong",
+          )}
+        >
+          Ideal para
+        </p>
+        <ul
+          className="mt-2 flex flex-wrap gap-1.5 text-[0.8rem]"
+          aria-label={`Ideal para, plano ${p.nome}`}
+        >
+          {p.ideal.map((t) => (
+            <li
+              key={t}
+              className={cn(
+                "rounded-full px-2.5 py-1",
+                escuro ? "bg-white/10 text-white/90" : "bg-background-muted text-foreground/80",
+              )}
+            >
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="relative mt-7 flex items-end gap-1">
         {p.reais ? (
