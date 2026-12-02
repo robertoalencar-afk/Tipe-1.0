@@ -730,7 +730,6 @@ export function RestaurantPanel({
   return (
     <Shell
       ambiente="Tipe Gestão"
-      mascotScope={slug}
       usuario={usuario}
       onSair={onSair}
       menuConta={[
@@ -762,22 +761,7 @@ export function RestaurantPanel({
           <StatusBadge tone={syncErro ? "error" : "neutral"} className="hidden md:inline-flex print:hidden">
             {pdvLabel}
           </StatusBadge>
-              <PrecisaDeVoce modo="sininho"
-                slug={slug}
-                podeConfirmar={podeConfirmar}
-                entrada={{
-                  pendentes,
-                  syncErro: !!syncErro,
-                  alertasCancelamento: d.pdvAlerts,
-                  quitadas: mesas
-                    .filter((m) => m.status === "encerrada" && m.pago >= m.total - 0.005)
-                    .map((m) => ({ number: m.number, total: m.total })),
-                }}
-                ocupado={ocupado}
-                onConfirmar={(id) => agir(id, "confirm")}
-                onGo={ir}
-                onMesa={setMesaAberta}
-              />
+
           {topoAcoes}
         </>
       }
@@ -829,6 +813,20 @@ export function RestaurantPanel({
                 <p className="text-sm text-white/65">{new Date().getHours() < 12 ? "Bom dia" : new Date().getHours() < 18 ? "Boa tarde" : "Boa noite"},</p>
                 <h2 className="truncate font-display text-2xl font-medium tracking-heading">{usuario.nome.split(" ")[0]}</h2>
                 <p className="mt-0.5 text-sm text-white/65">{usuario.funcao} · {d.restaurant.name}</p>
+                {pendencias[0] && (
+                  <button
+                    type="button"
+                    onClick={() => ir(pendencias[0]!.aba)}
+                    className="mt-3 inline-flex max-w-full items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-left text-xs text-white hover:bg-white/15"
+                  >
+                    <span className="size-1.5 shrink-0 rounded-full bg-highlight" aria-hidden />
+                    <span className="truncate">
+                      {pendencias.length > 1 ? `Primeira de ${pendencias.length} pendências: ` : "Pendência: "}
+                      {pendencias[0].texto}
+                    </span>
+                    <span className="shrink-0 font-semibold">Resolver</span>
+                  </button>
+                )}
               </div>
               <div className="flex gap-6 text-right">
                 <div><p className="font-display text-3xl font-medium leading-none">{abertas.length}</p><p className="mt-1 text-xs text-white/60">mesas abertas</p></div>
@@ -1104,7 +1102,7 @@ export function RestaurantPanel({
           )}
         </DialogContent>
       </Dialog>
-      <LazyLebreAssistant slug={slug} notice={avisoDasPendencias(pendencias)} onNotices={(k) => ir(k ?? "inicio")} onSuggestions={podeDono ? () => {
+      <LazyLebreAssistant semMascote slug={slug} notice={avisoDasPendencias(pendencias)} onNotices={(k) => ir(k ?? "inicio")} onSuggestions={podeDono ? () => {
         ir("cardapio");
         window.setTimeout(() => document.getElementById("lebre-menu-title")?.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }), 150);
       } : undefined} />
