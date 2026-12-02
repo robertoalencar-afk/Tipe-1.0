@@ -1176,7 +1176,7 @@ export type Database = {
           contact_role: string | null
           created_at: string
           discovery_source: string | null
-          email: string
+          email: string | null
           has_pagarme: string | null
           id: string
           instagram: string | null
@@ -1222,7 +1222,7 @@ export type Database = {
           contact_role?: string | null
           created_at?: string
           discovery_source?: string | null
-          email: string
+          email?: string | null
           has_pagarme?: string | null
           id?: string
           instagram?: string | null
@@ -1268,7 +1268,7 @@ export type Database = {
           contact_role?: string | null
           created_at?: string
           discovery_source?: string | null
-          email?: string
+          email?: string | null
           has_pagarme?: string | null
           id?: string
           instagram?: string | null

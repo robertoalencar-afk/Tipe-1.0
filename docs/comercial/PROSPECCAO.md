@@ -56,3 +56,15 @@ Faixa A ≥ 65, B ≥ 45, C < 45. Regras em `src/lib/tipe/prospeccao.ts` (`pontu
 CIDADE=Fortaleza UF=CE DDD=85 bun scripts/prospeccao/coletar-osm.ts            # só CSV/JSON em prospeccao-saida/
 GRAVAR=1 DATABASE_URL=postgres://... bun scripts/prospeccao/coletar-osm.ts      # grava no banco
 ```
+
+## Diagnóstico do funil (02/12/2026) e ajustes
+
+Medido em produção (relatório só leitura + teste de fumaça `scripts/comercial/teste-funil-producao.cjs`):
+
+- Formulário do site funciona (envio real ok), mas **nunca entrou lead real** pelo site: só 2 leads de QA (10/11).
+- O Cloudflare Web Analytics já estava ligado no domínio, mas o **CSP bloqueava o script** dele: zero medição de visitas. Liberado `static.cloudflareinsights.com` / `cloudflareinsights.com` (sem cookies).
+- E-mail frio: só 32 endereços públicos na base (de 1.433); 18 enviados, 1 falha. O Resend nunca mandou evento de entrega (tabela `email_events` vazia) → falta cadastrar o webhook no Resend com `RESEND_WEBHOOK_SECRET` no Worker.
+- WhatsApp: o canal que funciona (3 conversas, 1 demo quente vinda do site), mas a demo **não virava lead** porque o CRM exigia e-mail. Migração 0102 deixa o e-mail opcional e recupera essas conversas.
+- Base: 169 restaurantes A/B com WhatsApp e 158 com Instagram, nenhum toque manual desde 23/11.
+
+Mudanças: `/ig` (link da bio, marca origem Instagram), WhatsApp com mensagem por origem, formulário com 4 campos obrigatórios, 1º e-mail frio curto sem imagem com o guia, relatório diário com entregabilidade e motivo de falha.

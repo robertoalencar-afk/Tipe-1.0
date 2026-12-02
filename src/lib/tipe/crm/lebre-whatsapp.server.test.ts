@@ -13,7 +13,7 @@ vi.mock("../ai.server", () => ({
   askAI: vi.fn(async () => respostaModelo),
 }));
 
-import { atenderComLebre, type Conversa } from "./lebre-whatsapp.server";
+import { atenderComLebre, leadPronto, type Conversa } from "./lebre-whatsapp.server";
 
 type Op = { tabela: string; op: string; valor?: unknown; filtros: unknown[] };
 /** Banco falso: registra cada operação e devolve dados por tabela. */
@@ -127,5 +127,15 @@ describe("atendimento da Lebre", () => {
     const { db } = bancoFalso({ wa_settings: { lebre_ativa: true, limite_por_conversa: 5 } });
     await atenderComLebre(db, conv({ lebre_respostas: 5 }), "oi", quarta22h);
     expect(enviados).toHaveLength(0);
+  });
+});
+
+describe("lead do WhatsApp sem e-mail", () => {
+  it("nasce com restaurante + demonstração, nome ou e-mail; o telefone basta como contato", () => {
+    expect(leadPronto({ restaurante: "Bistrô X", demo: "quinta 15h" })).toBe(true);
+    expect(leadPronto({ restaurante: "Bistrô X", nome: "Ana" })).toBe(true);
+    expect(leadPronto({ restaurante: "Bistrô X", email: "a@b.com" })).toBe(true);
+    expect(leadPronto({ restaurante: "Bistrô X" })).toBe(false);
+    expect(leadPronto({ nome: "Ana", email: "a@b.com" })).toBe(false);
   });
 });

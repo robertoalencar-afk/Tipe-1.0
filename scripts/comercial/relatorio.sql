@@ -38,6 +38,9 @@ SELECT CASE WHEN score>=70 THEN 'A' WHEN score>=50 THEN 'B' ELSE 'C' END AS faix
  count(*) FILTER (WHERE website IS NOT NULL) AS site FROM crm_prospects WHERE status IN ('novo','em_contato') GROUP BY 1 ORDER BY 1;
 \echo '== WhatsApp: conversas com lead no CRM e com e-mail na ficha'
 SELECT etapa, (lead_id IS NOT NULL) AS tem_lead, (ficha ? 'email') AS tem_email, (ficha ? 'restaurante') AS tem_restaurante, origem, count(*) FROM wa_conversations GROUP BY 1,2,3,4,5;
+\echo '== Motivo das falhas de e-mail de prospecção, 7 dias (endereços mascarados)'
+SELECT created_at::date AS dia, regexp_replace(left(coalesce(error, '-'), 120), '[^\s@<>]+@[^\s@<>]+', '<email>', 'g') AS motivo, count(*)
+  FROM email_log WHERE template = 'prospeccao' AND status IN ('failed', 'bounced') AND created_at >= now() - interval '7 days' GROUP BY 1,2 ORDER BY 1;
 \echo '== Oportunidades abertas no funil'
 SELECT count(*) FROM crm_opportunities;
 ROLLBACK;

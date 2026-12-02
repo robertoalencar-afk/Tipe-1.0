@@ -27,6 +27,7 @@ import { Route as GestaoRouteImport } from './routes/gestao'
 import { Route as GravarNfcRouteImport } from './routes/gravar-nfc'
 import { Route as GuestRouteImport } from './routes/guest'
 import { Route as GuestDemoRouteImport } from './routes/guest-demo'
+import { Route as IgRouteImport } from './routes/ig'
 import { Route as IntegracoesRouteImport } from './routes/integracoes'
 import { Route as LebreRouteImport } from './routes/lebre'
 import { Route as OrderRouteImport } from './routes/order'
@@ -202,6 +203,11 @@ const GuestRoute = GuestRouteImport.update({
 const GuestDemoRoute = GuestDemoRouteImport.update({
   id: '/guest-demo',
   path: '/guest-demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IgRoute = IgRouteImport.update({
+  id: '/ig',
+  path: '/ig',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntegracoesRoute = IntegracoesRouteImport.update({
@@ -665,6 +671,7 @@ export interface FileRoutesByFullPath {
   '/gravar-nfc': typeof GravarNfcRoute
   '/guest': typeof GuestRoute
   '/guest-demo': typeof GuestDemoRoute
+  '/ig': typeof IgRoute
   '/integracoes': typeof IntegracoesRoute
   '/lebre': typeof LebreRoute
   '/order': typeof OrderRoute
@@ -770,6 +777,7 @@ export interface FileRoutesByTo {
   '/gravar-nfc': typeof GravarNfcRoute
   '/guest': typeof GuestRoute
   '/guest-demo': typeof GuestDemoRoute
+  '/ig': typeof IgRoute
   '/integracoes': typeof IntegracoesRoute
   '/lebre': typeof LebreRoute
   '/order': typeof OrderRoute
@@ -878,6 +886,7 @@ export interface FileRoutesById {
   '/gravar-nfc': typeof GravarNfcRoute
   '/guest': typeof GuestRoute
   '/guest-demo': typeof GuestDemoRoute
+  '/ig': typeof IgRoute
   '/integracoes': typeof IntegracoesRoute
   '/lebre': typeof LebreRoute
   '/order': typeof OrderRoute
@@ -986,6 +995,7 @@ export interface FileRouteTypes {
     | '/gravar-nfc'
     | '/guest'
     | '/guest-demo'
+    | '/ig'
     | '/integracoes'
     | '/lebre'
     | '/order'
@@ -1091,6 +1101,7 @@ export interface FileRouteTypes {
     | '/gravar-nfc'
     | '/guest'
     | '/guest-demo'
+    | '/ig'
     | '/integracoes'
     | '/lebre'
     | '/order'
@@ -1198,6 +1209,7 @@ export interface FileRouteTypes {
     | '/gravar-nfc'
     | '/guest'
     | '/guest-demo'
+    | '/ig'
     | '/integracoes'
     | '/lebre'
     | '/order'
@@ -1306,6 +1318,7 @@ export interface RootRouteChildren {
   GravarNfcRoute: typeof GravarNfcRoute
   GuestRoute: typeof GuestRoute
   GuestDemoRoute: typeof GuestDemoRoute
+  IgRoute: typeof IgRoute
   IntegracoesRoute: typeof IntegracoesRoute
   LebreRoute: typeof LebreRoute
   OrderRoute: typeof OrderRoute
@@ -1489,6 +1502,13 @@ declare module '@tanstack/react-router' {
       path: '/guest-demo'
       fullPath: '/guest-demo'
       preLoaderRoute: typeof GuestDemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ig': {
+      id: '/ig'
+      path: '/ig'
+      fullPath: '/ig'
+      preLoaderRoute: typeof IgRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/integracoes': {
@@ -2203,6 +2223,7 @@ const rootRouteChildren: RootRouteChildren = {
   GravarNfcRoute: GravarNfcRoute,
   GuestRoute: GuestRoute,
   GuestDemoRoute: GuestDemoRoute,
+  IgRoute: IgRoute,
   IntegracoesRoute: IntegracoesRoute,
   LebreRoute: LebreRoute,
   OrderRoute: OrderRoute,

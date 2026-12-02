@@ -25,26 +25,24 @@ const step1Schema = z.object({
   selectedPlan: z.enum(["essencial", "profissional", "premium", "personalizado"]).optional(),
   submissionKey: z.string().uuid().optional(),
   website: z.string().max(200).default(""),
-  contactName: z
-    .string()
-    .trim()
-    .min(5)
-    .max(120)
-    .refine((v) => v.split(/\s+/).length >= 2, "Informe nome e sobrenome"),
+  contactName: z.string().trim().min(2).max(120),
   phone: z
     .string()
     .trim()
     .regex(/^\(\d{2}\) 9\d{4}-\d{4}$/, "WhatsApp inválido"),
   email: z.string().trim().email().max(200),
   restaurantName: z.string().trim().min(2).max(120),
-  city: z.string().trim().min(2).max(80),
+  // Formulário curto (12/2026): cidade, estado, cargo e mesas passaram a ser opcionais.
+  city: z.string().trim().min(2).max(80).nullish().transform((v) => v ?? null),
   state: z
     .string()
     .trim()
     .regex(/^[A-Za-z]{2}$/)
-    .transform((v) => v.toUpperCase()),
-  role: z.enum(["dono", "gerente", "outro"]),
-  tablesRange: z.enum(["ate_10", "11_20", "21_40", "40_mais"]),
+    .transform((v) => v.toUpperCase())
+    .nullish()
+    .transform((v) => v ?? null),
+  role: z.enum(["dono", "gerente", "outro"]).nullish().transform((v) => v ?? null),
+  tablesRange: z.enum(["ate_10", "11_20", "21_40", "40_mais"]).nullish().transform((v) => v ?? null),
   pdvSystem: z.string().trim().min(2).max(80),
   acquirer: z.string().trim().min(2).max(80),
   privacyAccepted: z.literal(true),
@@ -161,7 +159,7 @@ export const submitLead = createServerFn({ method: "POST" })
         contactName: data.contactName,
         email: data.email,
         phone: data.phone,
-        city: `${data.city}/${data.state}`,
+        city: [data.city, data.state].filter(Boolean).join("/") || "Não informada",
       };
       await Promise.allSettled([
         sendTemplateEmail("lead-notification", "roberto@tipe.digital", {

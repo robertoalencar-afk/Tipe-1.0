@@ -53,7 +53,7 @@ export function leadFromWaitlist(row: Tables<"restaurant_leads">) {
     externalId: row.id,
     name: row.contact_name,
     companyName: row.restaurant_name,
-    email: row.email.toLowerCase(),
+    email: (row.email ?? "").toLowerCase(),
     phone: row.phone ?? "",
     source: row.utm_source ? `${SITE_SOURCE} · ${row.utm_source}` : SITE_SOURCE,
     status: WAITLIST_STATUS[row.status] ?? "novo",
