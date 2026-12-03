@@ -1,0 +1,125 @@
+[
+ {
+  "pagina": "https://mixkit.co/free-stock-music/tag/happy/",
+  "urls": [
+   "https://assets.mixkit.co/music/1005/1005.mp3",
+   "https://assets.mixkit.co/music/1052/1052.mp3",
+   "https://assets.mixkit.co/music/1057/1057.mp3",
+   "https://assets.mixkit.co/music/1063/1063.mp3",
+   "https://assets.mixkit.co/music/1069/1069.mp3",
+   "https://assets.mixkit.co/music/1072/1072.mp3",
+   "https://assets.mixkit.co/music/1076/1076.mp3",
+   "https://assets.mixkit.co/music/1084/1084.mp3",
+   "https://assets.mixkit.co/music/11/11.mp3",
+   "https://assets.mixkit.co/music/12/12.mp3",
+   "https://assets.mixkit.co/music/14/14.mp3",
+   "https://assets.mixkit.co/music/3/3.mp3"
+  ],
+  "titulos": [
+   "Tears of Joy",
+   "Smile",
+   "Feeling Happy",
+   "Happy Home",
+   "Owies Ukulele",
+   "Christmas Gifts",
+   "Dance with Me",
+   "BRIDGE N° 98",
+   "Fun at the Farm",
+   "Summer&#39;s Here",
+   "Playground Fun",
+   "A Happy Child"
+  ]
+ },
+ {
+  "pagina": "https://mixkit.co/free-stock-music/tag/bossa-nova/",
+  "urls": [
+   "https://assets.mixkit.co/music/39/39.mp3"
+  ],
+  "titulos": [
+   "Latin Lovers"
+  ]
+ },
+ {
+  "pagina": "https://mixkit.co/free-stock-music/acoustic/",
+  "urls": [
+   "https://assets.mixkit.co/music/1063/1063.mp3",
+   "https://assets.mixkit.co/music/1072/1072.mp3",
+   "https://assets.mixkit.co/music/1076/1076.mp3",
+   "https://assets.mixkit.co/music/13/13.mp3",
+   "https://assets.mixkit.co/music/3/3.mp3",
+   "https://assets.mixkit.co/music/493/493.mp3",
+   "https://assets.mixkit.co/music/5/5.mp3",
+   "https://assets.mixkit.co/music/52/52.mp3",
+   "https://assets.mixkit.co/music/529/529.mp3",
+   "https://assets.mixkit.co/music/530/530.mp3",
+   "https://assets.mixkit.co/music/532/532.mp3",
+   "https://assets.mixkit.co/music/617/617.mp3"
+  ],
+  "titulos": [
+   "Beautiful Dream",
+   "Tears of Joy",
+   "A Very Happy Christmas",
+   "Smile",
+   "Feeling Happy",
+   "Just Keep Walking",
+   "Happy Home",
+   "Owies Ukulele",
+   "Night Sky Hip Hop",
+   "Walking in the Park",
+   "Summer Fun",
+   "Forever in My Heart"
+  ]
+ },
+ {
+  "pagina": "https://mixkit.co/free-stock-music/tag/cafe/",
+  "urls": [
+   "https://assets.mixkit.co/music/600/600.mp3"
+  ],
+  "titulos": [
+   "Sicilian Cafe"
+  ]
+ },
+ {
+  "pagina": "https://mixkit.co/free-stock-music/tag/ukulele/",
+  "urls": [
+   "https://assets.mixkit.co/music/1052/1052.mp3",
+   "https://assets.mixkit.co/music/1069/1069.mp3",
+   "https://assets.mixkit.co/music/1072/1072.mp3",
+   "https://assets.mixkit.co/music/1076/1076.mp3",
+   "https://assets.mixkit.co/music/11/11.mp3",
+   "https://assets.mixkit.co/music/12/12.mp3",
+   "https://assets.mixkit.co/music/3/3.mp3",
+   "https://assets.mixkit.co/music/5/5.mp3",
+   "https://assets.mixkit.co/music/514/514.mp3",
+   "https://assets.mixkit.co/music/529/529.mp3",
+   "https://assets.mixkit.co/music/530/530.mp3",
+   "https://assets.mixkit.co/music/8/8.mp3"
+  ],
+  "titulos": [
+   "Smile",
+   "Feeling Happy",
+   "Owies Ukulele",
+   "Walking in the Park",
+   "Dance with Me",
+   "Playground Fun",
+   "A Baby Story",
+   "Just Kidding",
+   "That&#39;s the Way of Life",
+   "Jumping Around",
+   "Happy and All That",
+   "Holiday Fun"
+  ]
+ },
+ {
+  "ambiente": "restaurant ambience",
+  "erro": "HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)"
+ },
+ {
+  "ambiente": "cafe ambience",
+  "erro": "HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)"
+ },
+ {
+  "ambiente": "restaurant crowd",
+  "erro": "HTTP Error 429: We suspect this request is automated: if so, please respect our robot policy. If you think you were incorrectly blocked, please contact noc@wikimedia.org reporting this message (01f0bde)"
+ }
+]
