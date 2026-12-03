@@ -51,14 +51,23 @@ async function call(
   return j;
 }
 
-async function espera(token: string, id: string) {
-  for (let i = 0; i < 90; i++) {
-    const s = (await call(token, id, { fields: "status_code" }))["status_code"];
-    if (s === "FINISHED") return;
-    if (s === "ERROR") throw new Error(`processamento falhou ${id}`);
-    await new Promise((r) => setTimeout(r, 5000));
+// Poucas consultas de status (limite de subrequisições do Worker): todos os itens juntos, a cada 15 s.
+async function esperaTodos(token: string, ids: string[]) {
+  let pendentes = [...ids];
+  await new Promise((r) => setTimeout(r, 10000));
+  for (let i = 0; i < 24 && pendentes.length; i++) {
+    const status = await Promise.all(
+      pendentes.map(
+        async (id) =>
+          [id, (await call(token, id, { fields: "status_code" }))["status_code"]] as const,
+      ),
+    );
+    const erro = status.find(([, s]) => s === "ERROR");
+    if (erro) throw new Error(`processamento falhou ${erro[0]}`);
+    pendentes = status.filter(([, s]) => s !== "FINISHED").map(([id]) => id);
+    if (pendentes.length) await new Promise((r) => setTimeout(r, 15000));
   }
-  throw new Error(`processamento demorou demais ${id}`);
+  if (pendentes.length) throw new Error(`processamento demorou demais ${pendentes.join(",")}`);
 }
 
 function item(f: string, carrossel: boolean): Record<string, string> {
@@ -70,9 +79,25 @@ function item(f: string, carrossel: boolean): Record<string, string> {
   return p;
 }
 
-export async function publicarAgendado(agora = new Date()) {
+export async function publicarAgendado(agora = new Date(), teste = false) {
   const token = process.env["IG_ACCESS_TOKEN"];
   if (!token) return { ok: false, motivo: "sem IG_ACCESS_TOKEN" };
+  if (teste) {
+    const pg = await call(token, PAGINA, { fields: "instagram_business_account" });
+    const agenda = Object.values(AGENDA)[0] ?? [];
+    const futuros = agenda.filter(
+      (x) => new Date(x.quando).getTime() > agora.getTime() - 360 * 60000,
+    );
+    return {
+      ok: true,
+      teste: true,
+      instagram: Boolean((pg["instagram_business_account"] as { id?: string } | undefined)?.id),
+      agenda: futuros.map((x) => ({
+        ...x,
+        arquivos: Boolean(POSTS[`/social-posts/${x.post}.json`]),
+      })),
+    };
+  }
   const e = postDaVez(agora);
   if (!e) return { ok: true, nada: true };
   const cfg = POSTS[`/social-posts/${e.post}.json`];
@@ -89,11 +114,9 @@ export async function publicarAgendado(agora = new Date()) {
   let cid: string;
   if (cfg.images.length > 1) {
     const filhos: string[] = [];
-    for (const f of cfg.images) {
-      const k = String((await call(token, `${ig}/media`, item(f, true), true))["id"]);
-      await espera(token, k);
-      filhos.push(k);
-    }
+    for (const f of cfg.images)
+      filhos.push(String((await call(token, `${ig}/media`, item(f, true), true))["id"]));
+    await esperaTodos(token, filhos);
     cid = String(
       (
         await call(
@@ -116,7 +139,7 @@ export async function publicarAgendado(agora = new Date()) {
       )["id"],
     );
   }
-  await espera(token, cid);
+  await esperaTodos(token, [cid]);
   const pub = await call(token, `${ig}/media_publish`, { creation_id: cid }, true);
   return { ok: true, post: e.post, media: pub["id"] };
 }
