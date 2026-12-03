@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { TipeLogo } from "@/components/tipe/Logo";
 import { cn } from "@/lib/utils";
+import { Sublinhado } from "@/components/tipe/Rabisco";
 
 /**
  * Moldura das áreas internas (restaurante e garçom): barra superior leve e
@@ -41,7 +42,10 @@ export function AreaShell({
           <div className="mb-8">
             <p className="eyebrow text-muted-foreground sm:hidden">{eyebrow}</p>
             <h1 className="mt-1 text-[clamp(2rem,1.5rem+1.6vw,3rem)] font-medium leading-[1.04] tracking-[-0.035em]">
-              {title}
+              <span className="relative inline-block pb-[0.14em]">
+                {title}
+                <Sublinhado className="absolute inset-x-0 -bottom-[0.06em]" />
+              </span>
             </h1>
             {subtitle && (
               <p className="mt-2 max-w-2xl text-[1.02rem] text-muted-foreground">{subtitle}</p>

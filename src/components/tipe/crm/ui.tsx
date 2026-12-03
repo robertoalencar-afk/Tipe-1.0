@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
 import type { Priority, User } from "@/lib/tipe/crm/types";
+import { Sublinhado } from "@/components/tipe/Rabisco";
 
 // Kit visual do CRM da Tipe: a mesma marca do site e do painel do restaurante. Cartões brancos
 // de cantos generosos, turquesa como destaque, azul-marinho para texto e seleção, números
@@ -126,7 +127,10 @@ export function PageHeader({
           </p>
         )}
         <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-[1.75rem]">
-          {title}
+          <span className="relative inline-block pb-[0.14em]">
+            {title}
+            <Sublinhado className="absolute inset-x-0 -bottom-[0.06em]" />
+          </span>
         </h1>
         {description && (
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{description}</p>

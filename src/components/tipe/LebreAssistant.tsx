@@ -52,6 +52,7 @@ import { perguntaSobreAvisos, respostaDosAvisos, type Pendencia } from "@/lib/ti
 import lebre from "@/assets/lebre/avatar-feliz.webp";
 import lebreOla from "@/assets/lebre/avatar-ola.webp";
 import { cn } from "@/lib/utils";
+import { Rabisco } from "@/components/tipe/Rabisco";
 
 type ChatMessage = {
   id: string;
@@ -161,7 +162,7 @@ function AttachButton({ disabled }: { disabled: boolean }) {
   );
 }
 
-/** Indicador de "pensando": três passos de lebre e uma frase que troca rápido. */
+/** Indicador de "pensando": rabisco que se desenha e uma frase que troca rápido. */
 function Pensando({ painel, central = false }: { painel: boolean; central?: boolean }) {
   const frases = central ? PENSANDO_CENTRAL : painel ? PENSANDO_PAINEL : PENSANDO_PUBLICO;
   const [i, setI] = useState(0);
@@ -171,11 +172,7 @@ function Pensando({ painel, central = false }: { painel: boolean; central?: bool
   }, [frases.length]);
   return (
     <div className="flex items-center gap-3 text-sm text-ink/60" role="status" aria-live="polite">
-      <span className="lebre-passos flex gap-1" aria-hidden>
-        <span />
-        <span />
-        <span />
-      </span>
+      <Rabisco className="h-6 w-8" />
       <span key={i} className="lebre-entra">
         {frases[i]}...
       </span>
