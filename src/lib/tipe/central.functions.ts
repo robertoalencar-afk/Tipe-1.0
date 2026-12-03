@@ -58,7 +58,7 @@ export const getCentralDashboard = createServerFn({ method: "GET" })
     const since = diasAtras(data.dias);
     const sinceAnt = diasAtras(data.dias * 2);
     const [rest, subs, pays, arch, leads, opps, tasks, wa, emails, wd, pdvErr, stages, runs] = await Promise.all([
-      db.from("restaurants").select("id, slug, name, onboarding_step, created_at"),
+      db.from("restaurants").select("id, slug, name, onboarding_step, created_at, signup_status"),
       db.from("restaurant_subscriptions").select("restaurant_id, plan, status, trial_ends_at, past_due_since, exempt"),
       db.from("table_payment_requests").select("restaurant_slug, payment_target, status, amount, payment_method, created_at").gte("created_at", sinceAnt),
       db.from("archived_payments").select("restaurant_slug, payment_target, status, amount, payment_method, created_at").gte("created_at", sinceAnt),
@@ -75,8 +75,11 @@ export const getCentralDashboard = createServerFn({ method: "GET" })
     // Avisos que o fundador mandou apagar (0101); tabela ausente = nada apagado.
     const dispensadosRes = await db.from("central_avisos_dispensados").select("aviso_id, dispensado_em");
     const dispensados: { aviso_id: string; dispensado_em: string }[] = dispensadosRes.error ? [] : (dispensadosRes.data ?? []);
-    const restaurants: any[] = rest.data ?? [];
-    const nome = new Map(restaurants.map((r) => [r.id, r.name]));
+    const todosRest: any[] = rest.data ?? [];
+    // Cadastro sem pagamento (0104) não conta como cliente nem entra em implantação.
+    const aguardandoPag = todosRest.filter((r) => r.signup_status === "aguardando_pagamento");
+    const restaurants = todosRest.filter((r) => r.signup_status !== "aguardando_pagamento");
+    const nome = new Map(todosRest.map((r) => [r.id, r.name]));
     const nomeSlug = new Map(restaurants.map((r) => [r.slug, r.name]));
     const approved = [...(pays.data ?? []), ...(arch.data ?? [])].filter((p: any) => p.status === "approved");
     const soma = (lista: any[], target: "restaurant" | "tip", de: string, ate?: string) =>
@@ -123,6 +126,8 @@ export const getCentralDashboard = createServerFn({ method: "GET" })
       atencao.push({ id: `sub:${s.restaurant_id}`, titulo: "Assinatura em atraso", quem: nome.get(s.restaurant_id), origem: "Assinaturas", prioridade: "alta", em: s.past_due_since ?? new Date().toISOString(), abrir: { secao: "restaurantes", aba: "assinaturas", id: s.restaurant_id } });
     for (const r of restaurants.filter((x) => x.onboarding_step !== "done"))
       atencao.push({ id: `impl:${r.id}`, titulo: "Restaurante aguardando implantação", quem: r.name, origem: "Implantações", prioridade: "media", em: r.created_at, abrir: { secao: "restaurantes", aba: "implantacoes", id: r.id } });
+    for (const r of aguardandoPag)
+      atencao.push({ id: `cadastro:${r.id}`, titulo: "Cadastro aguardando pagamento", quem: r.name, origem: "Cadastros", prioridade: "baixa", em: r.created_at, abrir: { secao: "restaurantes", aba: "aguardando", id: r.id } });
     const errPorRest = new Map<string, any>();
     for (const e of (pdvErr.data ?? []) as any[]) if (!errPorRest.has(e.restaurant_id)) errPorRest.set(e.restaurant_id, e);
     for (const [rid, e] of errPorRest)
@@ -141,6 +146,7 @@ export const getCentralDashboard = createServerFn({ method: "GET" })
       kpis: {
         restaurantesAtivos: restaurants.filter((r) => r.onboarding_step === "done").length,
         restaurantes: restaurants.length,
+        aguardandoPagamento: aguardandoPag.length,
         novosLeads, novosLeadsDelta: pct(novosLeads, novosLeadsAnt),
         mrr,
         receitaTipe: +(gorjetas * TIP_SPLIT.tipe).toFixed(2), receitaTipeDelta: pct(gorjetas, gorjetasAnt),
@@ -324,7 +330,7 @@ export const getRestaurantesCentral = createServerFn({ method: "GET" })
     const db = await founder(context, "restaurantes");
     const since30 = diasAtras(30);
     const [rest, subs, tables, roles, pays, impl, mods, pdvErr, integ, payout, leads] = await Promise.all([
-      db.from("restaurants").select("id, slug, name, cnpj, phone, address, pos_mode, pos_provider, onboarding_step, created_at").order("name"),
+      db.from("restaurants").select("id, slug, name, cnpj, phone, address, pos_mode, pos_provider, onboarding_step, created_at, signup_status, signup_approved_via").order("name"),
       db.from("restaurant_subscriptions").select("restaurant_id, plan, status, trial_ends_at, current_period_end, past_due_since, exempt, exempt_reason"),
       db.from("restaurant_tables").select("restaurant_id, active"),
       db.from("user_roles").select("restaurant_id, role"),
@@ -359,6 +365,7 @@ export const getRestaurantesCentral = createServerFn({ method: "GET" })
       return {
         id: r.id, slug: r.slug, nome: r.name, cnpj: r.cnpj, telefone: r.phone, endereco: r.address, criadoEm: r.created_at,
         pdv: r.pos_mode === "tipe" ? "Lançamento Tipe" : r.pos_provider, onboarding: r.onboarding_step,
+        aguardandoPagamento: r.signup_status === "aguardando_pagamento", liberadoPor: (r.signup_approved_via ?? null) as string | null,
         integracao: ig.get(r.id) ?? null, errosPdv: pe.get(r.id) ?? [],
         plano: s?.plan ?? null, assinatura: s?.status ?? "sem assinatura", testeAte: s?.trial_ends_at ?? null, atrasoDesde: s?.past_due_since ?? null, isento: s?.exempt ?? false,
         mesas: (tb.get(r.id) ?? []).filter((t: any) => t.active).length,
@@ -371,6 +378,20 @@ export const getRestaurantesCentral = createServerFn({ method: "GET" })
       };
     });
     return { restaurantes };
+  });
+
+/** Libera um cadastro feito pelo site sem pagamento (só o fundador). Dá `dias` para pagar. */
+export const aprovarCadastroCentral = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ restaurantId: Uuid, dias: z.number().int().min(1).max(90) }).parse(d))
+  .handler(async ({ data, context }) => {
+    const { a, db } = await acesso(context, "restaurantes");
+    if (a.papel !== "founder") throw new Error("Só o fundador aprova cadastros sem pagamento.");
+    const { data: r, error } = await db.rpc("aprovar_cadastro", { p_rid: data.restaurantId, p_by: context.userId, p_dias: data.dias });
+    if (error) throw new Error("Não foi possível aprovar o cadastro.");
+    const { logSecurityEvent } = await import("./security.server");
+    await logSecurityEvent({ action: "cadastro_aprovado_sem_pagamento", resource: `restaurants:${data.restaurantId}`, restaurantId: data.restaurantId, actorId: context.userId, detail: `${data.dias} dias para pagar` });
+    return { ok: true as const, resultado: r as string };
   });
 
 // ---------------- Financeiro ----------------
