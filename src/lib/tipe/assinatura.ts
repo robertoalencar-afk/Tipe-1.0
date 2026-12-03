@@ -22,7 +22,8 @@ export type AccessReason =
   | "cancelada_ate_fim_do_periodo"
   | "cancelada"
   | "suspensa"
-  | "sem_assinatura";
+  | "sem_assinatura"
+  | "aguardando_pagamento";
 
 export interface Access {
   state: AccessState;
@@ -100,6 +101,12 @@ export function accessNotice(a: Access, now = Date.now()): AccessCopy | null {
         tone: "error",
         title: "Assinatura cancelada",
         text: "Novas mesas e pedidos estão bloqueados. Seus relatórios e históricos continuam disponíveis.",
+      };
+    case "aguardando_pagamento":
+      return {
+        tone: "error",
+        title: "Falta o primeiro pagamento",
+        text: "O cadastro é liberado assim que o pagamento do plano for confirmado. Pague com Pix ou cartão.",
       };
     case "teste_encerrado":
       return {

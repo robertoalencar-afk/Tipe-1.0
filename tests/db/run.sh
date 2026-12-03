@@ -84,6 +84,10 @@ $P -v ON_ERROR_STOP=1 -f "$REPO/drizzle/migrations/0099_assinatura_pix.sql" >/de
 $P -v ON_ERROR_STOP=1 -f "$DIR/assinatura-pix.sql" >/tmp/tipe-assinatura-pix.raw 2>&1 || FAIL=1
 grep -E "NOTICE:  ok:|FALHOU|ERROR" /tmp/tipe-assinatura-pix.raw | sed 's/.*NOTICE:  //; s/^psql:[^ ]* //' | tee /tmp/tipe-assinatura-pix.log
 grep -qE "FALHOU|ERROR" /tmp/tipe-assinatura-pix.log && FAIL=1
+$P -v ON_ERROR_STOP=1 -f "$REPO/drizzle/migrations/0104_cadastro_so_pago.sql" >/dev/null 2>/tmp/tipe-0104.log || { echo "FALHOU: 0104 não reaplica"; cat /tmp/tipe-0104.log; FAIL=1; }
+$P -v ON_ERROR_STOP=1 -f "$DIR/cadastro-pago.sql" >/tmp/tipe-cadastro-pago.raw 2>&1 || FAIL=1
+grep -E "NOTICE:  ok:|FALHOU|ERROR" /tmp/tipe-cadastro-pago.raw | sed 's/.*NOTICE:  //; s/^psql:[^ ]* //' | tee /tmp/tipe-cadastro-pago.log
+grep -qE "FALHOU|ERROR" /tmp/tipe-cadastro-pago.log && FAIL=1
 
 # 1) Dois clientes pagando a conta inteira ao mesmo tempo, em conexões separadas.
 $P -c "SET search_path=public,extensions; DELETE FROM table_payment_requests WHERE restaurant_slug='mare-alta' AND table_number='8'; DELETE FROM table_bill_items WHERE restaurant_slug='mare-alta' AND table_number='8'; INSERT INTO table_bill_items (restaurant_slug, table_number, item_code, item_name, unit_price, ordered_quantity, ordered_by, ordered_at) VALUES ('mare-alta','8','pizza','Pizza',90,1,'Teste',now()),('mare-alta','8','suco','Suco',12,3,'Teste',now());" >/dev/null
