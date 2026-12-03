@@ -199,6 +199,9 @@ export async function atenderComLebre(
   interativo?: WaInterativo,
 ) {
   if (conv.optout) return;
+  // Cliente que já pagou o plano: a Lebre atende como suporte de implantação.
+  const { atenderImplantacao } = await import("./implantacao-whatsapp.server");
+  if (await atenderImplantacao(db, conv, texto, agora, interativo)) return;
   const ficha0: Ficha = (conv.ficha as Ficha) ?? {};
 
   if (pedeOptout(texto)) {

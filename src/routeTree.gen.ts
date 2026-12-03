@@ -104,6 +104,7 @@ import { Route as CrmContatosIdRouteImport } from './routes/crm.contatos.$id'
 import { Route as LegalVersoesArquivoRouteImport } from './routes/legal.versoes_.$arquivo'
 import { Route as MesaRestauranteMesaRouteImport } from './routes/mesa.$restaurante.$mesa'
 import { Route as ApiInternalFiscalProcessRouteImport } from './routes/api/internal/fiscal.process'
+import { Route as ApiPublicImplantacaoLembretesRouteImport } from './routes/api/public/implantacao.lembretes'
 import { Route as ApiPublicInstagramPublicarRouteImport } from './routes/api/public/instagram.publicar'
 import { Route as ApiPublicMenuReviewRouteImport } from './routes/api/public/menu.review'
 import { Route as ApiPublicPagarmeWebhookRouteImport } from './routes/api/public/pagarme/webhook'
@@ -593,6 +594,12 @@ const ApiInternalFiscalProcessRoute =
     path: '/api/internal/fiscal/process',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicImplantacaoLembretesRoute =
+  ApiPublicImplantacaoLembretesRouteImport.update({
+    id: '/api/public/implantacao/lembretes',
+    path: '/api/public/implantacao/lembretes',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicInstagramPublicarRoute =
   ApiPublicInstagramPublicarRouteImport.update({
     id: '/api/public/instagram/publicar',
@@ -755,6 +762,7 @@ export interface FileRoutesByFullPath {
   '/crm/contas/': typeof CrmContasIndexRoute
   '/crm/contatos/': typeof CrmContatosIndexRoute
   '/api/internal/fiscal/process': typeof ApiInternalFiscalProcessRoute
+  '/api/public/implantacao/lembretes': typeof ApiPublicImplantacaoLembretesRoute
   '/api/public/instagram/publicar': typeof ApiPublicInstagramPublicarRoute
   '/api/public/menu/review': typeof ApiPublicMenuReviewRoute
   '/api/public/pagarme/webhook': typeof ApiPublicPagarmeWebhookRoute
@@ -862,6 +870,7 @@ export interface FileRoutesByTo {
   '/crm/contas': typeof CrmContasIndexRoute
   '/crm/contatos': typeof CrmContatosIndexRoute
   '/api/internal/fiscal/process': typeof ApiInternalFiscalProcessRoute
+  '/api/public/implantacao/lembretes': typeof ApiPublicImplantacaoLembretesRoute
   '/api/public/instagram/publicar': typeof ApiPublicInstagramPublicarRoute
   '/api/public/menu/review': typeof ApiPublicMenuReviewRoute
   '/api/public/pagarme/webhook': typeof ApiPublicPagarmeWebhookRoute
@@ -972,6 +981,7 @@ export interface FileRoutesById {
   '/crm/contas/': typeof CrmContasIndexRoute
   '/crm/contatos/': typeof CrmContatosIndexRoute
   '/api/internal/fiscal/process': typeof ApiInternalFiscalProcessRoute
+  '/api/public/implantacao/lembretes': typeof ApiPublicImplantacaoLembretesRoute
   '/api/public/instagram/publicar': typeof ApiPublicInstagramPublicarRoute
   '/api/public/menu/review': typeof ApiPublicMenuReviewRoute
   '/api/public/pagarme/webhook': typeof ApiPublicPagarmeWebhookRoute
@@ -1082,6 +1092,7 @@ export interface FileRouteTypes {
     | '/crm/contas/'
     | '/crm/contatos/'
     | '/api/internal/fiscal/process'
+    | '/api/public/implantacao/lembretes'
     | '/api/public/instagram/publicar'
     | '/api/public/menu/review'
     | '/api/public/pagarme/webhook'
@@ -1189,6 +1200,7 @@ export interface FileRouteTypes {
     | '/crm/contas'
     | '/crm/contatos'
     | '/api/internal/fiscal/process'
+    | '/api/public/implantacao/lembretes'
     | '/api/public/instagram/publicar'
     | '/api/public/menu/review'
     | '/api/public/pagarme/webhook'
@@ -1298,6 +1310,7 @@ export interface FileRouteTypes {
     | '/crm/contas/'
     | '/crm/contatos/'
     | '/api/internal/fiscal/process'
+    | '/api/public/implantacao/lembretes'
     | '/api/public/instagram/publicar'
     | '/api/public/menu/review'
     | '/api/public/pagarme/webhook'
@@ -1376,6 +1389,7 @@ export interface RootRouteChildren {
   LegalVersoesArquivoRoute: typeof LegalVersoesArquivoRoute
   MesaRestauranteMesaRoute: typeof MesaRestauranteMesaRoute
   ApiInternalFiscalProcessRoute: typeof ApiInternalFiscalProcessRoute
+  ApiPublicImplantacaoLembretesRoute: typeof ApiPublicImplantacaoLembretesRoute
   ApiPublicInstagramPublicarRoute: typeof ApiPublicInstagramPublicarRoute
   ApiPublicMenuReviewRoute: typeof ApiPublicMenuReviewRoute
   ApiPublicPagarmeWebhookRoute: typeof ApiPublicPagarmeWebhookRoute
@@ -2057,6 +2071,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiInternalFiscalProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/implantacao/lembretes': {
+      id: '/api/public/implantacao/lembretes'
+      path: '/api/public/implantacao/lembretes'
+      fullPath: '/api/public/implantacao/lembretes'
+      preLoaderRoute: typeof ApiPublicImplantacaoLembretesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/instagram/publicar': {
       id: '/api/public/instagram/publicar'
       path: '/api/public/instagram/publicar'
@@ -2289,6 +2310,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalVersoesArquivoRoute: LegalVersoesArquivoRoute,
   MesaRestauranteMesaRoute: MesaRestauranteMesaRoute,
   ApiInternalFiscalProcessRoute: ApiInternalFiscalProcessRoute,
+  ApiPublicImplantacaoLembretesRoute: ApiPublicImplantacaoLembretesRoute,
   ApiPublicInstagramPublicarRoute: ApiPublicInstagramPublicarRoute,
   ApiPublicMenuReviewRoute: ApiPublicMenuReviewRoute,
   ApiPublicPagarmeWebhookRoute: ApiPublicPagarmeWebhookRoute,
