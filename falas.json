@@ -1,19 +1,24 @@
 {
  "vozes": [
-  {"id": "v1-antonio", "voz": "pt-BR-AntonioNeural", "taxa": "+0%", "tom": "+0Hz"},
-  {"id": "v2-andrew", "voz": "en-US-AndrewMultilingualNeural", "taxa": "+0%", "tom": "+0Hz"},
-  {"id": "v3-brian", "voz": "en-US-BrianMultilingualNeural", "taxa": "+0%", "tom": "+0Hz"}
+  {"id": "antonio-alegre", "voz": "pt-BR-AntonioNeural", "taxa": "+3%", "tom": "+5Hz"},
+  {"id": "antonio-alegre2", "voz": "pt-BR-AntonioNeural", "taxa": "+5%", "tom": "+9Hz"}
  ],
  "falas": [
-  "Era uma vez uma tartaruga que pediu a conta…",
+  "Era uma vez... uma tartaruga que pediu a conta.",
   "E ficou esperando.",
-  "A maquininha? Tava lá na mesa nove.",
-  "Já a lebre escaneou o QR da mesa e pagou ali mesmo.",
-  "Cada um paga só o que consumiu:",
-  "Pix, Apple Pay ou Google Pay.",
+  "A maquininha?",
+  "Tava lá na mesa nove!",
+  "Já a lebre...",
+  "escaneou o QR da mesa, e pagou ali mesmo!",
+  "Cada um paga só o que consumiu.",
+  "No Pix, Apple Pay ou Google Pay.",
   "No fim da noite, a tartaruga ainda conferia papel no caixa.",
-  "A lebre já viu tudo pago, na hora.",
-  "Moral da história: quem não espera, ganha.",
-  "Tipe. Pague sem esperar. Peça uma demonstração."
- ]
+  "E a lebre? Já viu tudo pago, na hora!",
+  "Moral da história:",
+  "quem não espera, ganha!",
+  "Tipe. Pague sem esperar!",
+  "Peça uma demonstração."
+ ],
+ "musica": ["https://mixkit.co/free-stock-music/tag/happy/", "https://mixkit.co/free-stock-music/tag/bossa-nova/", "https://mixkit.co/free-stock-music/acoustic/", "https://mixkit.co/free-stock-music/tag/cafe/", "https://mixkit.co/free-stock-music/tag/ukulele/"],
+ "ambiente": ["restaurant ambience", "cafe ambience", "restaurant crowd"]
 }
