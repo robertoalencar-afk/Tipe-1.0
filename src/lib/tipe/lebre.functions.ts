@@ -47,8 +47,6 @@ export type LebreProposal = {
 
 export type LebreReply = { answer: string; proposal?: LebreProposal };
 
-
-
 export type LebreFile = { name: string; mediaType: string; dataUrl: string };
 
 const FileSchema = z.object({
@@ -356,7 +354,7 @@ export const askRestaurantLebre = createServerFn({ method: "POST" })
             `${w.name}${w.email ? " (com acesso)" : " (sem acesso)"}${w.active ? "" : " inativo"}`,
         )
         .join(", ") || "nenhum";
-    const contextText = `Restaurante: ${restaurant.name}. Cargo do usuário: ${roleNames.join(", ")}. Mesas: ${tableList}. Mesas com conta aberta: ${busyTables}. Mesas com pagamento presencial aguardando confirmação: ${pendingTables}. Garçons: ${waiterList}. Pagamentos pendentes: ${pending.length}. Valor aproximado em aberto, sem taxa: R$ ${openValue.toFixed(2)}. PDV: ${restaurant.pos_mode === "external" ? `externo, ${restaurant.pos_provider ?? "não informado"}` : "TIPE"}.`;
+    const contextText = `Restaurante: ${restaurant.name}. Cargo do usuário: ${roleNames.join(", ")}. Mesas cadastradas (${(tables.data ?? []).length}): ${tableList}. Mesas com conta aberta (${[...new Set((items.data ?? []).map((i) => i.table_number))].length}): ${busyTables}. Garçons cadastrados: ${(waiters.data ?? []).length}. Itens no cardápio: ${cardapio.length}. Mesas com pagamento presencial aguardando confirmação: ${pendingTables}. Garçons: ${waiterList}. Pagamentos pendentes: ${pending.length}. Valor aproximado em aberto, sem taxa: R$ ${openValue.toFixed(2)}. PDV: ${restaurant.pos_mode === "external" ? `externo, ${restaurant.pos_provider ?? "não informado"}` : "TIPE"}.`;
     // Consultas rápidas e comandos claros são resolvidos sem IA e sem gastar a cota do dia.
     let raw: string | null = null;
     // Integrações: chave colada não segue adiante; "como integro o X?" tem passo a passo pronto.
@@ -513,12 +511,34 @@ Se houver anexos (foto, comprovante, cardápio ou PDF), leia com atenção, desc
         })
         .catch(() => null);
     }
-    const answer =
+    let answer =
       parsed && typeof parsed.reply === "string" && parsed.reply.trim()
         ? parsed.reply.trim()
         : parsed
           ? "Certo."
           : raw;
+    // Conferência: resposta da IA sem proposta de ação não pode citar número que não está
+    // no contexto (mesas, valores, cardápio, conversa). Se citar, a Lebre diz que não sabe.
+    if (!data.files?.length && !parsed?.action) {
+      const { numerosSemFonte, NAO_SEI_GESTAO } = await import("./lebre-conferencia");
+      const fonte = [
+        contextText,
+        menuText,
+        brandSummary,
+        ...lembrancas.restaurante,
+        ...lembrancas.usuario,
+        history,
+        data.question,
+      ].join("\n");
+      const soltos = numerosSemFonte(answer, fonte);
+      if (soltos.length) {
+        console.warn(
+          "[lebre-gestao] resposta da IA descartada, números sem fonte:",
+          soltos.join(", "),
+        );
+        answer = NAO_SEI_GESTAO;
+      }
+    }
     if (!canOperate) return { answer };
     const normalize = (value: unknown) => {
       if (!value || typeof value !== "object") return value;
