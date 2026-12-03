@@ -29,6 +29,7 @@ export function VisaoGeral({ dash, carregando, ir, nome }: { dash: Dash | undefi
                 <span className="truncate">
                   {k.pendencias > 1 ? `Primeira de ${k.pendencias} pendências: ` : "Pendência: "}
                   {dash.atencao[0].titulo}
+                  {dash.atencao[0].quem ? `: ${dash.atencao[0].quem}` : ""}
                 </span>
                 <span className="shrink-0 font-semibold">Resolver</span>
               </button>
