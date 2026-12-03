@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install edge-tts==7.0.2
+      - run: pip install -U edge-tts && pip show edge-tts | head -2
       - name: Uma faixa por fala e por voz
         run: |
           python3 - <<'PY'
