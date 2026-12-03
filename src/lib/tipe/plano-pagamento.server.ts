@@ -15,5 +15,25 @@ export async function conferirPedidoDoPlano(orderId: string) {
     p_paid_cents: s.paidCents,
   });
   if (error) throw new Error("Não foi possível registrar o pagamento");
+  if (data === "paid") await comecarImplantacao(supabaseAdmin, orderId);
   return String(data);
+}
+
+/** Pagamento confirmado: a Lebre começa a implantação pelo WhatsApp. Nunca derruba a confirmação. */
+async function comecarImplantacao(db: unknown, orderId: string) {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- mesmo tipo solto de lebre-whatsapp.server
+    const banco = db as { from: (t: string) => any };
+    const { data: p } = await banco
+      .from("plan_payments")
+      .select("restaurant_id")
+      .eq("provider_order_id", orderId)
+      .maybeSingle();
+    if (!p?.restaurant_id) return;
+    const { iniciarImplantacao } = await import("./crm/implantacao-whatsapp.server");
+    const r = await iniciarImplantacao(banco, p.restaurant_id);
+    if (!r.ok) console.warn("[implantacao] não começou:", r.motivo);
+  } catch (e) {
+    console.error("[implantacao] início", (e as Error).message);
+  }
 }

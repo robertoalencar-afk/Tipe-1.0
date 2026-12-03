@@ -217,6 +217,7 @@ jobs:
           WHATSAPP_VERIFY_TOKEN: ${{ secrets.WHATSAPP_VERIFY_TOKEN }}
           # "aprovados" depois que a Meta aprovar os modelos tipe_reserva_* (ver docs/tipe-guest/v2/11-MENSAGENS.md).
           WHATSAPP_RESERVA_MODELOS: ${{ vars.WHATSAPP_RESERVA_MODELOS }}
+          WHATSAPP_IMPLANTACAO_MODELOS: ${{ vars.WHATSAPP_IMPLANTACAO_MODELOS }}
           # ID do Flow "Aderir à Tipe" publicado no WhatsApp Manager (docs/whatsapp/cadastro-formulario.md).
           # Sem ele a Lebre manda o link do /cadastro. MODO=draft testa o Flow ainda em rascunho.
           WHATSAPP_FLOW_CADASTRO_ID: ${{ vars.WHATSAPP_FLOW_CADASTRO_ID }}
