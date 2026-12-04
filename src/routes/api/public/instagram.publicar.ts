@@ -10,12 +10,16 @@ export const Route = createFileRoute("/api/public/instagram/publicar")({
         if (denied) return denied;
         const { publicarAgendado } = await import("@/lib/tipe/instagram-publicar.server");
         try {
-          const r = await publicarAgendado();
+          const teste = new URL(request.url).searchParams.get("teste") === "1";
+          const r = await publicarAgendado(new Date(), teste);
           if ("post" in r) console.log("instagram", JSON.stringify(r));
           return Response.json(r);
         } catch (e) {
           console.error("instagram publicar", (e as Error).message);
-          return Response.json({ ok: false }, { status: 500 });
+          return Response.json(
+            { ok: false, erro: (e as Error).message.slice(0, 300) },
+            { status: 500 },
+          );
         }
       },
     },

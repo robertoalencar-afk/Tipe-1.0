@@ -172,8 +172,8 @@ describe("início da implantação", () => {
     expect(enviados[0]).toMatchObject({
       tipo: "modelo",
       corpo: {
-        nome: "tipe_implantacao_boas_vindas",
-        params: ["Carla", "Bistrô da Praia", "carla@bistro.com"],
+        nome: "tipe_implantacao_inicio",
+        params: ["Carla", "Bistrô da Praia"],
       },
     });
   });

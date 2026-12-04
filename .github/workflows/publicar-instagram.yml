@@ -7,6 +7,10 @@ on:
       post:
         description: "Nome do post em social-posts/ (vazio = rodar a agenda)"
         required: false
+      worker:
+        description: "Testar a publicação automática do Worker (sem publicar)"
+        type: boolean
+        default: false
       teste:
         description: "Só validar token e conta, sem publicar"
         type: boolean
@@ -20,7 +24,13 @@ jobs:
     environment: producao
     steps:
       - uses: actions/checkout@v4
+      - name: Testar o Worker
+        if: ${{ inputs.worker }}
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: curl -sS -X POST -H "Authorization: Bearer $CRON_SECRET" "https://tipe.digital/api/public/instagram/publicar?teste=1"; echo
       - name: Publicar
+        if: ${{ !inputs.worker }}
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           POST: ${{ inputs.post }}
