@@ -29,14 +29,18 @@ Dentro da janela (cliente escreveu há menos de 24 h) a Lebre manda texto e bot�
 sai modelo aprovado. Sem a variável `WHATSAPP_IMPLANTACAO_MODELOS=aprovados` (GitHub, ambiente
 `producao`), as boas-vindas ficam guardadas e o agendador tenta de hora em hora por 3 dias.
 
-Modelos (categoria **Utilidade**, idioma **Português (BR)**), cadastrados no WhatsApp Manager ›
+Modelos (idioma **Português (BR)**), criados em 03/12/2026 e cadastrados no WhatsApp Manager ›
 Modelos de mensagem. Textos exatos em `MODELOS_IMPLANTACAO` (`src/lib/tipe/crm/implantacao-whatsapp.ts`):
 
-| Nome | Variáveis | Botões de resposta rápida |
-| --- | --- | --- |
-| `tipe_implantacao_boas_vindas` | nome, restaurante, e-mail | Começar agora · Ajuda com o login · Falar com a equipe |
-| `tipe_implantacao_lembrete` | nome, restaurante, o que falta | Começar agora · Falar com a equipe |
-| `tipe_implantacao_concluida` | nome, restaurante | (nenhum) |
+| Nome | Categoria | Variáveis | Botões de resposta rápida |
+| --- | --- | --- | --- |
+| `tipe_implantacao_inicio` | Utilidade | nome, restaurante | Começar agora · Ajuda com o login · Falar com a equipe |
+| `tipe_implantacao_lembrete` | Marketing (a Meta não aceitou como Utilidade) | nome, restaurante, o que falta | Começar agora · Falar com a equipe |
+| `tipe_implantacao_concluida` | Utilidade | nome, restaurante | (nenhum) |
+
+A primeira versão (`tipe_implantacao_boas_vindas`, com links de login e senha no texto) foi
+rejeitada pela Meta na hora. Por isso o modelo de início não traz links: o passo a passo do login
+sai em texto quando a pessoa toca **Ajuda com o login** ou **Começar agora** (janela aberta).
 
 Depois de aprovados: criar a variável `WHATSAPP_IMPLANTACAO_MODELOS` = `aprovados` no ambiente
 `producao` e rodar **Publicar**. Envio de modelo exige forma de pagamento cadastrada no WhatsApp

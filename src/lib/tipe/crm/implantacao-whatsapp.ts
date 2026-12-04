@@ -123,32 +123,33 @@ export function textoHumano(c: Contexto, quando: string): string {
  */
 export const MODELOS_IMPLANTACAO = {
   boasVindas: {
-    nome: "tipe_implantacao_boas_vindas",
+    nome: "tipe_implantacao_inicio",
     corpo:
-      "Oi, {{1}}! Aqui é a Lebre, da Tipe. O pagamento do {{2}} foi confirmado e eu vou acompanhar a sua implantação por aqui, passo a passo. Para entrar na Gestão, abra tipe.digital/entrar e use o e-mail {{3}}. Se ainda não criou a senha, abra tipe.digital/esqueci-a-senha e enviamos um link seguro para o seu e-mail.",
+      "Oi, {{1}}! Aqui é a Lebre, da Tipe. A assinatura do {{2}} foi confirmada e eu vou acompanhar a sua implantação por aqui, passo a passo. Para começar, toque em um dos botões abaixo ou responda esta mensagem.",
     botoes: [BOTOES.comecar.titulo, BOTOES.login.titulo, BOTOES.humano.titulo],
-    exemplo: ["Carla", "Bistrô da Praia", "carla@bistrodapraia.com.br"],
+    exemplo: ["Carla", "Bistrô da Praia"],
   },
+  // A Meta classificou o lembrete como Marketing (aprovado nessa categoria).
   lembrete: {
     nome: "tipe_implantacao_lembrete",
     corpo:
-      "Oi, {{1}}! Passando para lembrar da implantação do {{2}} na Tipe. Falta {{3}}. Leva poucos minutos em tipe.digital/entrar e eu te ajudo por aqui se precisar.",
+      "Olá, {{1}}. A configuração da conta do {{2}} na Tipe ainda tem etapas pendentes: {{3}}. Para concluir, acesse a Gestão ou responda esta mensagem.",
     botoes: [BOTOES.comecar.titulo, BOTOES.humano.titulo],
     exemplo: ["Carla", "Bistrô da Praia", "montar o cardápio e cadastrar as mesas"],
   },
   concluida: {
     nome: "tipe_implantacao_concluida",
     corpo:
-      "Oi, {{1}}! O {{2}} está com tudo pronto na Tipe. A partir de agora os clientes já podem pagar pelo QR Code da mesa. Qualquer dúvida, é só responder esta mensagem.",
+      "Olá, {{1}}. A configuração da conta do {{2}} na Tipe foi concluída e os pagamentos pelo QR Code das mesas já estão disponíveis. Em caso de dúvida, responda esta mensagem.",
     botoes: [] as string[],
     exemplo: ["Carla", "Bistrô da Praia"],
   },
 } as const;
 
+/** Login não vai no modelo (a Meta recusou): sai em texto quando a pessoa toca um botão. */
 export const parametrosBoasVindas = (c: Contexto) => [
   primeiro(c.nome) || "tudo bem",
   c.restaurante,
-  c.email ?? "da sua conta",
 ];
 export const parametrosLembrete = (c: Contexto, p: PassoImplantacao[]) => [
   primeiro(c.nome) || "tudo bem",
