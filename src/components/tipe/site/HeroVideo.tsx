@@ -14,6 +14,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Pause, Play } from "lucide-react";
 import { Palavras } from "@/components/tipe/landing/motion";
+import { Sublinhado } from "@/components/tipe/Rabisco";
 import { BotaoPrincipal, BotaoSecundario } from "./Site";
 import { tocarMudo } from "./videoAuto";
 
@@ -155,10 +156,14 @@ export function HeroVideo() {
           <Palavras imediato delay={200}>
             Pague.
           </Palavras>{" "}
-          <span className="whitespace-nowrap">
+          <span className="relative inline-block whitespace-nowrap">
             <Palavras imediato delay={340}>
               Sem esperar.
             </Palavras>
+            <Sublinhado
+              atraso={900}
+              className="absolute inset-x-0 -bottom-[0.06em] h-[0.16em] text-[#0FC9BD]"
+            />
           </span>
         </h1>
         <p

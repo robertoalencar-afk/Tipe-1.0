@@ -3038,6 +3038,14 @@
     animation: rabisco-grifa 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
+/* Grifo esperando: título palavra a palavra ainda fora da tela, ou o próprio grifo fora dela. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-palavras]:not([data-in]) .rabisco-grifo path,
+  .rabisco-grifo[data-espera] path {
+    animation: none;
+    stroke-dashoffset: 1.05;
+  }
+}
 @keyframes rabisco-traca {
   0% {
     stroke-dashoffset: 1.05;

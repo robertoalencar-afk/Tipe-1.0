@@ -143,3 +143,10 @@ Regra do Roberto: toda tela de celular em imagem, simulador, vídeo ou post most
 - Vídeos: `docs/landing-v5/video-produto/produto-fluxo.html` tem a barra (`#sb`); o hero recebe a barra nas telas compostas pelo script `/mnt/project-files/tipe-hero/scripts/v6/barra_status.py` (rodar de novo a cada nova versão do hero).
 - Instagram: o `motion.html` da skin coloca a barra por padrão (`"sb":0` desliga), ver `skins/COMO-USAR.md`.
 - Fotos: telas compostas em foto ganham a barra pelo mesmo `aplicar()` do script do hero. A câmera do iPhone (leitura de QR) não tem barra, como no aparelho.
+
+## Rabisco
+
+Traço de caneta que se desenha (movimento inspirado no app Claude Duet; cores e fontes continuam as da Tipe). Componentes em `src/components/tipe/Rabisco.tsx`, animações `.rabisco-*` em `src/styles.css`, parados com movimento reduzido.
+
+- `Sublinhado`: grifo turquesa sob o título. Já está nos títulos de `AreaShell`, `painel/Shell` (Central e Gestão) e `PageHeader` do CRM. No site, use a prop `grifo` do `Titulo` (um trecho curto, um por seção) ou `Sublinhado quandoVisivel` fora de títulos animados.
+- `Rabisco`: laço que se desenha e se apaga em loop, para espera curta (Lebre pensando).

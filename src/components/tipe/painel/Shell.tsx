@@ -1,4 +1,5 @@
 import { HareOutline } from "../HareOutline";
+import { Sublinhado } from "@/components/tipe/Rabisco";
 /**
  * Moldura dos sistemas internos da Tipe (Central Tipe e Tipe Gestão).
  *
@@ -605,7 +606,10 @@ export function Shell({
       <div className="min-w-0">
         {titulo && (
           <h1 className="font-display text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] font-medium leading-[1.08] tracking-[-0.03em]">
-            {titulo}
+            <span className="relative inline-block pb-[0.14em]">
+              {titulo}
+              <Sublinhado className="absolute inset-x-0 -bottom-[0.06em]" />
+            </span>
           </h1>
         )}
         {descricao && <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{descricao}</p>}
@@ -915,7 +919,10 @@ export function Shell({
               <div className="min-w-0">
                 {titulo && (
                   <h1 className="font-display text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] font-medium leading-[1.08] tracking-[-0.03em]">
-                    {titulo}
+                    <span className="relative inline-block pb-[0.14em]">
+                      {titulo}
+                      <Sublinhado className="absolute inset-x-0 -bottom-[0.06em]" />
+                    </span>
                   </h1>
                 )}
                 {descricao && (

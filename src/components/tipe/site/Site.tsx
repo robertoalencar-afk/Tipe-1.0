@@ -7,6 +7,7 @@ import { LandingFooter, LandingHeader } from "@/components/tipe/landing/LandingC
 import { Palavras } from "@/components/tipe/landing/motion";
 import { cn } from "@/lib/utils";
 import { Fios, SetaFios } from "./Bigode";
+import { Sublinhado } from "@/components/tipe/Rabisco";
 
 /** Liga o fundo da página ao tema da seção que cruza o meio da tela. */
 function useTemaPorSecao(raiz: React.RefObject<HTMLDivElement | null>) {
@@ -94,6 +95,55 @@ export function Secao({
   );
 }
 
+/**
+ * Título palavra por palavra; com `grifo`, esse trecho ganha o risco à mão logo depois
+ * que a última palavra dele aparece.
+ */
+function TituloPalavras({
+  as,
+  grifo,
+  className,
+  children,
+}: {
+  as: "h1" | "h2";
+  grifo?: string | undefined;
+  className: string;
+  children: string;
+}) {
+  const i = grifo ? children.indexOf(grifo) : -1;
+  if (!grifo || i < 0)
+    return (
+      <Palavras as={as} passo={90} className={className}>
+        {children}
+      </Palavras>
+    );
+  const Tag = as;
+  const antes = children.slice(0, i);
+  const depois = children.slice(i + grifo.length);
+  const n = (t: string) => t.split(/\s+/).filter(Boolean).length;
+  const fimGrifo = (n(antes) + n(grifo)) * 90;
+  return (
+    <Tag className={className}>
+      {antes && <Palavras passo={90}>{antes}</Palavras>}
+      <span className="relative inline-block">
+        <Palavras passo={90} delay={n(antes) * 90}>
+          {grifo}
+        </Palavras>
+        <Sublinhado
+          quandoVisivel
+          atraso={fimGrifo + 250}
+          className="absolute inset-x-0 -bottom-[0.1em]"
+        />
+      </span>
+      {depois && (
+        <Palavras passo={90} delay={fimGrifo}>
+          {depois}
+        </Palavras>
+      )}
+    </Tag>
+  );
+}
+
 /** Rótulo + título grande palavra por palavra + texto de apoio. */
 export function Titulo({
   rotulo,
@@ -102,9 +152,12 @@ export function Titulo({
   centro = false,
   className,
   as = "h2",
+  grifo,
 }: {
   rotulo?: string;
   titulo: string;
+  /** Trecho do título grifado à mão (Rabisco) quando ele entra na tela. */
+  grifo?: string;
   texto?: string;
   centro?: boolean;
   className?: string;
@@ -117,9 +170,9 @@ export function Titulo({
           {rotulo}
         </p>
       )}
-      <Palavras
+      <TituloPalavras
         as={as}
-        passo={90}
+        grifo={grifo}
         className={cn(
           "mt-3 block font-display font-normal tracking-[-0.045em] text-balance",
           as === "h1"
@@ -130,7 +183,7 @@ export function Titulo({
         )}
       >
         {titulo}
-      </Palavras>
+      </TituloPalavras>
       {texto && (
         <p
           className={cn(

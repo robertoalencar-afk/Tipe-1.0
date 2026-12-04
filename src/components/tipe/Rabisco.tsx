@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -9,6 +10,8 @@ import { cn } from "@/lib/utils";
  * - `Rabisco` (pensando): um laço contínuo que se desenha, respira e se apaga no
  *   sentido da caneta, em volta. Para espera curta (Lebre pensando, envio).
  * - `Sublinhado`: risco à mão que corre por baixo de um título na entrada da tela.
+ *   Dentro de um título animado palavra a palavra (`[data-palavras]`) ele espera o
+ *   título entrar; com `quandoVisivel` espera o próprio grifo aparecer na tela.
  */
 
 /** Laço de caneta: três voltas soltas que terminam num rabicho. */
@@ -41,13 +44,36 @@ export function Rabisco({ className = "size-6" }: { className?: string }) {
 export function Sublinhado({
   className,
   atraso = 250,
+  quandoVisivel = false,
 }: {
   className?: string;
   /** Espera (ms) antes de grifar, para o título aparecer primeiro. */
   atraso?: number;
+  /** Só grifa quando entra na tela (títulos abaixo da primeira dobra). */
+  quandoVisivel?: boolean;
 }) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [visto, setVisto] = useState(!quandoVisivel);
+  useEffect(() => {
+    const el = ref.current;
+    if (!quandoVisivel || !el) return;
+    if (typeof IntersectionObserver === "undefined") return setVisto(true);
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e?.isIntersecting) {
+          setVisto(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [quandoVisivel]);
   return (
     <svg
+      ref={ref}
+      data-espera={visto ? undefined : ""}
       viewBox="0 0 100 14"
       preserveAspectRatio="none"
       fill="none"
