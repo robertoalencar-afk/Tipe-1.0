@@ -13,6 +13,7 @@ import { FluxoPagamento } from "@/components/tipe/site/FluxoPagamento";
 import { ImpactoECalculadora } from "@/components/tipe/site/CalculadoraGiro";
 import { StaffHome } from "@/components/tipe/site/StaffHome";
 import { Fios } from "@/components/tipe/site/Bigode";
+import { Sublinhado } from "@/components/tipe/Rabisco";
 import { SitePage } from "@/components/tipe/site/Site";
 
 const TITLE = "Tipe | Pague. Sem esperar. | Pagamento na mesa por QR Code";
@@ -137,7 +138,16 @@ function Duvidas() {
           <Eyebrow>Dúvidas</Eyebrow>
           <LineReveal
             className="mt-4 font-display text-headline font-normal tracking-display"
-            lines={["Perguntou,", "respondemos."]}
+            lines={[
+              "Perguntou,",
+              <span key="r" className="relative inline-block">
+                respondemos.
+                <Sublinhado
+                  atraso={600}
+                  className="absolute inset-x-0 -bottom-[0.08em] h-[0.22em]"
+                />
+              </span>,
+            ]}
           />
           <a
             href="/solicitar-demonstracao"

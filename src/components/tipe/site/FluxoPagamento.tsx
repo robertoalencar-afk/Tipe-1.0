@@ -382,6 +382,7 @@ export function FluxoPagamento() {
         <Titulo
           rotulo="Como funciona"
           titulo="Da leitura do QR Code à conta paga."
+          grifo="conta paga"
           texto="Cada toque do cliente na mesa e, ao mesmo tempo, o que acontece do lado do restaurante."
         />
       </div>

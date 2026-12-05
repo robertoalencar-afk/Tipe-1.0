@@ -3015,3 +3015,63 @@
   translate: 0 calc(-1 * var(--barra-fixa, 0px));
   transition-property: translate, transform;
 }
+
+/* ------------------------------------------------------------------
+ * Rabisco (src/components/tipe/Rabisco.tsx): traço de caneta que se desenha,
+ * movimento inspirado no app Claude Duet, com as cores da Tipe.
+ * ------------------------------------------------------------------ */
+.rabisco-pensando path,
+.rabisco-grifo path {
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Traço 1 e vão 1,1: nas pontas da animação nem a ponta redonda aparece.
+     Desenha, segura, apaga no sentido da caneta; o laço gira e respira de leve. */
+  .rabisco-pensando {
+    animation: rabisco-respira 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+  .rabisco-pensando path {
+    animation: rabisco-traca 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  .rabisco-grifo path {
+    animation: rabisco-grifa 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+/* Grifo esperando: título palavra a palavra ainda fora da tela, ou o próprio grifo fora dela. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-palavras]:not([data-in]) .rabisco-grifo path,
+  .rabisco-grifo[data-espera] path {
+    animation: none;
+    stroke-dashoffset: 1.05;
+  }
+}
+@keyframes rabisco-traca {
+  0% {
+    stroke-dashoffset: 1.05;
+  }
+  48%,
+  62% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1.05;
+  }
+}
+@keyframes rabisco-respira {
+  0%,
+  100% {
+    transform: rotate(-6deg) scale(0.96);
+  }
+  50% {
+    transform: rotate(5deg) scale(1.04);
+  }
+}
+@keyframes rabisco-grifa {
+  from {
+    stroke-dashoffset: 1.05;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

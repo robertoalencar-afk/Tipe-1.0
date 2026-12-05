@@ -4,6 +4,7 @@
  * integrações no escuro e planos.
  */
 import { CAMINHO_PRODUTO } from "@/components/tipe/site/produtos";
+import { Sublinhado } from "@/components/tipe/Rabisco";
 import { useRef, type CSSProperties, type ReactNode } from "react";
 import { seloDoProduto, useEstadosLancamento } from "./useLancamento";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
@@ -49,6 +50,10 @@ export function TopoHome() {
             <Palavras imediato delay={390}>
               Sem esperar.
             </Palavras>
+            <Sublinhado
+              atraso={950}
+              className="absolute inset-x-[0.02em] -bottom-[0.04em] h-[0.16em]"
+            />
             <Focinho className="absolute -right-[0.92em] top-[0.26em] h-[0.36em] w-[0.9em] sm:-right-[1.05em] sm:top-[0.22em] sm:h-[0.44em] sm:w-[1.1em]" />
           </span>
         </h1>
@@ -120,6 +125,7 @@ export function ProdutosHome() {
           <Titulo
             rotulo="Produtos"
             titulo="Feita para o jeito que o seu restaurante já funciona."
+            grifo="já funciona"
           />
         }
         produtos={PRODUTOS}
@@ -199,6 +205,7 @@ export function PessoasHome() {
         <Titulo
           rotulo="Para quem é"
           titulo="Uma mesa. Três pessoas."
+          grifo="Três pessoas"
           texto="Quem paga, quem atende e quem cuida do caixa ganham tempo no mesmo momento."
         />
       </div>
@@ -267,6 +274,7 @@ export function AbasHome() {
         <Titulo
           rotulo="Tudo numa plataforma"
           titulo="Você cuida do salão. A Tipe cuida do resto."
+          grifo="do resto"
           className="mb-10 lg:mb-14"
         />
         <AbasDemo itens={itens} />
@@ -285,6 +293,7 @@ export function IntegracoesHome() {
           centro
           rotulo="Integrações"
           titulo="Tudo conectado, pronto para integrar."
+          grifo="Tudo conectado"
           texto="Pagamentos, salão, cozinha, caixa, PDV, NFC-e, delivery e ERP falam com a Tipe. A equipe ativa cada integração com os dados do seu restaurante."
         />
       </div>
@@ -312,6 +321,7 @@ export function PlanosHome() {
           <Titulo
             rotulo="Planos"
             titulo="Um plano para cada tamanho de restaurante."
+            grifo="cada tamanho"
             texto="Você paga pelo número de mesas, sem tarifa da Tipe por transação. Order, Equipe e Cozinha vêm em todos os planos."
           />
           <a

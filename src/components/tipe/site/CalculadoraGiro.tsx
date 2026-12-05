@@ -325,6 +325,7 @@ export function CalculadoraGiro() {
         <Titulo
           rotulo="Calculadora de giro"
           titulo="Quanto vale cada minuto no seu salão?"
+          grifo="cada minuto"
           texto="Veja quanto tempo seu restaurante poderia recuperar com pagamentos mais rápidos. É uma estimativa com os seus números, não uma garantia."
         />
 

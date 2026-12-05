@@ -13,6 +13,7 @@ export function StaffHome() {
           <Titulo
             rotulo="Tipe Equipe"
             titulo="A equipe sabe de tudo, na hora."
+            grifo="na hora"
             texto="O garçom vê no celular qual mesa já pagou, recebe a gorjeta extra com o nome dele e saca o saldo por Pix a cada quinzena."
           />
           <BotaoSecundario href="/equipe" className="mt-8">
