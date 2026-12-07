@@ -28,7 +28,8 @@ jobs:
         if: ${{ inputs.worker }}
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-        run: curl -sS -X POST -H "Authorization: Bearer $CRON_SECRET" "https://tipe.digital/api/public/instagram/publicar?teste=1"; echo
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer $CRON_SECRET" "https://tipe.digital/api/public/instagram/publicar?teste=1"; echo
       - name: Publicar
         if: ${{ !inputs.worker }}
         env:
