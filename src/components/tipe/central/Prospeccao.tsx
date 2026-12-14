@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import {
-  Copy,
   ExternalLink,
   Instagram,
   MapPin,
@@ -37,6 +36,8 @@ import {
   descartarProspect,
   getProspeccao,
   getProspect,
+  enviarWhatsappTipe,
+  getEnvioWhatsapp,
   reabrirProspect,
   registrarToque,
 } from "@/lib/tipe/prospeccao.functions";
@@ -50,8 +51,8 @@ import {
   mensagemGuia,
   faixa,
   filaDoDia,
+  ehCelular,
   foneLegivel,
-  linkWhatsapp,
   mensagem,
   poloDe,
   type Resultado,
@@ -383,6 +384,10 @@ function FichaProspect({
   const descartar = useServerFn(descartarProspect);
   const reabrir = useServerFn(reabrirProspect);
   const converter = useServerFn(converterProspect);
+  const enviarTipe = useServerFn(enviarWhatsappTipe);
+  const fetchEnvio = useServerFn(getEnvioWhatsapp);
+  const envio = useQuery({ queryKey: ["central-prospeccao-envio"], queryFn: () => fetchEnvio() });
+  const [confirmar, setConfirmar] = useState(false);
   const [nota, setNota] = useState("");
   const [texto, setTexto] = useState<string | null>(null);
   const [conv, setConv] = useState<{
@@ -410,6 +415,24 @@ function FichaProspect({
       inv();
     },
     onError: erro,
+  });
+  const mEnviar = useMutation({
+    mutationFn: (texto: string) => enviarTipe({ data: { id, texto } }),
+    onSuccess: (r) => {
+      setConfirmar(false);
+      setTexto(null);
+      toast.success(
+        r.next_touch_at
+          ? `Enviado pelo WhatsApp da Tipe. Próximo toque em ${dataBR(r.next_touch_at)}`
+          : "Enviado pelo WhatsApp da Tipe",
+      );
+      inv();
+      qc.invalidateQueries({ queryKey: ["central-prospeccao-envio"] });
+    },
+    onError: (e: Error) => {
+      setConfirmar(false);
+      erro(e);
+    },
   });
   const mDesc = useMutation({
     mutationFn: (v: { motivo: string; naoContatar: boolean }) => descartar({ data: { id, ...v } }),
@@ -455,6 +478,11 @@ function FichaProspect({
     : 1;
   const canal = p ? canalDoPasso(passo, p) : "whatsapp";
   const plano = CADENCIA.find((c) => c.passo === passo)!;
+  const celular = p ? [p.whatsapp, p.phone].find((f: string | null) => ehCelular(f)) : undefined;
+  const podeModelo = !!envio.data?.modelosAprovados;
+  // Primeiro contato vai como modelo aprovado pela Meta: texto fixo. Depois que o restaurante
+  // responde (janela de 24 h), a mensagem é livre e revisada aqui.
+  const textoFixo = p?.status !== "respondeu" && canal === "whatsapp";
   const rascunho =
     texto ??
     (p
@@ -577,24 +605,40 @@ function FichaProspect({
                 </h3>
                 <p className="text-xs text-muted-foreground">{plano.objetivo}</p>
               </div>
-              <Campo label="Mensagem (revise antes de enviar)">
+              <Campo
+                label={
+                  textoFixo
+                    ? "Mensagem (modelo aprovado pela Meta, texto fixo)"
+                    : "Mensagem (revise antes de enviar)"
+                }
+              >
                 <textarea
                   className={`${inputCls} min-h-32 py-2 text-sm`}
                   value={rascunho}
+                  readOnly={textoFixo}
                   onChange={(e) => setTexto(e.target.value)}
                   maxLength={1200}
                 />
               </Campo>
               <div className="flex flex-wrap gap-2">
-                {(p.whatsapp || (canal === "whatsapp" && p.phone)) && (
-                  <Button asChild size="sm" variant="ink">
-                    <a
-                      href={linkWhatsapp(p.whatsapp ?? p.phone, rascunho)}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <MessageCircle className="size-4" /> Abrir no WhatsApp
-                    </a>
+                {celular && (canal === "whatsapp" || p.status === "respondeu") && (
+                  <Button
+                    size="sm"
+                    variant={confirmar ? "default" : "ink"}
+                    disabled={mEnviar.isPending || (!podeModelo && p.status !== "respondeu")}
+                    onClick={() => (confirmar ? mEnviar.mutate(rascunho) : setConfirmar(true))}
+                  >
+                    <MessageCircle className="size-4" />
+                    {mEnviar.isPending
+                      ? "Enviando…"
+                      : confirmar
+                        ? `Confirmar envio para ${foneLegivel(celular)}`
+                        : "Enviar pelo WhatsApp da Tipe"}
+                  </Button>
+                )}
+                {confirmar && !mEnviar.isPending && (
+                  <Button size="sm" variant="ghost" onClick={() => setConfirmar(false)}>
+                    Cancelar
                   </Button>
                 )}
                 {p.phone && (
@@ -604,18 +648,19 @@ function FichaProspect({
                     </a>
                   </Button>
                 )}
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => {
-                    void navigator.clipboard
-                      ?.writeText(rascunho)
-                      .then(() => toast.success("Mensagem copiada"));
-                  }}
-                >
-                  <Copy className="size-4" /> Copiar
-                </Button>
               </div>
+              {celular && (canal === "whatsapp" || p.status === "respondeu") && (
+                <p className="text-xs text-muted-foreground">
+                  Sai do número comercial da Tipe, (85) 3179-0290, e a conversa aparece em Central ›
+                  WhatsApp.
+                  {envio.data && ` Hoje: ${envio.data.enviadosHoje} de ${envio.data.limite}.`}
+                  {envio.data && !envio.data.modelosAprovados && p.status !== "respondeu" && (
+                    <span className="mt-1 block font-medium text-warning">
+                      Primeiro contato liberado quando a Meta aprovar os modelos de prospecção.
+                    </span>
+                  )}
+                </p>
+              )}
               <Campo label="Nota do toque (opcional)">
                 <input
                   className={`${inputCls} h-9`}

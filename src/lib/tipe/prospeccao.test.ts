@@ -10,7 +10,7 @@ import {
   filaDoDia,
   foneBR,
   foneLegivel,
-  linkWhatsapp,
+  modeloDoPasso,
   mensagem,
   emailsDoHtml,
   poloDe,
@@ -214,11 +214,14 @@ describe("cadência", () => {
   it("mensagens escritas trazem a saída (LGPD)", () => {
     for (const passo of [1, 2, 4])
       expect(mensagem(passo, { name: "Bar X", category: "bar", neighborhood: null })).toContain(
-        "responder SAIR",
+        "responda SAIR",
       );
-    expect(linkWhatsapp("5585998765432", "olá & tudo")).toBe(
-      "https://wa.me/5585998765432?text=ol%C3%A1%20%26%20tudo",
-    );
+    expect(
+      mensagem(1, { name: "Bar X", category: "bar", neighborhood: null }, "Roberto Alencar"),
+    ).toContain("pessoal do Bar X! Sou o Roberto, da Tipe");
+    expect(ehCelular("5585998765432")).toBe(true);
+    expect(ehCelular("558532611234")).toBe(false);
+    expect(modeloDoPasso(3)).toBeUndefined();
   });
   it("fila do dia: respondeu, depois vencidos, depois melhores novos até o limite", () => {
     const l = [
