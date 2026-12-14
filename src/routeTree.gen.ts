@@ -39,6 +39,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RestauranteFundadorRouteImport } from './routes/restaurante-fundador'
 import { Route as SimuladorRouteImport } from './routes/simulador'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as SolicitarDemonstracaoRouteImport } from './routes/solicitar-demonstracao'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as TermosParceirosRouteImport } from './routes/termos-parceiros'
@@ -265,6 +266,11 @@ const SimuladorRoute = SimuladorRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolicitarDemonstracaoRoute = SolicitarDemonstracaoRouteImport.update({
@@ -697,6 +703,7 @@ export interface FileRoutesByFullPath {
   '/restaurante-fundador': typeof RestauranteFundadorRoute
   '/simulador': typeof SimuladorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
   '/solicitar-demonstracao': typeof SolicitarDemonstracaoRoute
   '/termos': typeof TermosRoute
   '/termos-parceiros': typeof TermosParceirosRoute
@@ -805,6 +812,7 @@ export interface FileRoutesByTo {
   '/restaurante-fundador': typeof RestauranteFundadorRoute
   '/simulador': typeof SimuladorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
   '/solicitar-demonstracao': typeof SolicitarDemonstracaoRoute
   '/termos': typeof TermosRoute
   '/termos-parceiros': typeof TermosParceirosRoute
@@ -916,6 +924,7 @@ export interface FileRoutesById {
   '/restaurante-fundador': typeof RestauranteFundadorRoute
   '/simulador': typeof SimuladorRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sobre': typeof SobreRoute
   '/solicitar-demonstracao': typeof SolicitarDemonstracaoRoute
   '/termos': typeof TermosRoute
   '/termos-parceiros': typeof TermosParceirosRoute
@@ -1027,6 +1036,7 @@ export interface FileRouteTypes {
     | '/restaurante-fundador'
     | '/simulador'
     | '/sitemap.xml'
+    | '/sobre'
     | '/solicitar-demonstracao'
     | '/termos'
     | '/termos-parceiros'
@@ -1135,6 +1145,7 @@ export interface FileRouteTypes {
     | '/restaurante-fundador'
     | '/simulador'
     | '/sitemap.xml'
+    | '/sobre'
     | '/solicitar-demonstracao'
     | '/termos'
     | '/termos-parceiros'
@@ -1245,6 +1256,7 @@ export interface FileRouteTypes {
     | '/restaurante-fundador'
     | '/simulador'
     | '/sitemap.xml'
+    | '/sobre'
     | '/solicitar-demonstracao'
     | '/termos'
     | '/termos-parceiros'
@@ -1356,6 +1368,7 @@ export interface RootRouteChildren {
   RestauranteFundadorRoute: typeof RestauranteFundadorRoute
   SimuladorRoute: typeof SimuladorRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SobreRoute: typeof SobreRoute
   SolicitarDemonstracaoRoute: typeof SolicitarDemonstracaoRoute
   TermosRoute: typeof TermosRoute
   TermosParceirosRoute: typeof TermosParceirosRoute
@@ -1614,6 +1627,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solicitar-demonstracao': {
@@ -2277,6 +2297,7 @@ const rootRouteChildren: RootRouteChildren = {
   RestauranteFundadorRoute: RestauranteFundadorRoute,
   SimuladorRoute: SimuladorRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SobreRoute: SobreRoute,
   SolicitarDemonstracaoRoute: SolicitarDemonstracaoRoute,
   TermosRoute: TermosRoute,
   TermosParceirosRoute: TermosParceirosRoute,
