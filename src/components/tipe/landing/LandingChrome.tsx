@@ -545,6 +545,11 @@ export function LandingFooter() {
               <p className={grupo}>Empresa</p>
               <ul className="mt-4 space-y-0.5">
                 <li>
+                  <a href="/sobre" className={a}>
+                    Quem somos
+                  </a>
+                </li>
+                <li>
                   <a href="/integracoes" className={a}>
                     Integrações
                   </a>
