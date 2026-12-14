@@ -14,8 +14,15 @@ existente (o gatilho `crm_on_lead_created` cria oportunidade + tarefa).
 3. **Cadência leve** (aprovada em 01/12/2026, conteúdo útil antes da venda): D0 WhatsApp oferecendo o guia
    gratuito `/guia/girar-mesas`, D4 WhatsApp com o simulador, D7 Instagram (seguir e curtir, sem DM), D10
    WhatsApp de encerramento. Quem responde recebe pronto o link do guia. Sem telefone, o canal cai para
-   Instagram, e-mail ou visita. WhatsApp frio nunca sai automático (regra da Meta): a tela abre o WhatsApp
-   com o rascunho, a pessoa envia e registra o resultado.
+   Instagram, e-mail ou visita. **WhatsApp sai só pelo número comercial da Tipe, (85) 3179-0290, pela Cloud
+   API** (regra do Roberto, 14/12/2026): nunca por wa.me nem por WhatsApp pessoal. Botão "Enviar pelo WhatsApp
+   da Tipe" na ficha, com confirmação: primeiro contato = modelo aprovado pela Meta (`tipe_prospeccao_guia`,
+   `tipe_prospeccao_simulador`, `tipe_prospeccao_encerramento`, Marketing, pt_BR, textos em
+   `MODELOS_PROSPECCAO` de `src/lib/tipe/prospeccao.ts`); depois que o restaurante responde, texto livre
+   dentro da janela de 24 h. Bloqueia opt-out (`crm_optout` e conversa), limite diário
+   `PROSPECCAO_WHATSAPP_LIMITE_DIA` (padrão 20), registra o toque e a conversa aparece em Central › WhatsApp,
+   onde a Lebre responde. Liberar modelos: variável `WHATSAPP_PROSPECCAO_MODELOS=aprovados` no ambiente
+   producao + Publicar. Exige forma de pagamento na conta de mensagens da Meta.
 4. **E-mail automático**: nos dias úteis às 9h10 (Fortaleza) o `tipe-cron` chama
    `/api/public/prospeccao/email-diario`, que manda o lote do dia (D0/D3/D8, até `PROSPECCAO_EMAIL_LIMITE_DIA`,
    padrão 30). Quem responde o e-mail sai da sequência e vai para o topo da fila; "SAIR" vira opt-out.

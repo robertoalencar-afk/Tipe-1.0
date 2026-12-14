@@ -87,7 +87,8 @@ export function foneBR(v: unknown, dddPadrao = "85"): string | null {
 }
 
 /** Celular (pode ter WhatsApp): 55 + DDD + 9 dígitos começando em 9. */
-export const ehCelular = (e164: string | null) => !!e164 && e164.length === 13 && e164[4] === "9";
+export const ehCelular = (e164: string | null | undefined): e164 is string =>
+  !!e164 && e164.length === 13 && e164[4] === "9";
 
 export function foneLegivel(e164: string | null) {
   if (!e164) return "";
@@ -346,7 +347,7 @@ export const CADENCIA: { passo: number; dia: number; canal: Canal; objetivo: str
     passo: 1,
     dia: 0,
     canal: "whatsapp",
-    objetivo: "Oferecer o guia gratuito \"5 jeitos de girar mais mesas\" e pedir licença para enviar",
+    objetivo: 'Oferecer o guia gratuito "5 jeitos de girar mais mesas" e pedir licença para enviar',
   },
   {
     passo: 2,
@@ -424,37 +425,62 @@ export function aposToque(
 }
 
 const primeiroNome = (s: string) => s.split(/\s+/)[0] ?? s;
-const SAIDA = "Se preferir não receber mensagens da Tipe, é só responder SAIR.";
 
 export const GUIA_URL = "tipe.digital/guia/girar-mesas";
 
-/** Rascunho do toque. A pessoa revisa e envia; nada sai automaticamente. */
+/**
+ * Modelos de prospecção para aprovar na Meta (WhatsApp Manager › Modelos de mensagem, Marketing,
+ * pt_BR). Restaurante que nunca falou com a Tipe só pode receber modelo aprovado, e sempre pelo
+ * número comercial (Cloud API), nunca por um WhatsApp pessoal. {{1}} = restaurante, {{2}} = quem envia.
+ */
+export const MODELOS_PROSPECCAO = [
+  {
+    passo: 1,
+    nome: "tipe_prospeccao_guia",
+    corpo:
+      "Oi, pessoal do {{1}}! Sou o {{2}}, da Tipe, aqui de Fortaleza. Juntei 5 jeitos de girar mais mesas no fim de semana sem contratar ninguém. Posso mandar por aqui?",
+    botoes: ["Pode mandar", "Não quero receber"],
+  },
+  {
+    passo: 2,
+    nome: "tipe_prospeccao_simulador",
+    corpo:
+      "Oi, pessoal do {{1}}! Aqui é o {{2}}, da Tipe. O jeito mais rápido de girar mesa é o cliente pagar sozinho pelo celular, sem esperar a maquininha. Dá para ver como fica em 1 minuto: tipe.digital/simulador",
+    botoes: ["Quero conversar", "Não quero receber"],
+  },
+  {
+    passo: 4,
+    nome: "tipe_prospeccao_encerramento",
+    corpo:
+      "Oi, pessoal do {{1}}! Não vou insistir por aqui. Se agilizar a conta entrar nos planos de vocês, é só chamar neste número. Sucesso aí! {{2}}, da Tipe.",
+    botoes: ["Quero conversar", "Não quero receber"],
+  },
+] as const;
+
+/** Rodapé fixo dos modelos (LGPD): também vai no texto que a Central mostra. */
+export const RODAPE_PROSPECCAO = "Se não quiser mais mensagens da Tipe, responda SAIR.";
+
+export const modeloDoPasso = (passo: number) => MODELOS_PROSPECCAO.find((m) => m.passo === passo);
+
+export const preencherModelo = (corpo: string, params: string[]) =>
+  corpo.replace(/\{\{(\d)\}\}/g, (_, n) => params[Number(n) - 1] ?? "");
+
+/** Rascunho do toque: o mesmo texto do modelo aprovado, para a Central mostrar o que vai sair. */
 export function mensagem(
   passo: number,
   p: Pick<Prospect, "name" | "category" | "neighborhood">,
   remetente = "Roberto",
 ): string {
-  const nome = p.name;
   const quem = primeiroNome(remetente);
-  switch (passo) {
-    case 1:
-      return `Oi, pessoal do ${nome}! Sou o ${quem}, da Tipe, aqui de Fortaleza. Juntei 5 jeitos de girar mais mesas no fim de semana sem contratar ninguém. Posso mandar por aqui? ${SAIDA}`;
-    case 2:
-      return `Como prometido: o mais rápido é deixar o cliente pagar sozinho pela mesa. Veja como fica em 1 minuto: tipe.digital/simulador ${SAIDA}`;
-    case 3:
-      return `Ação no Instagram: siga o perfil do ${nome} e curta um post recente. Não mande DM nesta etapa.`;
-    default:
-      return `Não vou insistir. Se agilizar a conta entrar nos planos, é só chamar. Sucesso aí no ${nome}! ${SAIDA}`;
-  }
+  const m = modeloDoPasso(passo);
+  if (m) return `${preencherModelo(m.corpo, [p.name, quem])}\n\n${RODAPE_PROSPECCAO}`;
+  return `Ação no Instagram: siga o perfil do ${p.name} e curta um post recente. Não mande DM nesta etapa.`;
 }
 
 /** Resposta para quem aceitou receber o guia (fica pronta na ficha de quem respondeu). */
 export function mensagemGuia(p: Pick<Prospect, "name">): string {
   return `Que bom! Aqui está o guia, leitura de 3 minutos: ${GUIA_URL} Se quiser conversar sobre o ${p.name}, é só me chamar por aqui.`;
 }
-
-export const linkWhatsapp = (e164: string, texto: string) =>
-  `https://wa.me/${e164}?text=${encodeURIComponent(texto)}`;
 
 // ---------------- Fila do dia ----------------
 
@@ -498,16 +524,24 @@ export function emailsDoHtml(html: string, site: string): string[] {
   const texto = html.replace(/&#64;|&commat;|\[at\]|\(at\)/gi, "@");
   const achados = new Set<string>();
   for (const m of texto.matchAll(EMAIL_RE)) {
-    const e = m[0].toLowerCase().replace(/^mailto:/, "").replace(/\.+$/, "");
+    const e = m[0]
+      .toLowerCase()
+      .replace(/^mailto:/, "")
+      .replace(/\.+$/, "");
     if (e.length <= 120 && !EMAIL_LIXO.test(e)) achados.add(e);
   }
   let dominio = "";
   try {
-    dominio = new URL(site.startsWith("http") ? site : `https://${site}`).hostname.replace(/^www\./, "");
+    dominio = new URL(site.startsWith("http") ? site : `https://${site}`).hostname.replace(
+      /^www\./,
+      "",
+    );
   } catch {
     /* site inválido: sem preferência de domínio */
   }
   return [...achados].sort(
-    (a, b) => Number(!!dominio && b.endsWith(`@${dominio}`)) - Number(!!dominio && a.endsWith(`@${dominio}`)),
+    (a, b) =>
+      Number(!!dominio && b.endsWith(`@${dominio}`)) -
+      Number(!!dominio && a.endsWith(`@${dominio}`)),
   );
 }

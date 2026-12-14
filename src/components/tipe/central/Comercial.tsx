@@ -236,7 +236,6 @@ function Ficha({ leadId, d, onFechar }: { leadId: string; d: Crm; onFechar: () =
   const f = q.data;
   const l = f?.lead;
   const opp = f?.oportunidades?.[0];
-  const fone = String(l?.phone ?? "").replace(/\D/g, "");
   return (
     <PainelLateral aberto onFechar={onFechar} largo titulo={l?.restaurant_name ?? "Lead"} descricao={l ? `${l.contact_name} · ${ROLE_LABEL[l.contact_role] ?? ""} · entrou em ${dataBR(l.created_at)}` : undefined}>
       {!f ? <Esqueleto linhas={8} /> : (
@@ -255,7 +254,7 @@ function Ficha({ leadId, d, onFechar }: { leadId: string; d: Crm; onFechar: () =
           </dl>
 
           <div className="flex flex-wrap gap-2">
-            {fone && <Button asChild variant="outline" size="sm"><a href={`https://wa.me/${fone.startsWith("55") ? fone : `55${fone}`}`} target="_blank" rel="noreferrer"><MessageCircle className="size-4" /> WhatsApp</a></Button>}
+            {f.whatsapp && <Button asChild variant="outline" size="sm"><a href={`/central?s=whatsapp&id=${f.whatsapp.id}`}><MessageCircle className="size-4" /> Conversa no WhatsApp da Tipe</a></Button>}
             <Button variant="outline" size="sm" onClick={() => mTarefa.mutate(`Retornar contato: ${l.restaurant_name}`)}><Plus className="size-4" /> Tarefa de retorno</Button>
             <label className="flex items-center gap-2 text-sm">
               <Link2 className="size-4 text-muted-foreground" />
