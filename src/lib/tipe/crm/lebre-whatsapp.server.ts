@@ -19,7 +19,8 @@ import {
   type Turno,
 } from "./lebre-whatsapp";
 import { nomeRestaurante, type Cadastro } from "./cadastro-whatsapp";
-import type { WaInterativo } from "./whatsapp";
+import type { WaAnuncio, WaInterativo } from "./whatsapp";
+import type { Roteiro } from "./roteiro-anuncio";
 
 type Db = { from: (t: string) => any };
 export type Conversa = {
@@ -37,6 +38,7 @@ export type Conversa = {
   origem?: string | null;
   cadastro?: Cadastro | null;
   cadastro_token?: string | null;
+  roteiro?: Roteiro | null;
 };
 
 const ultimos8 = (fone: string) => fone.replace(/\D/g, "").slice(-8);
@@ -109,10 +111,13 @@ export function leadPronto(f: Ficha) {
   return Boolean(f.restaurante && (f.nome || f.email || f.demo));
 }
 
-async function criarLeadSePronto(db: Db, conv: Conversa, f: Ficha) {
-  if (conv.lead_id || !leadPronto(f)) return;
+async function criarLeadSePronto(db: Db, conv: Conversa, f: Ficha, forcar = false) {
+  // Anúncio: o lead nasce quando a pessoa termina o diagnóstico, mesmo sem nome do restaurante.
+  if (conv.lead_id || (!leadPronto(f) && !forcar)) return;
   const notas = [
-    "Lead do WhatsApp comercial, qualificado pela Lebre.",
+    conv.origem === "anuncio"
+      ? "Lead do anúncio no WhatsApp, diagnóstico feito pela Lebre."
+      : "Lead do WhatsApp comercial, qualificado pela Lebre.",
     f.dor ? `Dor principal: ${f.dor}` : "",
     f.interesse ? `Interesse: ${f.interesse}` : "",
     f.demo ? `Demonstração pedida para: ${f.demo}` : "",
@@ -122,7 +127,8 @@ async function criarLeadSePronto(db: Db, conv: Conversa, f: Ficha) {
   const { data: lead } = await db
     .from("restaurant_leads")
     .insert({
-      restaurant_name: f.restaurante,
+      restaurant_name:
+        f.restaurante ?? (conv.name ? `Restaurante de ${conv.name}` : "Restaurante (anúncio no WhatsApp)"),
       contact_name: f.nome ?? conv.name ?? "Contato do WhatsApp",
       email: f.email ?? null,
       phone: `+${conv.phone}`,
@@ -197,6 +203,7 @@ export async function atenderComLebre(
   texto: string,
   agora = new Date(),
   interativo?: WaInterativo,
+  anuncio?: WaAnuncio,
 ) {
   if (conv.optout) return;
   // Cliente que já pagou o plano: a Lebre atende como suporte de implantação.
@@ -286,6 +293,41 @@ export async function atenderComLebre(
   let humano = false;
   let motivo: string | undefined;
 
+  // Anúncio clique para o WhatsApp: diagnóstico, vídeo, preço e adesão com respostas prontas.
+  let contextoExtra: string | undefined;
+  if (!pedeHumano(texto)) {
+    const { atenderRoteiroAnuncio } = await import("./roteiro-anuncio.server");
+    const rt = await atenderRoteiroAnuncio(db, conv, texto, agora, interativo, anuncio);
+    if (rt.atendido) {
+      const f = rt.ficha;
+      const passo = conv.roteiro?.passo;
+      await criarLeadSePronto(db, conv, f, passo !== "mesas" && passo !== "espera" && passo !== "dor");
+      await db
+        .from("wa_conversations")
+        .update({
+          roteiro: conv.roteiro,
+          origem: conv.origem ?? "anuncio",
+          ficha: f,
+          temperatura: conv.roteiro?.viuPreco ? "quente" : temperatura(f),
+          etapa: etapa(f, conv.etapa ?? "novo"),
+          lebre_respostas: (conv.lebre_respostas ?? 0) + (rt.enviados ? 1 : 0),
+          ...(conv.primeira_resposta_at || !rt.enviados ? {} : { primeira_resposta_at: agora.toISOString() }),
+          ...(rt.humano
+            ? { precisa_humano: true, motivo_humano: rt.humano, status: "open", lebre_ativa: false }
+            : { unread: 0, status: "waiting" }),
+          last_message_at: agora.toISOString(),
+        })
+        .eq("id", conv.id);
+      if (rt.humano && conv.lead_id)
+        await db.from("crm_tasks").insert({ lead_id: conv.lead_id, title: rt.humano, due_at: agora.toISOString() });
+      return;
+    }
+    if (rt.roteiro) {
+      const { contextoRoteiro } = await import("./roteiro-anuncio");
+      contextoExtra = contextoRoteiro(rt.roteiro);
+    }
+  }
+
   if (pedeHumano(texto)) {
     humano = true;
     motivo = "Pediu para falar com uma pessoa";
@@ -336,6 +378,7 @@ export async function atenderComLebre(
           ficha,
           agora,
           primeira: !conv.primeira_resposta_at,
+          extra: contextoExtra,
         }),
         question: `Conversa até agora:\n${historicoTexto(turnos)}\n\nResponda à última mensagem do cliente.`,
         maxTokens: 700,
@@ -396,6 +439,7 @@ export async function atenderComLebre(
       temperatura: temperatura(ficha),
       etapa: novaEtapa,
       origem: conv.origem ?? null,
+      ...(conv.roteiro ? { roteiro: conv.roteiro } : {}),
       lebre_respostas: (conv.lebre_respostas ?? 0) + (r.ok ? 1 : 0),
       ...(conv.primeira_resposta_at || !r.ok ? {} : { primeira_resposta_at: agora.toISOString() }),
       ...(ficha.nome && !conv.name ? { name: ficha.nome } : {}),

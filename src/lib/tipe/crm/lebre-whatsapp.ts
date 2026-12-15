@@ -316,6 +316,7 @@ export function promptComercial(o: {
   ficha: Ficha;
   agora: Date;
   primeira: boolean;
+  extra?: string | undefined;
 }): string {
   const falta = proximaPergunta(o.ficha);
   const comercial = horarioComercial(o.agora);
@@ -348,7 +349,7 @@ Passe para a equipe (humano = true) quando: pedirem desconto, condição especia
 
 Regras firmes: use apenas os fatos abaixo. Não invente preço, prazo, integração, cliente ou resultado. Não peça CPF, CNPJ, cartão, senha ou dados bancários. Não prometa desconto.
 
-Fatos da Tipe:
+${o.extra ? `Contexto desta conversa:\n${o.extra}\n\n` : ""}Fatos da Tipe:
 ${o.fatos}
 
 Ficha atual do contato (JSON): ${JSON.stringify(o.ficha)}
@@ -388,6 +389,11 @@ export const ENTRADAS = [
     texto: "Olá! Peguei o QR da Tipe e quero agendar uma demonstração.",
   },
   { origem: "indicacao", rotulo: "Indicação", texto: "Olá! Fui indicado e quero conhecer a Tipe." },
+  {
+    origem: "anuncio",
+    rotulo: "Anúncio (Meta)",
+    texto: "Oi! Vi o anúncio da Tipe e quero ver como funciona no meu restaurante.",
+  },
 ] as const;
 
 export function linkEntrada(texto: string, numero: string = NUMERO_COMERCIAL) {
@@ -397,6 +403,7 @@ export function linkEntrada(texto: string, numero: string = NUMERO_COMERCIAL) {
 /** Descobre a origem pela primeira mensagem (os textos dos links acima). */
 export function origemPelaMensagem(texto: string): string | null {
   const t = sem(texto);
+  if (/\banuncio\b/.test(t)) return "anuncio";
   if (t.includes("pelo site")) return "site";
   if (t.includes("instagram")) return "instagram";
   if (t.includes("qr da tipe")) return "qr";

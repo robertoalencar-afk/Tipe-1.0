@@ -20,9 +20,13 @@ export type WaInterativo =
   | { tipo: "botao"; id: string; titulo: string }
   | { tipo: "formulario"; token: string; dados: Record<string, unknown> };
 
+/** Conversa aberta por anúncio "clique para o WhatsApp" (campo referral da Meta). */
+export type WaAnuncio = { id?: string | undefined; titulo?: string | undefined; tipo?: string | undefined };
+
 export type WaInbound = {
   kind: "message";
   interativo?: WaInterativo | undefined;
+  anuncio?: WaAnuncio | undefined;
   from: string;
   name?: string | undefined;
   text: string;
@@ -88,6 +92,7 @@ type MetaValue = {
         type: string;
         text?: { body?: string };
         button?: { text?: string };
+        referral?: { source_type?: string; source_id?: string; headline?: string; source_url?: string };
         interactive?: {
           type?: string;
           button_reply?: { id?: string; title?: string };
@@ -158,9 +163,19 @@ export function parseWebhook(body: Payload): WaEvent[] {
                 : interativo?.tipo === "formulario"
                   ? "[Formulário de cadastro enviado]"
                   : `[${m.type}]`;
+        const ref = m.referral;
+        const anuncio: WaAnuncio | undefined =
+          ref && (ref.source_type === "ad" || ref.source_type === "post")
+            ? {
+                tipo: String(ref.source_type),
+                ...(ref.source_id ? { id: String(ref.source_id).slice(0, 80) } : {}),
+                ...(ref.headline ? { titulo: String(ref.headline).slice(0, 120) } : {}),
+              }
+            : undefined;
         out.push({
           kind: "message",
           ...(interativo ? { interativo } : {}),
+          ...(anuncio ? { anuncio } : {}),
           from: String(m.from),
           name: names.get(String(m.from)) || undefined,
           text,
@@ -208,6 +223,21 @@ export async function sendInteractive(
   fetcher: typeof fetch = fetch,
 ) {
   return graph(cfg, { messaging_product: "whatsapp", to, type: "interactive", interactive }, fetcher);
+}
+
+/** Vídeo por link público (MP4 H.264, até 16 MB). Só dentro da janela de 24 h. */
+export async function sendVideo(
+  cfg: { token: string; phoneNumberId: string },
+  to: string,
+  link: string,
+  caption: string,
+  fetcher: typeof fetch = fetch,
+) {
+  return graph(
+    cfg,
+    { messaging_product: "whatsapp", to, type: "video", video: { link, caption: caption.slice(0, 1024) } },
+    fetcher,
+  );
 }
 
 export async function sendTemplate(
