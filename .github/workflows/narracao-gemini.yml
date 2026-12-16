@@ -1,0 +1,21 @@
+name: Narração com Gemini
+on:
+  push:
+    branches: ['narracao/**']
+    paths: ['gemini.json']
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    environment: producao
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/narracao-gemini.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A gemini-audio; git commit -m "Narração Gemini gerada" && git push

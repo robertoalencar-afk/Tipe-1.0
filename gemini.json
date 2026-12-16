@@ -1,0 +1,21 @@
+{
+ "modelo": "gemini-3.8-flash-tts",
+ "vozes": [
+  "Charon",
+  "Orus",
+  "Puck",
+  "Kore"
+ ],
+ "estilo": "locutor brasileiro de comercial, voz calorosa e humana, conversando com um dono de restaurante, sorrindo, ritmo natural com pausas curtas, sotaque neutro do Brasil",
+ "estilo_texto": "Fale em português do Brasil como um locutor de comercial caloroso e humano, conversando com um dono de restaurante, sorrindo, com ritmo natural e pausas curtas:",
+ "cenas": [
+  "Sábado, nove e quarenta da noite. A mesa doze pediu a conta... e quer dividir. Cada um paga o seu.",
+  "Aí começa a conta de sempre. A maquininha, uma mesa de cada vez. A calculadora... e o total não fecha. E a fila crescendo na porta.",
+  "E se a mesa pagasse sozinha?",
+  "Com a Tipe, o cliente lê o QR da mesa e vê a conta na hora.",
+  "Marca só o que consumiu.",
+  "E paga no Pix, Apple Pay ou Google Pay. Sem baixar aplicativo.",
+  "No caixa, aparece na hora: mesa doze, paga.",
+  "Mesa liberada mais cedo. Tipe. Peça uma demonstração."
+ ]
+}
