@@ -1,24 +1,37 @@
 {
  "vozes": [
-  {"id": "antonio-alegre", "voz": "pt-BR-AntonioNeural", "taxa": "+3%", "tom": "+5Hz"},
-  {"id": "antonio-alegre2", "voz": "pt-BR-AntonioNeural", "taxa": "+5%", "tom": "+9Hz"}
+  {
+   "id": "antonio",
+   "voz": "pt-BR-AntonioNeural",
+   "taxa": "+2%",
+   "tom": "+3Hz"
+  },
+  {
+   "id": "thalita",
+   "voz": "pt-BR-ThalitaMultilingualNeural",
+   "taxa": "+0%",
+   "tom": "+0Hz"
+  },
+  {
+   "id": "francisca",
+   "voz": "pt-BR-FranciscaNeural",
+   "taxa": "+2%",
+   "tom": "+0Hz"
+  }
  ],
  "falas": [
-  "Era uma vez... uma tartaruga que pediu a conta.",
-  "E ficou esperando.",
-  "A maquininha?",
-  "Tava lá na mesa nove!",
-  "Já a lebre...",
-  "escaneou o QR da mesa, e pagou ali mesmo!",
-  "Cada um paga só o que consumiu.",
-  "No Pix, Apple Pay ou Google Pay.",
-  "No fim da noite, a tartaruga ainda conferia papel no caixa.",
-  "E a lebre? Já viu tudo pago, na hora!",
-  "Moral da história:",
-  "quem não espera, ganha!",
-  "Tipe. Pague sem esperar!",
-  "Peça uma demonstração."
- ],
- "musica": ["https://mixkit.co/free-stock-music/tag/happy/", "https://mixkit.co/free-stock-music/tag/bossa-nova/", "https://mixkit.co/free-stock-music/acoustic/", "https://mixkit.co/free-stock-music/tag/cafe/", "https://mixkit.co/free-stock-music/tag/ukulele/"],
- "ambiente": ["restaurant ambience", "cafe ambience", "restaurant crowd"]
+  "Sábado, nove e quarenta da noite. A mesa doze pediu a conta...",
+  "e quer dividir. Cada um paga o seu.",
+  "Aí começa a conta de sempre.",
+  "A maquininha, uma mesa de cada vez.",
+  "A calculadora... e o total não fecha.",
+  "E a fila crescendo na porta.",
+  "E se a mesa pagasse sozinha?",
+  "Com a Tipe, o cliente lê o QR da mesa e vê a conta na hora.",
+  "Marca só o que consumiu.",
+  "E paga no Pix, Apple Pay ou Google Pay. Sem baixar aplicativo.",
+  "No caixa, aparece na hora: mesa doze, paga.",
+  "Mesa liberada mais cedo.",
+  "Tipe. Peça uma demonstração."
+ ]
 }
