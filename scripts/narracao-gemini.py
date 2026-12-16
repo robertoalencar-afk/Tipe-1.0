@@ -8,7 +8,7 @@ def req(url, body=None):
 v = {} if os.path.exists("gemini-audio/vozes-pt-BR.json") else req(B + "/voices?" + urllib.parse.urlencode({"language_code": "pt-BR", "page_size": 100}))
 v and json.dump(v, open("gemini-audio/vozes-pt-BR.json", "w"), ensure_ascii=False, indent=1)
 for voz in c["vozes"]:
-    os.makedirs(f"gemini-audio/{voz}", exist_ok=True)
+    os.makedirs(f"gemini-audio/{c.get('prefixo', '')}{voz}", exist_ok=True)
     for i, txt in enumerate(c["cenas"], 1):
         if c.get("so_cenas") and i not in c["so_cenas"]: continue
         time.sleep(c.get("pausa", 0))
@@ -26,6 +26,6 @@ for voz in c["vozes"]:
             r = r2
         p = r["candidates"][0]["content"]["parts"][0]["inlineData"]
         raw = base64.b64decode(p["data"]); ext = "wav" if raw[:4] == b"RIFF" else "pcm"
-        open(f"gemini-audio/{voz}/{i:02d}.{ext}", "wb").write(raw); log.append({"voz": voz, "cena": i, "mime": p.get("mimeType"), "bytes": len(raw)})
+        open(f"gemini-audio/{c.get('prefixo', '')}{voz}/{i:02d}.{ext}", "wb").write(raw); log.append({"voz": voz, "cena": i, "mime": p.get("mimeType"), "bytes": len(raw)})
 json.dump(log, open(f"gemini-audio/log-{int(time.time())}.json", "w"), ensure_ascii=False, indent=1)
 print(json.dumps(log, ensure_ascii=False)[:3000])
