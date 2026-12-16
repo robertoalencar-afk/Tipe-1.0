@@ -1,9 +1,7 @@
 {
  "modelo": "gemini-3.8-flash-tts",
  "vozes": [
-  "pt-br-commercial-4",
-  "pt-br-commercial-5",
-  "pt-br-commercial-6"
+  "pt-br-commercial-4"
  ],
  "estilo": "locutor brasileiro de comercial, voz calorosa e humana, conversando com um dono de restaurante, sorrindo, ritmo natural com pausas curtas, sotaque neutro do Brasil",
  "estilo_texto": "Fale em português do Brasil como um locutor de comercial caloroso e humano, conversando com um dono de restaurante, sorrindo, com ritmo natural e pausas curtas:",
@@ -17,5 +15,13 @@
   "No caixa, aparece na hora: mesa doze, paga.",
   "Mesa liberada mais cedo. Tipe. Peça uma demonstração."
  ],
- "pausa": 6
+ "pausa": 8,
+ "so_cenas": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ]
 }
