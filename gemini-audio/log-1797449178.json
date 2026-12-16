@@ -1,0 +1,20 @@
+[
+ {
+  "voz": "pt-br-commercial-4",
+  "cena": 1,
+  "mime": "audio/wav",
+  "bytes": 244400
+ },
+ {
+  "voz": "pt-br-commercial-4",
+  "cena": 2,
+  "mime": "audio/wav",
+  "bytes": 431120
+ },
+ {
+  "voz": "pt-br-commercial-4",
+  "cena": 3,
+  "mime": "audio/wav",
+  "bytes": 359600
+ }
+]
