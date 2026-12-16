@@ -1,0 +1,27 @@
+[
+ {
+  "cena": "cena-02",
+  "ok": "data",
+  "modelo": "gemini-omni-1.2-flash"
+ },
+ {
+  "cena": "cena-03",
+  "ok": "data",
+  "modelo": "gemini-omni-1.2-flash"
+ },
+ {
+  "cena": "cena-04",
+  "ok": "data",
+  "modelo": "gemini-omni-1.2-flash"
+ },
+ {
+  "cena": "cena-05",
+  "ok": "data",
+  "modelo": "gemini-omni-1.2-flash"
+ },
+ {
+  "cena": "cena-06",
+  "ok": "data",
+  "modelo": "gemini-omni-1.2-flash"
+ }
+]
