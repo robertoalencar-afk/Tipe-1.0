@@ -1,0 +1,74 @@
+[
+ {
+  "voz": "pt-br-commercial-4",
+  "cena": 1,
+  "mime": "audio/wav",
+  "bytes": 392720
+ },
+ {
+  "voz": "pt-br-commercial-4",
+  "cena": 8,
+  "mime": "audio/wav",
+  "bytes": 204560
+ },
+ {
+  "voz": "pt-br-commercial-5",
+  "cena": 1,
+  "mime": "audio/wav",
+  "bytes": 374960
+ },
+ {
+  "voz": "pt-br-commercial-5",
+  "cena": 8,
+  "mime": "audio/wav",
+  "bytes": 243440
+ },
+ {
+  "voz": "pt-br-commercial-6",
+  "cena": 1,
+  "mime": "audio/wav",
+  "bytes": 395600
+ },
+ {
+  "voz": "pt-br-commercial-6",
+  "cena": 8,
+  "mime": "audio/wav",
+  "bytes": 198800
+ },
+ {
+  "voz": "pt-br-storyteller-4",
+  "cena": 1,
+  "mime": "audio/wav",
+  "bytes": 445520
+ },
+ {
+  "voz": "pt-br-storyteller-4",
+  "cena": 8,
+  "mime": "audio/wav",
+  "bytes": 205040
+ },
+ {
+  "voz": "pt-br-csagent-4",
+  "cena": 1,
+  "mime": "audio/wav",
+  "bytes": 364400
+ },
+ {
+  "voz": "pt-br-csagent-4",
+  "cena": 8,
+  "mime": "audio/wav",
+  "bytes": 185840
+ },
+ {
+  "voz": "pt-br-podcaster-7",
+  "cena": 1,
+  "mime": "audio/wav",
+  "bytes": 316880
+ },
+ {
+  "voz": "pt-br-podcaster-7",
+  "cena": 8,
+  "mime": "audio/wav",
+  "bytes": 208880
+ }
+]
