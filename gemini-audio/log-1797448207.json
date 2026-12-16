@@ -1,0 +1,38 @@
+[
+ {
+  "voz": "pt-br-commercial-4",
+  "cena": 2,
+  "mime": "audio/wav",
+  "bytes": 506960
+ },
+ {
+  "voz": "pt-br-commercial-4",
+  "cena": 3,
+  "mime": "audio/wav",
+  "bytes": 111440
+ },
+ {
+  "voz": "pt-br-commercial-4",
+  "cena": 4,
+  "mime": "audio/wav",
+  "bytes": 195440
+ },
+ {
+  "voz": "pt-br-commercial-4",
+  "cena": 5,
+  "mime": "audio/wav",
+  "bytes": 89360
+ },
+ {
+  "voz": "pt-br-commercial-4",
+  "cena": 6,
+  "mime": "audio/wav",
+  "bytes": 235760
+ },
+ {
+  "voz": "pt-br-commercial-4",
+  "cena": 7,
+  "mime": "audio/wav",
+  "bytes": 167120
+ }
+]
