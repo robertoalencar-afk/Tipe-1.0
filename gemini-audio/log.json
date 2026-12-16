@@ -1,0 +1,242 @@
+[
+ {
+  "voz": "Charon",
+  "cena": 1,
+  "mime": "audio/wav",
+  "bytes": 353360
+ },
+ {
+  "voz": "Charon",
+  "cena": 2,
+  "mime": "audio/wav",
+  "bytes": 435440
+ },
+ {
+  "voz": "Charon",
+  "cena": 3,
+  "mime": "audio/wav",
+  "bytes": 102800
+ },
+ {
+  "voz": "Charon",
+  "cena": 4,
+  "mime": "audio/wav",
+  "bytes": 188720
+ },
+ {
+  "voz": "Charon",
+  "cena": 5,
+  "mime": "audio/wav",
+  "bytes": 83120
+ },
+ {
+  "voz": "Charon",
+  "cena": 6,
+  "mime": "audio/wav",
+  "bytes": 245840
+ },
+ {
+  "voz": "Charon",
+  "cena": 7,
+  "mime": "audio/wav",
+  "bytes": 158480
+ },
+ {
+  "voz": "Charon",
+  "cena": 8,
+  "mime": "audio/wav",
+  "bytes": 175760
+ },
+ {
+  "voz": "Orus",
+  "cena": 1,
+  "mime": "audio/wav",
+  "bytes": 340400
+ },
+ {
+  "voz": "Orus",
+  "cena": 2,
+  "mime": "audio/wav",
+  "bytes": 451280
+ },
+ {
+  "voz": "Orus",
+  "cena": 3,
+  "mime": "audio/wav",
+  "bytes": 104240
+ },
+ {
+  "voz": "Orus",
+  "cena": 4,
+  "mime": "audio/wav",
+  "bytes": 190640
+ },
+ {
+  "voz": "Orus",
+  "cena": 5,
+  "mime": "audio/wav",
+  "bytes": 92240
+ },
+ {
+  "voz": "Orus",
+  "cena": 6,
+  "mime": "audio/wav",
+  "bytes": 230960
+ },
+ {
+  "voz": "Orus",
+  "cena": 7,
+  "mime": "audio/wav",
+  "bytes": 158960
+ },
+ {
+  "voz": "Orus",
+  "cena": 8,
+  "erro1": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  },
+  "erro2": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  }
+ },
+ {
+  "voz": "Puck",
+  "cena": 1,
+  "mime": "audio/wav",
+  "bytes": 890480
+ },
+ {
+  "voz": "Puck",
+  "cena": 2,
+  "erro1": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  },
+  "erro2": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  }
+ },
+ {
+  "voz": "Puck",
+  "cena": 3,
+  "mime": "audio/wav",
+  "bytes": 119120
+ },
+ {
+  "voz": "Puck",
+  "cena": 4,
+  "mime": "audio/wav",
+  "bytes": 709520
+ },
+ {
+  "voz": "Puck",
+  "cena": 5,
+  "erro1": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  },
+  "erro2": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  }
+ },
+ {
+  "voz": "Puck",
+  "cena": 6,
+  "erro1": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  },
+  "erro2": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  }
+ },
+ {
+  "voz": "Puck",
+  "cena": 7,
+  "erro1": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  },
+  "erro2": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  }
+ },
+ {
+  "voz": "Puck",
+  "cena": 8,
+  "mime": "audio/wav",
+  "bytes": 189200
+ },
+ {
+  "voz": "Kore",
+  "cena": 1,
+  "erro1": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  },
+  "erro2": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  }
+ },
+ {
+  "voz": "Kore",
+  "cena": 2,
+  "erro1": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  },
+  "erro2": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  }
+ },
+ {
+  "voz": "Kore",
+  "cena": 3,
+  "erro1": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  },
+  "erro2": {
+   "erro": 429,
+   "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. Prepay accounts can move to a higher tier by adding funds at https://aistudio.google.com/billing. For billing questions, contact Cloud Billing support.\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_requests_per_model, limit: 10, model: gemini-3.8-flash-tts, description: Genera"
+  }
+ },
+ {
+  "voz": "Kore",
+  "cena": 4,
+  "mime": "audio/wav",
+  "bytes": 737360
+ },
+ {
+  "voz": "Kore",
+  "cena": 5,
+  "mime": "audio/wav",
+  "bytes": 85520
+ },
+ {
+  "voz": "Kore",
+  "cena": 6,
+  "mime": "audio/wav",
+  "bytes": 770960
+ },
+ {
+  "voz": "Kore",
+  "cena": 7,
+  "mime": "audio/wav",
+  "bytes": 186800
+ },
+ {
+  "voz": "Kore",
+  "cena": 8,
+  "mime": "audio/wav",
+  "bytes": 185360
+ }
+]
