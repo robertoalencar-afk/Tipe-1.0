@@ -1,0 +1,22 @@
+name: Vídeo com Gemini
+on:
+  push:
+    branches: ['narracao/**']
+    paths: ['video.json']
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: producao
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/video-gemini.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A gemini-video; git commit -m "Vídeo Gemini gerado" && git pull --rebase && git push

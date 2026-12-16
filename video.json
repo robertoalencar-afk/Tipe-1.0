@@ -1,0 +1,13 @@
+{
+ "modelos": [
+  "gemini-omni-1.2-flash",
+  "gemini-omni-1.1-flash"
+ ],
+ "formato": "9:16",
+ "cenas": [
+  {
+   "id": "cena-01",
+   "prompt": "Vertical 9:16 cinematic shot, busy upscale Brazilian restaurant in Fortaleza on a Saturday night, warm low-key light, 35mm film look with soft grain. At a wooden table, a young Brazilian woman (wavy dark hair, early 30s) raises her hand toward the waiter and smiles, her two friends, a man and a woman, laughing beside her with empty plates and caipirinha glasses. Slow handheld push-in. Natural, candid, real people. No text, no logos, no music, only soft ambient restaurant sound."
+  }
+ ]
+}
