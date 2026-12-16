@@ -3,10 +3,7 @@
  "vozes": [
   "pt-br-commercial-4",
   "pt-br-commercial-5",
-  "pt-br-commercial-6",
-  "pt-br-storyteller-4",
-  "pt-br-csagent-4",
-  "pt-br-podcaster-7"
+  "pt-br-commercial-6"
  ],
  "estilo": "locutor brasileiro de comercial, voz calorosa e humana, conversando com um dono de restaurante, sorrindo, ritmo natural com pausas curtas, sotaque neutro do Brasil",
  "estilo_texto": "Fale em português do Brasil como um locutor de comercial caloroso e humano, conversando com um dono de restaurante, sorrindo, com ritmo natural e pausas curtas:",
@@ -19,10 +16,6 @@
   "E paga no Pix, Apple Pay ou Google Pay. Sem baixar aplicativo.",
   "No caixa, aparece na hora: mesa doze, paga.",
   "Mesa liberada mais cedo. Tipe. Peça uma demonstração."
- ],
- "so_cenas": [
-  1,
-  8
  ],
  "pausa": 6
 }
