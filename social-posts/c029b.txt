@@ -1,4 +1,4 @@
-Pix, Apple Pay ou Google Pay. Na mesa.
+Pix, Apple Pay ou Google Pay, direto na mesa.
 
 O cliente escaneia o QR, vê a parte dele e escolhe como pagar. Quem preferir, ainda pode pagar no estabelecimento.
 
