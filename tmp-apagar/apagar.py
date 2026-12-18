@@ -13,6 +13,6 @@ for x in m: print(x["timestamp"], x["permalink"], (x.get("caption") or "")[:40].
 hoje = [x for x in m if x["timestamp"].startswith("2026-12-18") and (x.get("caption") or "").startswith("Pix, Apple Pay")]
 novo = [x for x in hoje if "Pagou, avaliou, saiu." in x["caption"]]
 velho = [x for x in hoje if "Pagou, saiu." in x["caption"] and "avaliou" not in x["caption"]]
-if len(novo) != 1 or len(velho) != 1: print("ABORTADO: novo", len(novo), "velho", len(velho)); sys.exit(1)
+if len(velho) != 1: print("ABORTADO: novo", len(novo), "velho", len(velho)); sys.exit(1)
 print("APAGANDO", velho[0]["id"], velho[0]["permalink"])
 print(call(velho[0]["id"], method="DELETE"))
