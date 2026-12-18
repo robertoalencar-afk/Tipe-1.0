@@ -76,6 +76,7 @@ const ORIGEM: Record<string, string> = {
   qr: "QR impresso",
   indicacao: "Indicação",
   prospeccao: "Prospecção",
+  anuncio: "Anúncio",
 };
 const CAMPOS_FICHA: [string, string][] = [
   ["nome", "Nome"],
