@@ -10,9 +10,4 @@ def call(path, params=None, method="GET"):
 ig = call("1445302748676142", {"fields": "instagram_business_account"})["instagram_business_account"]["id"]
 m = call(f"{ig}/media", {"fields": "id,caption,timestamp,permalink", "limit": "10"})["data"]
 for x in m: print(x["timestamp"], x["permalink"], (x.get("caption") or "")[:40].replace("\n"," "))
-hoje = [x for x in m if x["timestamp"].startswith("2026-12-18") and (x.get("caption") or "").startswith("Pix, Apple Pay")]
-novo = [x for x in hoje if "Pagou, avaliou, saiu." in x["caption"]]
-velho = [x for x in hoje if "Pagou, saiu." in x["caption"] and "avaliou" not in x["caption"]]
-if len(velho) != 1: print("ABORTADO: novo", len(novo), "velho", len(velho)); sys.exit(1)
-print("APAGANDO", velho[0]["id"], velho[0]["permalink"])
-print(call(velho[0]["id"], method="DELETE"))
+print("SO LISTAGEM")
