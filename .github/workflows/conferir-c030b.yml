@@ -1,7 +1,7 @@
-name: Apagar c029 antigo (uso único)
+name: Conferir c030b (listagem)
 on:
   push:
-    branches: [social/apagar-c029]
+    branches: [social/conferir-c030b]
 jobs:
   apagar:
     runs-on: ubuntu-latest
