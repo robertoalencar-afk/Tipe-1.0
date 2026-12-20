@@ -30,6 +30,8 @@ export type WaInbound = {
   from: string;
   name?: string | undefined;
   text: string;
+  /** A Meta avisou que chegou algo, mas não entrega o conteúdo à API (tipo "unsupported"). */
+  semConteudo?: boolean | undefined;
   waMessageId: string;
   at: string;
   phoneNumberId: string;
@@ -118,6 +120,20 @@ type Payload = {
 
 const STATUSES = ["sent", "delivered", "read", "failed"] as const;
 
+/**
+ * Texto mostrado na Central quando a Meta manda o tipo "unsupported" (erro 131051):
+ * o WhatsApp não entrega o conteúdo à API oficial. Acontece com códigos de
+ * verificação enviados por outras empresas (Amazon, bancos), enquetes etc.
+ * O conteúdo não existe em lugar nenhum do nosso lado; só dá para pedir de novo por outro canal.
+ */
+export const AVISO_SEM_CONTEUDO =
+  "[Mensagem que o WhatsApp não libera para a Central. Se for um código de verificação (Amazon, banco etc.), peça o código por SMS, e-mail ou ligação.]";
+
+/** Mensagens antigas gravadas como "[unsupported]" ganham o aviso legível na tela. */
+export function textoLegivel(body: string | null | undefined): string {
+  return body === "[unsupported]" ? AVISO_SEM_CONTEUDO : String(body ?? "");
+}
+
 type MetaInteractive = NonNullable<NonNullable<MetaValue["messages"]>[number]["interactive"]>;
 
 function lerInterativo(i: MetaInteractive | undefined): WaInterativo | undefined {
@@ -162,7 +178,9 @@ export function parseWebhook(body: Payload): WaEvent[] {
                 ? interativo.titulo
                 : interativo?.tipo === "formulario"
                   ? "[Formulário de cadastro enviado]"
-                  : `[${m.type}]`;
+                  : m.type === "unsupported"
+                    ? AVISO_SEM_CONTEUDO
+                    : `[${m.type}]`;
         const ref = m.referral;
         const anuncio: WaAnuncio | undefined =
           ref && (ref.source_type === "ad" || ref.source_type === "post")
@@ -176,6 +194,7 @@ export function parseWebhook(body: Payload): WaEvent[] {
           kind: "message",
           ...(interativo ? { interativo } : {}),
           ...(anuncio ? { anuncio } : {}),
+          ...(m.type === "unsupported" ? { semConteudo: true } : {}),
           from: String(m.from),
           name: names.get(String(m.from)) || undefined,
           text,

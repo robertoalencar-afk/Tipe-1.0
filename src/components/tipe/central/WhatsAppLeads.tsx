@@ -51,6 +51,7 @@ import {
   NUMERO_COMERCIAL,
   linkEntrada,
 } from "@/lib/tipe/crm/lebre-whatsapp";
+import { textoLegivel } from "@/lib/tipe/crm/whatsapp";
 
 
 type Com = Awaited<ReturnType<typeof getComunicacao>>;
@@ -967,7 +968,7 @@ function MensagemItem({ m, out, primeiro, novoDia }: { m: any; out: boolean; pri
             </p>
           )}
           <span className="whitespace-pre-wrap break-words">
-            {m.body || (m.type && m.type !== "text" ? `[${m.type}]` : "")}
+            {textoLegivel(m.body) || (m.type && m.type !== "text" ? `[${m.type}]` : "")}
           </span>
           <span className="float-right ml-3 mt-1.5 flex translate-y-1 items-center gap-1 text-[11px] leading-none text-muted-foreground">
             {hhmm(m.at)}

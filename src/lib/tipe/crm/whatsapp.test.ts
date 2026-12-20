@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseWebhook, sendText, validSignature, verifySubscription } from "./whatsapp";
+import { parseWebhook, sendText, validSignature, verifySubscription, AVISO_SEM_CONTEUDO, textoLegivel } from "./whatsapp";
 
 describe("webhook do WhatsApp", () => {
   it("verifica a assinatura do Meta (hub.challenge)", () => {
@@ -89,5 +89,20 @@ describe("webhook do WhatsApp", () => {
       })) as unknown as typeof fetch;
     const r = await sendText({ token: "t", phoneNumberId: "PN1" }, "5585900000001", "Olá", fake);
     expect(r).toMatchObject({ ok: false, retry: true, error: "Rate limit" });
+  });
+});
+
+describe("mensagem sem conteúdo (unsupported)", () => {
+  it("vira aviso legível e marca semConteudo para a Lebre não responder", () => {
+    const ev = parseWebhook({
+      object: "whatsapp_business_account",
+      entry: [{ changes: [{ field: "messages", value: { metadata: { phone_number_id: "1" }, messages: [{ from: "551142939310", id: "wamid.x", timestamp: "1766256660", type: "unsupported" }] } }] }],
+    });
+    expect(ev).toHaveLength(1);
+    expect(ev[0]).toMatchObject({ kind: "message", semConteudo: true, text: AVISO_SEM_CONTEUDO });
+  });
+  it("mostra o aviso nas mensagens antigas gravadas como [unsupported]", () => {
+    expect(textoLegivel("[unsupported]")).toBe(AVISO_SEM_CONTEUDO);
+    expect(textoLegivel("oi")).toBe("oi");
   });
 });
