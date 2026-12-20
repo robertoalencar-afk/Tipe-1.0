@@ -1,0 +1,38 @@
+name: Registro do WhatsApp
+on:
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: "O que fazer com o número na API da Meta"
+        type: choice
+        options: [status, desligar, pedir_codigo, confirmar_codigo, religar]
+        default: status
+      codigo:
+        description: "Código recebido por ligação (só para confirmar_codigo)"
+        type: string
+        default: ""
+      pin:
+        description: "PIN de 6 dígitos da verificação em duas etapas (só para religar)"
+        type: string
+        default: ""
+concurrency:
+  group: whatsapp-registro
+  cancel-in-progress: false
+jobs:
+  registro:
+    runs-on: ubuntu-latest
+    environment: producao
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mascarar PIN e código no log
+        run: |
+          [ -n "${{ inputs.pin }}" ] && echo "::add-mask::${{ inputs.pin }}" || true
+          [ -n "${{ inputs.codigo }}" ] && echo "::add-mask::${{ inputs.codigo }}" || true
+      - name: Executar
+        env:
+          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          WHATSAPP_PHONE_NUMBER_ID: ${{ secrets.WHATSAPP_PHONE_NUMBER_ID }}
+          ACAO: ${{ inputs.acao }}
+          CODIGO: ${{ inputs.codigo }}
+          PIN: ${{ inputs.pin }}
+        run: python3 scripts/whatsapp-registro.py
