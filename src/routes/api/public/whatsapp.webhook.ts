@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { parseWebhook, validSignature, verifySubscription, type WaAnuncio, type WaEvent, type WaInterativo } from "@/lib/tipe/crm/whatsapp";
 
-type Novo = { conv: any; texto: string; interativo?: WaInterativo | undefined; anuncio?: WaAnuncio | undefined };
+type Novo = { conv: any; texto: string; semConteudo?: boolean | undefined; interativo?: WaInterativo | undefined; anuncio?: WaAnuncio | undefined };
 
 async function persistir(events: WaEvent[]): Promise<{ db: any; novos: Novo[] }> {
   const novos: Novo[] = [];
@@ -35,7 +35,7 @@ async function persistir(events: WaEvent[]): Promise<{ db: any; novos: Novo[] }>
     if (updateError) throw updateError;
     if (conv.lead_id) await db.from("crm_activities").insert({ lead_id: conv.lead_id, kind: "whatsapp", title: "WhatsApp recebido", body: ev.text.slice(0, 2000) });
     conv.unread = (conv.unread ?? 0) + 1;
-    novos.push({ conv, texto: ev.text, interativo: ev.interativo, anuncio: ev.anuncio });
+    novos.push({ conv, texto: ev.text, semConteudo: ev.semConteudo, interativo: ev.interativo, anuncio: ev.anuncio });
   }
   return { db, novos };
 }
@@ -54,6 +54,9 @@ async function atender(db: any, novos: Novo[]) {
   if (!db || !novos.length) return;
   const { atenderComLebre } = await import("@/lib/tipe/crm/lebre-whatsapp.server");
   for (const n of novos) {
+    // Sem conteúdo (ex.: código de verificação de outra empresa): é remetente automático,
+    // a Lebre não responde. Só a equipe vê o aviso na Central.
+    if (n.semConteudo) continue;
     try {
       await atenderComLebre(db, n.conv, n.texto, new Date(), n.interativo, n.anuncio);
     } catch (e) {
