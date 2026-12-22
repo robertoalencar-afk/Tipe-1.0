@@ -1,0 +1,13 @@
+Quantos minutos a sua mesa passa esperando a conta?
+
+Nesta simulação, a mesa fica ocupada por 90 minutos: 70 comendo, 15 esperando a conta e 5 até ser liberada. Pagando pelo QR, a espera cai de 15 para 6 minutos.
+
+Num salão de 20 mesas, com metade das contas pelo QR, são cerca de 200 horas de mesa de volta por mês.
+
+Como chegamos lá: restaurante demonstrativo com 52 contas por serviço, 2 serviços por dia, 26 dias no mês e 9 minutos a menos por conta paga pelo QR (valor do meio de casos públicos de pagamento por QR). Não é resultado de cliente da Tipe, e o seu número vai variar.
+
+Faça a conta do seu salão em tipe.digital, pelo link da bio.
+
+Planos a partir de R$ 79 por mês, para até 10 mesas. Implantação grátis por tempo limitado.
+
+#donoderestaurante #restaurante #bar #gestaoderestaurante #girodemesa #fortaleza
