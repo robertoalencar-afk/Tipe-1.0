@@ -1,6 +1,8 @@
--- Diagnóstico da Lebre no WhatsApp (só leitura, sem telefone, nome nem texto).
+-- Diagnóstico do roteiro do anúncio (só leitura, sem dados pessoais).
 BEGIN READ ONLY;
-SELECT lebre_ativa, limite_por_conversa, updated_at FROM wa_settings;
-SELECT left(md5(id::text),4) AS conv, lebre_ativa, optout, status, etapa, precisa_humano, left(motivo_humano,40) AS motivo, lebre_respostas, (lead_id IS NOT NULL) AS lead, (cadastro IS NOT NULL) AS cad, assigned_to IS NOT NULL AS equipe, last_inbound_at FROM wa_conversations ORDER BY last_message_at DESC;
-SELECT left(md5(conversation_id::text),4) AS conv, direction, autor, status, left(error,120) AS erro, length(body) AS tam, at FROM wa_messages WHERE at >= '2026-12-07' ORDER BY at DESC LIMIT 30;
+SELECT column_name, data_type FROM information_schema.columns WHERE table_name='wa_conversations' AND column_name IN ('roteiro','cadastro','cadastro_token','origem','lebre_ativa');
+SELECT count(*) AS conversas, count(roteiro) AS com_roteiro FROM wa_conversations;
+SELECT conname, left(pg_get_constraintdef(oid),160) AS def FROM pg_constraint WHERE conrelid='public.wa_conversations'::regclass AND contype='c';
+SELECT is_nullable FROM information_schema.columns WHERE table_name='restaurant_leads' AND column_name='email';
+SELECT count(*) AS botoes_enviados, max(status) AS status FROM wa_messages WHERE direction='out' AND body ILIKE '%[Bot%';
 ROLLBACK;
