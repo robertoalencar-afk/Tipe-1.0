@@ -14,6 +14,7 @@ jobs:
       - name: Gerar
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
         run: python3 scripts/narracao-gemini.py
       - run: |
           git config user.name "github-actions[bot]"

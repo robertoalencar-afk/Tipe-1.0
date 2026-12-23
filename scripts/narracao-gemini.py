@@ -1,5 +1,7 @@
 import json, os, time, base64, urllib.request, urllib.error, urllib.parse
-K = os.environ["GEMINI_API_KEY"]; c = json.load(open("gemini.json")); B = "https://generativelanguage.googleapis.com/v1beta"
+# Com VERTEX_API_KEY o gasto sai do crédito do Google Cloud (Vertex AI); sem ela, usa a chave do AI Studio.
+VK = os.environ.get("VERTEX_API_KEY", ""); K = VK or os.environ["GEMINI_API_KEY"]; c = json.load(open("gemini.json"))
+B = "https://aiplatform.googleapis.com/v1/publishers/google" if VK else "https://generativelanguage.googleapis.com/v1beta"
 os.makedirs("gemini-audio", exist_ok=True); log = []
 def req(url, body=None):
     r = urllib.request.Request(url, data=json.dumps(body).encode() if body else None, headers={"x-goog-api-key": K, "Content-Type": "application/json"})
