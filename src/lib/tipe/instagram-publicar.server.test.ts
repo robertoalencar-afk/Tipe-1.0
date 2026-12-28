@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { postDaVez } from "./instagram-publicar.server";
+import { item, postDaVez } from "./instagram-publicar.server";
 
 const agenda = [
   { quando: "2026-12-02T11:30:00-03:00", post: "c018b" },
@@ -26,5 +26,14 @@ describe("postDaVez", () => {
   });
   it("lê a agenda real do repositório", () => {
     expect(() => postDaVez(new Date())).not.toThrow();
+  });
+});
+
+describe("item", () => {
+  it("manda o instante da capa só em Reel com capa_ms", () => {
+    expect(item("a.mp4", false, 1500)).toMatchObject({ media_type: "REELS", thumb_offset: "1500" });
+    expect(item("a.mp4", false)).not.toHaveProperty("thumb_offset");
+    expect(item("a.mp4", true, 1500)).not.toHaveProperty("thumb_offset");
+    expect(item("a.jpg", false, 1500)).not.toHaveProperty("thumb_offset");
   });
 });
