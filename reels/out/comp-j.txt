@@ -1,0 +1,48 @@
+gemini-3.8-flash
+### Análise das Tomadas
+
+#### **Tomada 1**
+* **Transcrição:** "Pode deixar no freezer."
+* **Pronúncia de 'freezer':** Clara e natural, com boa ênfase na sílaba tônica.
+* **Término do áudio:** ~00:01.3
+* **Término do movimento labial:** ~00:01.4
+* **Nota Pronúncia:** 68/100
+* **Nota Sincronia Labial:** 67/100
+
+---
+
+#### **Tomada 2**
+* **Transcrição:** "Deixa no freezer."
+* **Pronúncia de 'freezer':** Correta, com dicção fluida e espontânea.
+* **Término do áudio:** ~00:01.2
+* **Término do movimento labial:** ~00:01.4
+* **Nota Pronúncia:** 66/100
+* **Nota Sincronia Labial:** 62/100
+
+---
+
+#### **Tomada 3**
+* **Transcrição:** "Deixa no freezer."
+* **Pronúncia de 'freezer':** Pronúncia padrão, sem distorções perceptíveis.
+* **Término do áudio:** ~00:01.1
+* **Término do movimento labial:** ~00:01.3
+* **Nota Pronúncia:** 65/100
+* **Nota Sincronia Labial:** 63/100
+
+---
+
+#### **Tomada 4**
+* **Transcrição:** "Deixa no freezer."
+* **Pronúncia de 'freezer':** Levemente artificial na cadência final, parecendo pós-sincronizada.
+* **Término do áudio:** ~00:01.2
+* **Término do movimento labial:** ~00:01.7 *(boca continua articulando visivelmente após a fala)*
+* **Nota Pronúncia:** 48/100
+* **Nota Sincronia Labial:** 42/100
+
+---
+
+### **Ranking Final (Geral)**
+1. **Tomada 1** (Melhor conjunto de naturalidade e sincronia)
+2. **Tomada 3**
+3. **Tomada 2**
+4. **Tomada 4** (Pior sincronismo labial e articulação sobressalente)

@@ -1,0 +1,56 @@
+gemini-3.8-flash
+Aqui está a análise fonética comparativa das quatro tomadas:
+
+---
+
+### **Tomada 1**
+* **Transcrição:** «Foi a mesa nove que levou.»
+* **Análise Fonética:**
+  * **Vogais e ritmo:** Ritmo claramente de compasso silábico (típico do PB). A vogal postônica final de *nove* é desvozeada/alçada em [i] ([ˈnɔ.vi]), sem deglutição; a pretônica de *levou* mantém-se audível como [e] ([leˈvo]), sem síncope.
+  * **Consoantes:** Sem palatalização estranha (sem chiado europeu de travamento silábico).
+  * **Melodia/Prosódia:** Entonação declarativa fluida, natural, típica do português brasileiro.
+  * **Naturalidade:** Voz humana autêntica, sem artefatos de síntese.
+* **Nota (0 a 100):** **88** (Brasileiro autêntico e natural; compatível com o Nordeste urbano, embora não apresente traços regionais hipermarcados).
+
+---
+
+### **Tomada 2**
+* **Transcrição:** «Vixe... a mesa nove levou.»
+* **Análise Fonética:**
+  * **Marcadores lexicais e fonéticos:** Presença da interjeição tipicamente nordestina *«Vixe»* ([ˈvi.ʃi]), com entonação expressiva espontânea e pausa natural de quebra de expectativa.
+  * **Vogais e ritmo:** Vogais pretônicas e postônicas bem delineadas ([ˈnɔ.vi], [leˈvo]); ausência total de apagamento de pretônicas.
+  * **Melodia/Prosódia:** Curva entonacional viva, expressiva e perfeitamente compatível com o falar espontâneo do Nordeste brasileiro.
+  * **Naturalidade:** Extremamente orgânica e humana.
+* **Nota (0 a 100):** **98** (Representação exemplar de fala espontânea brasileira com clara ancoragem nordestina).
+
+---
+
+### **Tomada 3**
+* **Transcrição:** «A mesa nove levou.»
+* **Análise Fonética:**
+  * **Sotaque:** **Português de Portugal (ou modelo misto com forte viés de PE).**
+  * **Redução vocálica extrema (ritmo acentual):** 
+    * *Nove* sofre redução e quase ensurdecimento/apócope da vogal final: [ˈnɔ.v(ɨ)].
+    * *Levou* apresenta síncope da vogal pretônica, soando nitidamente como **[lˈvo]** (com [l] velarizado/escuro), traço estritamente característico de Portugal.
+  * **Melodia/Prosódia:** Contorno circunflexo e descendente seco típico do português europeu, sem a cadência aberta e cantada do português brasileiro/nordestino.
+  * **Naturalidade:** Soa mecânica/sintética e com fonologia incongruente para o público brasileiro.
+* **Nota (0 a 100):** **0** (Completamente desqualificada para o critério: é pronúncia de Portugal/PE e soa artificial).
+
+---
+
+### **Tomada 4**
+* **Transcrição:** «Foi a mesa nove que levou.»
+* **Análise Fonética:**
+  * **Vogais e ritmo:** Ritmo silábico regular do PB. *Nove* realizada com alçamento em [i] ([ˈnɔ.vi]) e *levou* com pretônica preservada [leˈvo].
+  * **Melodia/Prosódia:** Curva melódica brasileira natural, embora um pouco mais neutra/contida em comparação à Tomada 2.
+  * **Naturalidade:** Voz humana e autêntica, sem características sintéticas.
+* **Nota (0 a 100):** **85** (Brasileiro nativo legítimo, funcional para o Nordeste, mas neutro).
+
+---
+
+### **Ranking Final (Aderência ao perfil exigido):**
+
+1. **1º Lugar: Tomada 2** (Nota **98**) – O uso de *«Vixe»* aliado à prosódia espontânea entrega a performance mais indiscutivelmente nordestina e natural.
+2. **2º Lugar: Tomada 1** (Nota **88**) – Fala brasileira nativa, fluida e orgânica.
+3. **3º Lugar: Tomada 4** (Nota **85**) – Muito próxima da Tomada 1, brasileira nativa e correta, apenas ligeiramente mais neutra.
+4. **4º Lugar: Tomada 3** (Nota **0**) – Incompatível; apresenta traços categóricos do Português Europeu (*«l'vou»*, *«nov(e)»* reduzido).
