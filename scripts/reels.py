@@ -41,6 +41,22 @@ def fala(v,i,txt):
         time.sleep(35)
     if "erro" in r: print("voz",i,r,flush=True); return
     open(out,"wb").write(base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])); time.sleep(4)
+def foto(x):  # quadro inicial de uma cena, com o elenco aprovado como referência
+    for k in range(1,x.get("n",1)+1):
+        out=f"reels/quadros/{x['id']}-{k}.jpg"
+        if os.path.exists(out): continue
+        pt=[{"inlineData":{"mimeType":"image/jpeg","data":b64(p)}} for p in x.get("refs",[])]+[{"text":c.get("foto_estilo","")+" "+x["prompt"]}]
+        for m in c["foto_modelos"]:
+            for _ in range(3):
+                r=req(f"{H}/v1/publishers/google/models/{m}:generateContent",{"contents":[{"role":"user","parts":pt}],"generationConfig":{"responseModalities":["TEXT","IMAGE"],"imageConfig":{"aspectRatio":"9:16","imageSize":"2K"}}})
+                if r.get("erro") not in (429,503): break
+                time.sleep(30)
+            if "erro" not in r: break
+        d=[y["inlineData"]["data"] for g in r.get("candidates",[]) for y in g.get("content",{}).get("parts",[]) if "inlineData" in y]
+        print(x["id"],k,m,bool(d),"" if d else str(r)[:400],flush=True)
+        if d: open(out,"wb").write(base64.b64decode(d[-1]))
+os.makedirs("reels/quadros",exist_ok=True)
+with ThreadPoolExecutor(4) as ex: list(ex.map(foto,c.get("fotos",[])))
 with ThreadPoolExecutor(6) as ex: list(ex.map(cena,c["cenas"]))
 for v in c.get("vozes",[]):
     for i,t in enumerate(v["falas"],1): fala(v,i,t)

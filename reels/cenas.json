@@ -1,218 +1,102 @@
 {
- "modelo": "veo-3.1-fast-generate-001",
- "evitar": "text, subtitles, captions, logos, brand names, watermark, music, distorted hands, extra fingers",
- "estilo": "Vertical 9:16 live-action cinematic shot, photoreal, full-bleed frame edge to edge, no film borders, no letterbox, warm low-key practical lighting, shallow depth of field, real Brazilian people, a busy charming upscale restaurant in Fortaleza, Brazil, on a Saturday night (wood, plants, woven pendant lamps). No on-screen text, no subtitles, no logos, no brand names, no music, only natural location sound.",
- "cenas": [
+ "modelo": "veo-3.1-generate-001",
+ "evitar": "",
+ "foto_estilo": "Unstaged documentary photograph, vertical 9:16, shot on a full-frame camera with a 35mm lens at f/2.8, available light only, natural skin with pores and slight shine from work, normal everyday Brazilian people, honest relaxed posture, nobody looks at the camera, nothing exaggerated, no glamour, no HDR, no text, no logos, no watermark. Always the same place: a mid-size contemporary seafood restaurant in Fortaleza, Brazil, on a busy Saturday night: whitewashed brick wall, light wood tables without tablecloth, dark wood bar counter, a few simple woven pendant lamps, some plants, guests softly out of focus. Keep the exact face, hair and skin of each person in the reference portraits. All floor staff wear the same uniform: plain black t-shirt and plain black apron, without any print. Correct natural hands with five fingers.",
+ "foto_modelos": [
+  "gemini-3-pro-image",
+  "gemini-nano-banana-2.1",
+  "gemini-3-pro-image-preview"
+ ],
+ "fotos": [
   {
-   "id": "g1",
-   "dur": 8,
+   "id": "j1",
+   "n": 2,
    "refs": [
     "reels/refs/joyce.jpg"
    ],
-   "prompt": "The waitress from the reference image, black apron, pen behind her ear, rushes between packed tables straight toward the camera, one hand balancing a tray, patting her empty apron pocket, scanning the room, slightly panicked comedy tone. She stops in a tight medium shot and calls out in natural Brazilian Portuguese with a light northeastern accent: \"Gente, cadê a maquininha?\" Energetic handheld camera pulling back in front of her. Fast comedic pace, one continuous shot."
+   "prompt": "Medium shot from the waist up, camera at eye level slightly to the side. The waitress from the reference stands at the bar counter, one hand flat on the counter beside an EMPTY small black charging dock, head turned three-quarters to the right toward a colleague out of frame, mouth slightly open as if about to ask something, mildly worried. "
   },
   {
-   "id": "g5",
-   "dur": 8,
-   "refs": [
-    "reels/refs/severino.jpg"
-   ],
-   "prompt": "Restaurant kitchen, cool light. The chef from the reference image, white jacket and dark bandana, opens a tall stainless steel freezer; thick cold vapour rolls out over him. He reaches in between bags of ice and slowly pulls out a generic matte dark-grey payment card terminal with a keypad and a blank dark screen, no logo, covered in white frost and ice crystals. He looks at it, then looks straight into the lens, completely deadpan, and says calmly in natural Brazilian Portuguese: \"Achei.\" Then holds the look in silence. Static camera with a very slow push-in. Dry comedy."
+   "id": "base",
+   "n": 2,
+   "refs": [],
+   "prompt": "Close-up of an empty small black charging dock for a card terminal, with its cable, on the dark wood bar counter, a pen and a stack of blank paper order slips beside it. Nobody in focus; a waitress in black out of focus walks in the background."
   },
   {
-   "id": "g2",
-   "dur": 8,
+   "id": "r1",
+   "n": 2,
    "refs": [
     "reels/refs/rafael.jpg"
    ],
-   "prompt": "Low angle at floor level under a restaurant table with a long beige tablecloth, among the legs and shoes of seated customers. The waiter from the reference image, black t-shirt and black apron, is on his hands and knees searching the floor. He pops his head up beside the table, the tablecloth draped over his head like a veil, between two surprised customers with forks frozen in the air, and shouts across the room in natural Brazilian Portuguese: \"Na quatro não tá!\" Fast physical comedy, handheld camera."
+   "prompt": "Medium shot from the waist up. The waiter from the reference stands beside a free table in the dining room, holding a closed menu in one hand, having just looked under it, head turned toward the bar out of frame on the left, about to speak to a colleague, a little out of breath. Guests out of focus far behind him, nobody near him."
   },
   {
-   "id": "g3",
-   "dur": 8,
+   "id": "w1",
+   "n": 2,
    "refs": [
     "reels/refs/wellington.jpg"
    ],
-   "prompt": "Behind the restaurant cashier counter, the young cashier from the reference image, glasses and navy polo shirt, frantically opens drawers and lifts piles of paper bills which fly in the air. Waiting customers stand in line in front of the counter, arms crossed. He stops, realizes something, turns to the camera with wide eyes and shouts in natural Brazilian Portuguese: \"A mesa nove levou!\" Fast whip-style handheld camera, comedy."
+   "prompt": "Medium shot across the cashier counter. The young cashier from the reference, navy polo shirt and glasses, sits behind a small plain computer monitor seen from the back, looking up from it toward someone out of frame on the right, eyebrows raised, realizing something. One hand rests on the counter. Whitewashed brick wall behind him, no people."
   },
   {
-   "id": "g4",
-   "dur": 8,
+   "id": "r2",
+   "n": 2,
    "refs": [
     "reels/refs/rafael.jpg"
    ],
-   "prompt": "Night, on the sidewalk outside the restaurant, warm street lights, palm trees. The waiter from the reference image, black t-shirt and black apron, sprints out of the door toward the camera, waving his arm, chasing a couple who are walking away in the foreground. He shouts in natural Brazilian Portuguese: \"Moço! A maquininha!\" The couple turns around, confused, showing their empty hands. Energetic handheld camera, physical comedy."
+   "prompt": "Night, on the sidewalk right outside the restaurant entrance, warm light from the door behind him. Medium shot from the waist up of the waiter from the reference, slightly out of breath after hurrying out, looking at a customer out of frame on the left, one hand on his chest, polite and embarrassed."
   },
   {
-   "id": "g6",
-   "dur": 8,
+   "id": "f1",
+   "n": 2,
+   "refs": [
+    "reels/refs/francisco.jpg"
+   ],
+   "prompt": "Night, on the sidewalk outside the restaurant, warm light on his face, dark street softly out of focus behind. Medium shot from the waist up of the customer from the reference, navy linen shirt, looking at a waiter out of frame on the right, puzzled, friendly half smile, car keys in one hand, the other hand relaxed."
+  },
+  {
+   "id": "s1",
+   "n": 2,
+   "refs": [
+    "reels/refs/severino.jpg"
+   ],
+   "prompt": "Restaurant kitchen, cool practical light. Medium shot of the cook from the reference, white chef jacket and dark bandana, standing at an open upright stainless steel freezer seen from the side, a light thin cold mist at the shelf, taking out with one hand a plain dark grey card payment terminal, lightly frosted, looking down at it, puzzled."
+  },
+  {
+   "id": "s2",
+   "n": 2,
    "refs": [
     "reels/refs/joyce.jpg",
-    "reels/refs/rafael.jpg",
-    "reels/refs/wellington.jpg"
-   ],
-   "prompt": "Restaurant kitchen, cool light. The three staff members from the reference images, a waitress in black apron, a waiter in black apron and a cashier with glasses, stand shoulder to shoulder behind a steel counter, leaning in and staring down at a generic matte dark-grey payment card terminal with a keypad and a blank dark screen, no logo, completely frosted, sitting on the steel counter in the foreground inside a small mound of ice. Long awkward silence, a drop of water falls. The waitress slowly looks up and asks, incredulous, in natural Brazilian Portuguese: \"No freezer?\" The other two keep staring. Static symmetrical deadpan framing, very slow push-in."
-  },
-  {
-   "id": "g7",
-   "dur": 8,
-   "prompt": "Close-up at table height on a wooden restaurant table: a small plain upright table sign, a flat vertical rectangular card about 10 cm wide and 18 cm tall, completely blank solid bright green, facing the camera, stands perfectly still in the centre of the frame, next to a caipirinha and a candle. Behind it, out of focus, a group of four happy friends finish dinner; one of them holds a smartphone, seen only from the back, pointing its camera at the sign from the other side, then they laugh and toast. A waitress in a black apron walks by smiling in the background. The camera is locked off on a tripod, absolutely static. The green card never moves and nothing passes in front of it."
-  },
-  {
-   "id": "g8",
-   "dur": 8,
-   "refs": [
-    "reels/refs/severino.jpg",
-    "reels/refs/joyce.jpg"
-   ],
-   "prompt": "Restaurant kitchen beside an open stainless steel freezer with cold vapour. The chef from the reference image, white jacket and dark bandana, holds a generic matte dark-grey payment card terminal with a keypad and a blank dark screen, no logo, frosted, and asks in natural Brazilian Portuguese: \"E a maquininha?\" The waitress from the reference image, black apron, hair in a high bun, walks past relaxed, carrying two plates, and answers without stopping: \"Deixa no freezer.\" The chef shrugs, puts the terminal back inside the freezer and closes the big steel door toward the camera, until the brushed steel door fills the entire frame. Static camera, dry comedy."
-  },
-  {
-   "id": "n1",
-   "dur": 4,
-   "prompt": "Medium close-up. A cheerful young woman customer at a dinner table raises her hand and makes the little writing-in-the-air gesture to ask for the bill, looking off camera, friends around her. No dialogue."
-  },
-  {
-   "id": "n2",
-   "dur": 4,
-   "prompt": "A waiter in a black apron squeezes sideways through a very narrow gap between crowded tables, in a hurry, holding a small leather bill folder above his head. Fast handheld follow. No dialogue."
-  },
-  {
-   "id": "n3",
-   "dur": 4,
-   "prompt": "Close-up of a man at a dinner table opening a leather bill folder, looking at the long paper bill inside and frowning, then raising one eyebrow in disbelief; the woman beside him leans in to look. The paper is seen only from the back. No dialogue."
-  },
-  {
-   "id": "n4",
-   "dur": 4,
-   "prompt": "A waiter in a black apron, seen from the front, walks back briskly to a crowded cashier counter with the leather bill folder in his hand, rolling his eyes. The camera pulls back in front of him. No dialogue."
-  },
-  {
-   "id": "n5",
-   "dur": 4,
-   "prompt": "Behind a bar counter, three waiters in black aprons search in different directions at once, opening drawers, lifting trays and looking under things, bumping into each other. Fast physical comedy, handheld. No dialogue."
-  },
-  {
-   "id": "n6",
-   "dur": 4,
-   "prompt": "A waitress in a black apron stands on a chair in the middle of the busy dining room, stretching her arm up as high as possible, holding a generic grey card payment terminal toward the ceiling, searching for signal, slowly turning in place, while seated customers look up at her. Wide low angle, comedy. No dialogue."
-  },
-  {
-   "id": "n7",
-   "dur": 4,
-   "prompt": "At the restaurant entrance at night, a long line of impatient well-dressed people waits outside the open door, checking watches, arms crossed, seen from inside the dining room. Slow push-in. No dialogue."
-  },
-  {
-   "id": "n8",
-   "dur": 4,
-   "prompt": "A couple waiting at the restaurant entrance gives up: they look at each other, shake their heads, turn around and walk away into the night street. The camera stays inside, the empty doorway remains. No dialogue."
-  },
-  {
-   "id": "n9",
-   "dur": 4,
-   "prompt": "Four friends get up from a dinner table laughing, putting phones back in their pockets, one waves goodbye to a smiling waitress in a black apron, while a new couple is already arriving to sit down. Warm, joyful, smooth gliding camera. No dialogue."
-  },
-  {
-   "id": "p1",
-   "dur": 4,
-   "prompt": "Empty background plate: view along a dark polished wooden table top at table height, a busy warm restaurant completely out of focus behind it, big soft bokeh of woven pendant lamps, plants and people moving. The table top is totally empty. Camera locked off on a tripod, absolutely static. No dialogue."
-  },
-  {
-   "id": "g3b",
-   "n": 2,
-   "dur": 8,
-   "refs": [
-    "reels/refs/wellington.jpg"
-   ],
-   "prompt": "Behind the restaurant cashier counter, the young cashier from the reference image, glasses and navy polo shirt, frantically searches under stacks of small blank paper order slips on the counter, slips flying in the air, then opens a drawer. Waiting customers stand in line, arms crossed. After two seconds he freezes, looks up with wide eyes and shouts once in natural Brazilian Portuguese: \"A mesa nove levou!\" Then he covers his mouth with his hand. No money, no banknotes. Handheld camera, comedy."
-  },
-  {
-   "id": "g4b",
-   "n": 2,
-   "dur": 8,
-   "refs": [
     "reels/refs/rafael.jpg"
    ],
-   "prompt": "Night, on the sidewalk outside the restaurant, warm street lights, palm trees, no signs. In the foreground a bald man in a light linen shirt and a woman in a green dress walk away from the restaurant toward the camera. Behind them the waiter from the reference image, black t-shirt and black apron, bursts out of the door running and waving, shouting in natural Brazilian Portuguese: \"Moço! A maquininha!\" The man stops, turns around, opens his empty hands and answers, puzzled: \"Eu paguei em dinheiro!\" The waiter freezes with an open mouth. Only these two lines are spoken. Energetic handheld camera, comedy."
+   "prompt": "Restaurant kitchen doorway, cool practical light mixed with warm light from the dining room. Medium two-shot of the waitress and the waiter from the references standing side by side, both looking at something at chest height out of frame on the left, incredulous, holding back a laugh."
   },
   {
-   "id": "g5b",
+   "id": "t1",
    "n": 2,
-   "dur": 8,
+   "refs": [
+    "reels/refs/camila.jpg"
+   ],
+   "prompt": "Table-level photograph. In the foreground, on the light wood table, a small upright matte dark navy acrylic table stand, a flat vertical rectangle about 10 by 17 cm standing on a slim base, front face completely blank plain bright green, facing the camera squarely, tack sharp, filling about 40 percent of the frame width, slightly left of the centre. Behind it, softly out of focus, the young woman from the reference sits at the table holding a smartphone in both hands, its back toward the camera, pointed at the stand, smiling slightly at her phone. A glass of water and a finished plate."
+  },
+  {
+   "id": "s3",
+   "n": 2,
    "refs": [
     "reels/refs/severino.jpg"
    ],
-   "prompt": "Medium shot. The restaurant kitchen, cool light. The chef from the reference image, white jacket and dark bandana, serious, has just opened a stainless steel freezer and thick cold vapour rolls around him. In silence he pulls out a generic matte dark-grey payment card terminal with a keypad and a blank dark screen, no logo, covered in white frost. He looks at it for two silent seconds, then slowly looks straight into the lens, completely deadpan, and says only one word in natural Brazilian Portuguese, calm deep voice: \"Achei.\" Then he stays silent, holding the look until the end. He never smiles. Very slow push-in. Dry comedy."
+   "prompt": "Early evening, calm. Restaurant kitchen, cool practical light. Medium shot of the cook from the reference, white chef jacket and dark bandana, beside the closed upright stainless steel freezer, holding a plain dark grey card payment terminal low in one hand, looking toward a colleague out of frame on the right, about to ask a question, amused."
   },
   {
-   "id": "g8b",
+   "id": "j2",
    "n": 2,
-   "dur": 8,
    "refs": [
-    "reels/refs/severino.jpg",
     "reels/refs/joyce.jpg"
    ],
-   "prompt": "Restaurant kitchen. A tall upright stainless steel freezer stands with its door open on the left, cold vapour. The chef from the reference image, white jacket and dark bandana, holds a generic matte dark-grey payment card terminal with a keypad and a blank dark screen, no logo, frosted, and asks in natural Brazilian Portuguese: \"E a maquininha?\" The waitress from the reference image, black t-shirt and black apron, hair in a high bun, relaxed and smiling, walks past behind him carrying two plates and answers without stopping: \"Deixa no freezer.\" The chef shrugs, puts the terminal on a shelf inside the upright freezer and firmly shuts the tall steel door. Static camera, dry comedy."
-  },
-  {
-   "id": "n5b",
-   "dur": 4,
-   "prompt": "Behind a bar counter, three waiters in black aprons search in different directions at once, opening drawers, lifting trays and looking under things, bumping into each other. Fast physical comedy, handheld. No dialogue."
-  },
-  {
-   "id": "n6b",
-   "dur": 4,
-   "prompt": "A waitress in a black apron stands on a chair in the middle of the busy dining room at night, stretching her arm up as high as possible, holding a generic grey card payment terminal toward the ceiling, searching for signal, turning slowly, frustrated, while seated customers around look up at her. Low angle medium shot, comedy. No dialogue."
-  },
-  {
-   "id": "n7b",
-   "dur": 4,
-   "prompt": "Night. At the restaurant entrance a long line of impatient well-dressed Brazilian people waits just inside the door, a woman in front checks her wristwatch, a man behind her sighs with arms crossed, others lean out to see. Slow dolly along the line. No dialogue."
-  },
-  {
-   "id": "n8b",
-   "dur": 4,
-   "prompt": "Night. A couple waiting at the restaurant entrance gives up: she shakes her head, takes his arm, they turn around and walk away from the camera, out of the door into the dark street. The camera stays inside. The open doorway is left empty. No dialogue."
-  },
-  {
-   "id": "n9b",
-   "dur": 4,
-   "prompt": "Four happy Brazilian friends leave a restaurant dinner table laughing and walk past the camera, one of them waves goodbye to a smiling waitress in a black apron who waves back. Warm, joyful, smooth gliding camera. No dialogue."
-  },
-  {
-   "id": "n2c",
-   "n": 2,
-   "dur": 4,
-   "prompt": "Medium shot from the front, chest height. A young waiter in a black apron walks fast toward the camera between crowded tables, holding a closed brown leather bill folder against his chest with one hand from the very first frame, the other hand politely asking for passage, turning his shoulders to fit between two chairs. The camera pulls back in front of him. Natural body movement. No dialogue."
-  },
-  {
-   "id": "n8c",
-   "n": 2,
-   "dur": 4,
-   "prompt": "Night. Medium close-up, waist up, at the restaurant entrance. A well-dressed Brazilian couple tired of waiting: he looks at his watch and sighs, she shakes her head, they look at each other, turn their backs and step out of the frame toward the dark street, leaving the open doorway empty. Feet are never visible. Static camera, natural walking weight. No dialogue."
+   "prompt": "Early evening, calm. Restaurant pass between kitchen and dining room. Medium shot of the waitress from the reference walking, carrying one single white plate of grilled fish and rice in each hand, relaxed, turning her head to the left toward someone out of frame, smiling, about to answer."
   }
  ],
- "rodada": 7,
- "vozes": [
-  {
-   "id": "d",
-   "voz": "pt-br-commercial-4",
-   "modelo": "gemini-3.8-flash-tts",
-   "estilo": "Brasileiro contando um caso engraçado para um amigo numa mesa de bar. Conversa do dia a dia, tom baixo e próximo, ritmo variado, pausas naturais, um sorriso na voz. Nada de locutor.",
-   "falas": [
-    "Sabe por que a conta demora tanto? Olha só.",
-    "A mesa pediu a conta.",
-    "O garçom foi buscar.",
-    "Só que a conta veio errada.",
-    "Volta pro caixa.",
-    "E cadê a maquininha?",
-    "Achou. Mas tá sem sinal.",
-    "Enquanto isso, fila na porta.",
-    "E o cliente? Foi embora.",
-    "Agora volta tudo.",
-    "A mesa pediu a conta. E pagou. Ali mesmo, no QR.",
-    "Pronto. Não caiu mais nada."
-   ]
-  }
- ]
+ "cenas": [],
+ "vozes": [],
+ "rodada": 8
 }
