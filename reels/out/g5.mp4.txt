@@ -1,0 +1,14 @@
+gemini-3.8-flash
+**Transcrições:**
+- 0.0s – 0.8s: "Achei."
+- 4.8s – 7.0s: "Achei, [fala final abafada/distorcida]."
+
+**Voz e Sotaque:**
+- Sotaque brasileiro perceptível, porém a voz soa artificial e sintetizada (gerada por IA), com baixa naturalidade na segunda frase.
+
+**Defeitos Visuais:**
+- **0.0s – 2.0s:** Textos e etiquetas no freezer e restaurante ilegíveis/distorcidos; vapor com comportamento físico artificial.
+- **3.0s – 7.0s:** Manchas surgem subitamente na dólmã; textura de gelo rígida e estática na maquininha; botões, tela e logotipo fictícios e morfando sutilmente (artefatos de IA).
+
+**Música:**
+- Não há música de fundo.

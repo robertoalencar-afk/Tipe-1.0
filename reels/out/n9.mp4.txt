@@ -1,0 +1,8 @@
+gemini-3.8-flash
+- **Falas:** Não há falas no vídeo.
+- **Sotaque e naturalidade da voz:** Não aplicável (sem diálogo).
+- **Música:** Não há música audível.
+- **Defeitos visuais:**
+  - **00:01 - 00:02:** Mão direita da mulher de preto deforma-se e pisca ao acenar.
+  - **00:02 - 00:03:** Casal surge abruptamente em primeiro plano, com movimentos e anatomia inconsistentes típica de IA.
+  - **00:02 - 00:04:** Distorções e fusões anômalas nas mãos e braços dos personagens ao fundo.

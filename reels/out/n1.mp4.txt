@@ -1,0 +1,8 @@
+gemini-3.8-flash
+- **Transcrição**: Nenhuma fala identificável (apenas ruído ambiente de restaurante).
+- **Sotaque e voz**: Não aplicável (sem diálogo).
+- **Música**: Ruído ambiente com música de fundo sutil.
+- **Defeitos visuais**:
+  - **0.0s - 2.0s**: Movimentação e anatomia inconsistente nos dedos da mão direita.
+  - **0.0s - 3.0s**: Rostos e silhuetas distorcidos nas pessoas ao fundo (artefatos de IA).
+  - Sem textos ou marcas d'água visíveis.

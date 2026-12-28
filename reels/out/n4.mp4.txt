@@ -1,0 +1,7 @@
+gemini-3.8-flash
+- **Transcrição**: Não há falas no vídeo.
+- **Sotaque e Naturalidade da Voz**: Não aplicável (sem voz).
+- **Música**: Não há música.
+- **Defeitos Visuais**:
+  - **00:00 - 00:03**: Texturas e rostos das pessoas ao fundo com distorções e inconsistências típicas de geração por IA.
+  - **00:02 - 00:03**: O braço e o cardápio do garçom sofrem leve deformação e desfoque não natural ao saírem do enquadramento à esquerda.

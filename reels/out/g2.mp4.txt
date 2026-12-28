@@ -1,0 +1,15 @@
+gemini-3.8-flash
+**Transcrição da fala:**
+- **[04.8s - 06.5s]**: "Na quatro não tá!"
+
+**Sotaque e Naturalidade:**
+- **Sotaque:** Português brasileiro.
+- **Naturalidade:** Entonação expressiva, com leve modulação sintética típica de IA gerativa.
+
+**Defeitos Visuais:**
+- **00:02 - 00:04:** Transição incoerente onde o homem rastejando no chão surge instantaneamente em pé vestindo avental; as pernas das pessoas sob a mesa desaparecem.
+- **00:04 - 00:06:** O pano que cobre a cabeça do garçom se deforma e desaparece de forma não realista após ser puxado.
+- **00:05 - 00:07:** Pequenas anomalias anatômicas e de física nos dedos e garfos segurados pelos clientes.
+
+**Música:**
+- Não há música de fundo, apenas som ambiente de restaurante.

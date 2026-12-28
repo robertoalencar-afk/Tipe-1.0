@@ -1,0 +1,10 @@
+gemini-3.8-flash
+- **Transcrição de fala:** Não há fala no vídeo (apenas efeitos sonoros e ruído ambiente).
+- **Sotaque e naturalidade da voz:** Não se aplica.
+
+- **Defeitos visuais:**
+  - **00:00 - 00:02:** Duas peças de dominó laranjas surgem repentinamente no primeiro plano sobre a mesa.
+  - **00:02 - 00:04:** As duas peças caídas no primeiro plano desaparecem do nada.
+  - **00:03 - 00:07:** Inconsistência física e deformação gradual na geometria das peças durante a queda e o movimento da câmera.
+
+- **Música:** Sim, há música suave/ambiente de fundo combinada com efeitos sonoros.

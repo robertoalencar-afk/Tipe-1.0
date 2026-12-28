@@ -1,0 +1,4 @@
+gemini-3.8-flash
+A mesa pediu a conta. E pagou ali mesmo no QR (0.0s - 4.4s)
+
+Sotaque brasileiro, voz natural.

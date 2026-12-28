@@ -1,0 +1,16 @@
+gemini-3.8-flash
+**Transcrição:**
+- **05.1s – 07.4s:** "A mesa nove levou!" *(Nota: ruído vocal indistinto aos ~02.5s)*
+
+**Voz:**
+- **Sotaque:** Português brasileiro.
+- **Naturalidade:** Razoavelmente natural, estilo expressivo/dublado.
+
+**Defeitos Visuais (IA):**
+- **00.0s – 02.2s:** Cédulas caindo com física irrealista e flutuação anormal.
+- **00.2s – 00.3s:** Os dois clientes em primeiro plano desaparecem subitamente entre cortes.
+- **02.5s – 04.5s:** Cédulas surgem repentinamente nas mãos do atendente; dedos com deformações leves ao manusear.
+- **05.0s – 07.5s:** Dedos e notas sobre o balcão sofrem distorções e pequenas mutações de textura.
+
+**Música:**
+- Não há música de fundo presente.

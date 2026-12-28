@@ -1,0 +1,8 @@
+gemini-3.8-flash
+- **Transcrição de fala:** Não há fala no vídeo (apenas efeitos sonoros de bar e ambiente). Portanto, não há sotaque ou voz para avaliar.
+- **Música:** Não há música de fundo perceptível, apenas efeitos sonoros e ruído ambiente.
+
+**Defeitos visuais:**
+- **00:02 - 00:04:** Falha na física; os blocos laranjas caem de maneira não realista, colapsando e dissolvendo-se contra o balcão.
+- **00:04 - 00:06:** A fileira de blocos reaparece espontaneamente sobre a bancada, mudando de posição e consistência.
+- **00:03 - 00:07:** Deformações anatômicas leves nos dedos do bartender e nas taças ao lado, típicas de geração por IA.

@@ -1,0 +1,4 @@
+gemini-3.8-flash
+- Transcrição: "o garçom foi buscar" (0.0s a 1.3s)
+- Sotaque: Brasileiro
+- Voz: Natural

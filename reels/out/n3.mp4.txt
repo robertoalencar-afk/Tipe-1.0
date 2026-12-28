@@ -1,0 +1,7 @@
+gemini-3.8-flash
+- **Transcrição de falas**: Não há falas no vídeo.
+- **Sotaque e naturalidade da voz**: Inaplicável (sem áudio de fala).
+- **Música**: Não há música.
+- **Defeitos visuais**:
+  - **00:00 - 00:02**: O papel da conta apresenta texto distorcido/falso gerado por IA e deforma de maneira inconsistente.
+  - **00:01 - 00:03**: A mão e os dedos da mulher surgem e interagem com a pasta de forma pouco natural, com leves distorções anatômicas.

@@ -1,0 +1,6 @@
+gemini-3.8-flash
+- **Transcrição de falas:** Nenhuma fala identificável no áudio.
+- **Sotaque e naturalidade:** Inaplicável (ausência de voz falada).
+- **Música:** Apenas ruído ambiente difuso de restaurante, sem música evidente.
+- **Defeitos visuais:**
+  - **00:00 - 00:03:** Movimentação e silhuetas das pessoas no fundo apresentam distorções, fusão e deformações típicas de geração por IA.

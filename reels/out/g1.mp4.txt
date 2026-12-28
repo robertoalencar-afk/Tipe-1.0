@@ -1,0 +1,14 @@
+gemini-3.8-flash
+**Transcrição:**
+- [04.2s - 06.1s]: "Gente, cadê a maquininha?"
+
+**Áudio:**
+- **Sotaque:** Brasileiro.
+- **Naturalidade:** Soa natural e expressivo.
+- **Música:** Não há música (apenas ruído ambiente de restaurante).
+
+**Defeitos visuais:**
+- **00.0s - 03.5s:** Rostos e corpos dos clientes no fundo apresentam distorções e fusões típicas de IA.
+- **03.0s - 04.2s:** A bandeja com comida na mão da garçonete perde consistência física e desaparece subitamente ao aproximar-se da câmera.
+- **04.0s - 04.5s:** Uma caneta surge espontaneamente presa ao cabelo dela.
+- **04.0s - 06.0s:** Deformação e anatomia inconsistente nos dedos e mãos ao gesticular.

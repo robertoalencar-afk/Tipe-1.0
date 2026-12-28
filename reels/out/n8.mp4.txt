@@ -1,0 +1,15 @@
+gemini-3.8-flash
+**Transcrição:**
+Não há falas no vídeo (apenas som ambiente e passos).
+
+**Sotaque / Voz:**
+Não aplicável (sem voz).
+
+**Música:**
+Não há música.
+
+**Defeitos Visuais:**
+- **00:0 - 00:3:** Artefato preto retangular flutuando fixo na borda esquerda da porta.
+- **00:0 - 00:2:** Mão e braço da mulher apresentam distorção e fusão com o braço do homem ao caminhar.
+- **00:1 - 00:2:** Movimento de caminhada com deslizamento artificial (física não natural).
+- **00:0 - 00:3:** Pessoas ao fundo com rostos e anatomias borradas/deformadas típicas de geração por IA.

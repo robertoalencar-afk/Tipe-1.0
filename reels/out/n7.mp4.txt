@@ -1,0 +1,8 @@
+gemini-3.8-flash
+- **Transcrição**: Não há falas no vídeo.
+- **Sotaque / Naturalidade da voz**: Não aplicável (sem áudio de voz).
+- **Música**: Não há música.
+- **Defeitos visuais**:
+  - **00:00 - 00:04**: Texto/marcação simulada de filme na borda esquerda ("SJB", "96").
+  - **00:00 - 00:04**: Imagem essencialmente estática com pessoas congeladas em poses não naturais geradas por IA.
+  - **00:00 - 00:04**: Leve distorção e falta de definição nos detalhes das mãos dos indivíduos ao fundo.

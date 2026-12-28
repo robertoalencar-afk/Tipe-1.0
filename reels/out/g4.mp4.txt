@@ -1,0 +1,27 @@
+gemini-3.8-flash
+### Transcrição das Falas
+
+* **0.0s – 1.2s:** "Moça, a maquininha!"
+* **1.3s – 2.2s:** "Não tamo com ela."
+* **2.3s – 3.8s:** "Meu Deus, onde tá?"
+* **3.9s – 5.8s:** "Moço, relaxa. Eu paguei em dinheiro."
+* **5.9s – 7.3s:** "Ah é? Me desculpa."
+
+---
+
+### Avaliação da Voz
+* **Sotaque:** Brasileiro padrão/coloquial.
+* **Naturalidade:** Soa moderadamente natural, compatível com dublagem simples.
+
+---
+
+### Defeitos Visuais (IA)
+* **0.0s – 0.5s:** Letreiro superior cortado e imperfeito ("ARIETA"); homem de camisa branca à direita desaparece abruptamente entre os cortes.
+* **0.2s – 0.4s:** O garçom corre com movimentação corporal truncada e física inconsistente.
+* **0.3s – 0.5s:** As mãos e dedos do garçom sofrem deformações e fusões ao gesticular.
+* **0.4s – 0.7s:** A mulher de vestido branco desliza e deforma para o fundo sem passos naturais.
+
+---
+
+### Música
+* Não há música de fundo.

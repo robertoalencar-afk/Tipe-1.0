@@ -1,0 +1,6 @@
+gemini-3.8-flash
+- Transcrição:
+  - 00:00 - 00:01: "E o cliente?"
+  - 00:01 - 00:02: "Foi embora."
+- Sotaque: Brasileiro.
+- Naturalidade: Soa natural.

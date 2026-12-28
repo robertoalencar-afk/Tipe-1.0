@@ -1,0 +1,13 @@
+gemini-3.8-flash
+**Transcrição das falas:**
+* **0.0s – 1.1s:** "E a maquininha?"
+* **1.8s – 3.0s:** "Deixa no freezer."
+
+**Sotaque e naturalidade:** Sotaque brasileiro, vozes com entonação natural.
+
+**Música:** Não há música (apenas ruído ambiente e efeitos sonoros).
+
+**Defeitos visuais (artefatos de IA):**
+* **00:00 – 00:04:** Teclado da maquininha de cartão deformado e inconsistente; dedos da mão direita do cozinheiro com leve distorção ao segurar o aparelho.
+* **00:01 – 00:03:** Bordas e pratos carregados pela garçonete apresentam leve morphing; texto/logo ilegível no uniforme dela.
+* **00:04 – 00:07:** Inconsistência física e de continuidade: a tampa do freezer horizontal se transforma bruscamente em uma porta gigante de geladeira vertical de inox que ocupa todo o enquadramento.

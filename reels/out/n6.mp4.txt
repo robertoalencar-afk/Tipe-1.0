@@ -1,0 +1,10 @@
+gemini-3.8-flash
+- **Transcrição da fala:** Não há falas no vídeo.
+- **Sotaque / Naturalidade da voz:** Não aplicável (sem áudio de voz).
+- **Música:** Não há música (áudio ausente/silencioso).
+
+**Defeitos visuais:**
+- **0.0s - 3.0s:** A maquininha de cartão na mão da garçonete distorce, derrete e muda de forma continuamente.
+- **0.0s - 3.0s:** Os dedos da mão erguida sofrem deformações e fusões típicas de geração por IA.
+- **0.0s - 3.0s:** Texto/código numérico distorcido e invertido no canto inferior esquerdo ("29Y0" / "28Y1").
+- **0.0s - 3.0s:** Pessoas ao fundo apresentam expressões estáticas e pequenas aberrações de textura.

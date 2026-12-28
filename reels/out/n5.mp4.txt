@@ -1,0 +1,8 @@
+gemini-3.8-flash
+- **Falas:** Não há falas identificáveis no vídeo (apenas ruídos de ambiente/louça).
+- **Sotaque e Naturalidade:** Não aplicável (sem diálogo).
+- **Música:** Não há música, apenas efeitos sonoros de ambiente.
+
+**Defeitos Visuais:**
+- **00:01 - 00:03:** Deformações anatômicas sutis nas mãos dos garçons ao interagir com gavetas e garrafas.
+- **00:02 - 00:03:** Corte abrupto e inconsistência temporal/física; a mulher ao fundo teletransporta de posição e a bandeja desaparece subitamente.

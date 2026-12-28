@@ -1,0 +1,8 @@
+gemini-3.8-flash
+- **Transcrição da fala:** Não há falas no vídeo.
+- **Sotaque e naturalidade:** Não aplicável (áudio ausente).
+- **Música:** Não há música.
+
+**Defeitos visuais:**
+- **00:00 - 00:01:** Movimento antinatural e distorção na mão e braço direito do garçom ao erguer o cardápio sobre a cabeça.
+- **00:01 - 00:03:** O cardápio se acomoda sob o braço com física pouco natural; rostos dos clientes ao fundo apresentam leves deformações e desfoque característicos de IA.

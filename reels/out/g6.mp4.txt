@@ -1,0 +1,14 @@
+gemini-3.8-flash
+**Transcrição:**
+- **06.2s – 07.2s:** "No freezer?"
+
+**Voz e Sotaque:**
+- Sotaque brasileiro natural.
+
+**Defeitos Visuais e Anomalias:**
+- **00.0s – 02.5s:** Água derretendo escorre pela borda do balcão de inox de maneira artificial e repetitiva.
+- **04.0s – 07.5s:** A máquina de cartão e o gelo sofrem ligeira distorção de foco/perspectiva com movimento não linear da câmera (artefato típico de geração por IA).
+- **00.0s – 07.5s:** Texto e botões ilegíveis/borrados na máquina de cartão de crédito.
+
+**Música:**
+- Não há música de fundo (apenas efeito sonoro de água/ambiente).
