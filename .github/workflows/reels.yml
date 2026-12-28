@@ -15,7 +15,7 @@ jobs:
       - name: Gerar
         env:
           VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
-        run: python3 scripts/reels.py
+        run: python3 scripts/${{ github.event.head_commit.message == 'sonda' && 'sonda' || 'reels' }}.py
       - if: always()
         run: |
           git config user.name "github-actions[bot]"
