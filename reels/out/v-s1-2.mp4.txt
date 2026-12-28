@@ -1,0 +1,13 @@
+gemini-3.8-flash
+- **Transcrição:**
+  - `0.0s - 0.6s`: "Achei."
+  - `3.8s - 4.5s`: "Achei."
+
+- **Sotaque e Voz:** Sotaque brasileiro; a voz soa razoavelmente natural.
+
+- **Defeitos visuais:**
+  - `0.8s - 2.0s`: O objeto cinza (semelhante a uma maquininha) na mão do homem se deforma e desaparece de forma inconsistente.
+  - `1.5s - 2.5s`: Deformações na mão direita e nos dedos durante o movimento.
+  - Sem marcas ou textos legíveis destacados.
+
+- **Música:** Não há música, apenas ruído ambiente.

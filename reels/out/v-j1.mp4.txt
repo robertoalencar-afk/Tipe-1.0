@@ -1,0 +1,12 @@
+gemini-3.8-flash
+**Transcrição:**
+* **02.1 - 04.1:** "Gente, cadê a maquininha?"
+
+**Áudio:**
+* **Sotaque:** Brasileiro.
+* **Naturalidade:** Soa natural.
+* **Música:** Não há música, apenas ruído ambiente.
+
+**Defeitos Visuais:**
+* **00:00 - 00:05:** Mão da atendente sobre o balcão apresenta leve distorção e formato estático característico de geração por IA. Fundo com pessoas quase totalmente congeladas/antidirecionais.
+* **Marcas/Texto:** Nenhum texto ou marca legível evidente.

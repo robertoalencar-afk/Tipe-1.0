@@ -1,0 +1,13 @@
+gemini-3.8-flash
+**Transcrição das falas:**
+- **0.0s - 2.1s:** "Gente, cadê a maquininha?"
+- **3.3s - 4.8s:** "Não sei, tava com o Mazinho."
+
+**Áudio:**
+- **Sotaque:** Brasileiro.
+- **Naturalidade:** Soa natural.
+- **Música:** Não há música (apenas som ambiente).
+
+**Defeitos visuais:**
+- **0.0s - 5.0s:** Deformação sutil nos dedos da mão direita apoiada no balcão e inconsistências anatômicas nas pessoas ao fundo (rostos e membros estáticos/borrados típicos de IA).
+- **0.0s - 5.0s:** Máquina de cartão apresenta leve distorção de perspectiva e textura sem marcas legíveis.

@@ -1,0 +1,14 @@
+gemini-3.8-flash
+**Transcrição:**  
+Não há fala no vídeo.
+
+**Sotaque / Naturalidade da voz:**  
+Não aplicável (sem áudio de fala).
+
+**Música:**  
+Não há música.
+
+**Defeitos visuais e textos:**  
+* **00:00 - 00:05:** Texto/marca visível no display em primeiro plano: *"YTIPE"*, *"Mesa 12"* e *"Aponte a câmera do celular para ver sua conta"*.  
+* **00:01 - 00:03:** Movimento rígido e pouco natural dos dedos da mão direita ao interagir com a tela do celular.  
+* **00:03 - 00:05:** Leve deformação/inconsistência nos dedos da mão esquerda ao abaixar o celular, além de distorções sutis nos movimentos das pessoas ao fundo (artefatos de geração por IA).

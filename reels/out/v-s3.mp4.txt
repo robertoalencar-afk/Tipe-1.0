@@ -1,0 +1,14 @@
+gemini-3.8-flash
+**Transcrição:**
+- **0.0s – 1.0s:** "E a maquininha?"
+
+**Áudio:**
+- **Sotaque:** Brasileiro.
+- **Naturalidade:** Sim, soa natural.
+- **Música:** Não há música (apenas som ambiente de cozinha).
+
+**Defeitos visuais:**
+- **0.1s – 0.3s:** O cozinheiro já segura uma maquininha na mão esquerda; uma segunda mão entra pela direita trazendo outra maquininha que se funde/mescla de forma anômala com o aparelho já existente.
+- **0.2s – 0.4s:** Deformação e fusão nos dedos da mão esquerda do cozinheiro ao segurar o aparelho.
+- **0.4s – 0.5s:** A maquininha desliza/se distorce para fora do quadro de forma não natural.
+- **Texto/marca:** Nenhum texto ou logotipo legível.

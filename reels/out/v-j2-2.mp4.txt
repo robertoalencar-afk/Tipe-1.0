@@ -1,0 +1,14 @@
+gemini-3.8-flash
+**Transcrição:**
+- 0.0s - 0.9s: "...mente fiz."
+- 1.0s - 2.1s: "Deixa no freezer."
+
+**Áudio:**
+- **Sotaque:** Brasileiro.
+- **Naturalidade:** Soa natural.
+- **Música:** Não há música (apenas ruído ambiente).
+
+**Defeitos Visuais:**
+- **0.0s - 0.3s:** Dedos da mão direita e esquerda com formato e aderência instáveis aos pratos (artefatos de IA).
+- **0.2s - 0.5s:** O segundo prato e a mão esquerda deformam-se levemente ao pousar na mesa; geometria dos talheres e copos ao fundo varia sutilmente.
+- **Texto/Marca:** Nenhuma marca d'água visível.
