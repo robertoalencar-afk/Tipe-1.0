@@ -74,3 +74,14 @@ def ouvir(p):  # confere falas e defeitos assistindo ao clipe
     open(o,"w").write(t)
 import glob
 with ThreadPoolExecutor(4) as ex: list(ex.map(ouvir,sorted(glob.glob("reels/out/*.mp4")+glob.glob("reels/out/*.wav"))))
+
+def comparar(x):  # várias tomadas lado a lado, sem dizer qual já foi reprovada
+    pt=[]
+    for n,p in enumerate(x["arquivos"],1): pt+=[{"text":f"Tomada {n}:"},{"inlineData":{"mimeType":"audio/wav" if p.endswith("wav") else "video/mp4","data":b64(p)}}]
+    for m in ["gemini-3-pro-preview","gemini-2.5-pro","gemini-3.8-flash"]:
+        r=req(f"{H}/v1/publishers/google/models/{m}:generateContent",{"contents":[{"role":"user","parts":pt+[{"text":x["pergunta"]}]}]})
+        if "erro" not in r: break
+    try: t=m+"\n"+"".join(y.get("text","") for y in r["candidates"][0]["content"]["parts"])
+    except Exception: t=str(r)[:500]
+    open(f"reels/out/comp-{x['id']}.txt","w").write(t)
+for x in c.get("comparar",[]): comparar(x)

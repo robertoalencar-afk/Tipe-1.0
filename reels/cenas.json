@@ -41,36 +41,33 @@
    "prompt": "Early evening, calm. Restaurant kitchen, cool practical light. Medium shot from the waist up of the cook from the reference, white chef jacket and dark bandana, standing next to a closed upright stainless steel freezer, holding one plain dark grey card payment terminal upright in his right hand at chest height, his other arm relaxed at his side, looking toward the dining room out of frame on the right, amused. Nobody else near him."
   }
  ],
- "cenas": [
+ "cenas": [],
+ "vozes": [],
+ "comparar": [
   {
-   "id": "w-a",
-   "inicio": "reels/ini/w1e-1.jpg",
-   "prompt": "The young Brazilian cashier looks up at the waiter, remembers, and tells him simply: \"Foi a mesa nove que levou.\" Then he stays silent. The waiter stands still, listening, silent. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Foi a mesa nove que levou.\"",
-   "dur": 4,
-   "n": 3
+   "id": "w",
+   "arquivos": [
+    "reels/out/a-w-a-2.wav",
+    "reels/out/a-w-b-2.wav",
+    "reels/out/a-v-w1-2.wav",
+    "reels/out/a-w-a-3.wav",
+    "reels/out/a-w-b-3.wav",
+    "reels/out/a-w-b.wav"
+   ],
+   "pergunta": "Você é foneticista. Uma ou mais destas tomadas têm sotaque de Portugal ou soam mistas; compare umas com as outras. Para cada tomada: transcreva, aponte traços fonéticos concretos (chiado, vogais reduzidas, 'levou' como 'l'vou', melodia) e dê nota 0 a 100 para 'brasileiro nativo do Nordeste, natural, sem cara de voz sintética'. Use a escala inteira. Termine com o ranking."
   },
   {
-   "id": "w-b",
-   "inicio": "reels/ini/w1e-1.jpg",
-   "prompt": "The young Brazilian cashier looks up at the waiter, raises his eyebrows and says: \"Vixe! A mesa nove levou.\" Then he stays silent. The waiter stands still, listening, silent. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Vixe! A mesa nove levou.\"",
-   "dur": 4,
-   "n": 3
-  },
-  {
-   "id": "j-a",
-   "inicio": "reels/ini/j2-2.jpg",
-   "prompt": "The waitress walks calmly forward carrying the two plates level. Mouth closed for the first half second, then she glances to the left and says briefly, relaxed: \"Deixa no frízer.\" Then she closes her lips in a small smile and walks on in silence. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. \"Frízer\" is said the Brazilian way, FREE-zer. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Deixa no frízer.\"",
-   "dur": 4,
-   "n": 3
-  },
-  {
-   "id": "j-b",
-   "inicio": "reels/ini/j2-2.jpg",
-   "prompt": "The waitress stands still for a moment holding the two plates level, listens to a colleague at the left, then answers with a small smile, small lip movement: \"Pode deixar lá no frízer.\" Then her lips stay closed and she smiles. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. \"Frízer\" is said the Brazilian way, FREE-zer. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Pode deixar lá no frízer.\"",
-   "dur": 4,
-   "n": 3
+   "id": "j",
+   "arquivos": [
+    "reels/out/j-a.mp4",
+    "reels/out/j-a-3.mp4",
+    "reels/out/v-j2.mp4",
+    "reels/out/j-b-2.mp4",
+    "reels/out/j-a-2.mp4",
+    "reels/out/j-b.mp4"
+   ],
+   "pergunta": "Compare as tomadas da garçonete. Numa ou mais, a palavra freezer sai estranha e a boca se mexe além do que é dito. Para cada tomada: transcreva exatamente, descreva como 'freezer' é pronunciado, em que instante (décimos de segundo) a fala termina e em que instante a boca para de articular. Nota 0 a 100 para pronúncia e 0 a 100 para sincronia labial, usando a escala inteira. Termine com o ranking."
   }
  ],
- "vozes": [],
- "rodada": 15
+ "rodada": 16
 }
