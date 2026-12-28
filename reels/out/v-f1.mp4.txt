@@ -1,0 +1,12 @@
+gemini-3.8-flash
+**Transcrição:**
+* **0.6s - 3.2s:** "Rapaz, eu... eu paguei em dinheiro."
+
+**Áudio:**
+* **Sotaque:** Brasileiro.
+* **Naturalidade:** Soa natural.
+* **Música:** Não há música, apenas ruído ambiente.
+
+**Defeitos Visuais:**
+* **0.0s - 5.0s:** Dedos e mãos do homem com leve distorção/movimentação atípica ao segurar o objeto (artefato de IA).
+* **0.0s - 3.2s:** Sincronia labial com ligeira deformação artificial no movimento da boca.

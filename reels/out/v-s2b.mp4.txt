@@ -1,0 +1,15 @@
+gemini-3.8-flash
+**Transcrição:**
+- 0.0s – 1.1s: "Sem freezer"
+- 2.8s – 3.7s: "Sensível"
+
+**Voz e Sotaque:**
+- **Sotaque:** Brasileiro.
+- **Naturalidade:** Soa moderadamente natural, com dicção limpa típica de estúdio/dublagem.
+
+**Defeitos Visuais:**
+- 0.0s – 3.8s: Rostos e mãos dos clientes ao fundo apresentam distorções e pequenas deformações típicas de geração por IA.
+- 0.0s – 1.5s: Movimentação da mão direita da mulher apresenta desfoque e geometria inconsistente dos dedos.
+
+**Música:** 
+- Não há música de fundo (apenas som ambiente).

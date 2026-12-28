@@ -1,0 +1,13 @@
+gemini-3.8-flash
+**Transcrição:**
+- 0.0s - 0.9s: "Achei."
+
+**Áudio:**
+- **Sotaque:** Brasileiro.
+- **Naturalidade:** Soa natural.
+- **Música:** Não há música.
+
+**Defeitos Visuais (IA Generativa):**
+- **0.0s - 1.2s:** O terminal/máquina nas mãos apresenta deformações nos botões e os dedos sofrem pequenas fusões com o aparelho.
+- **0.0s - 3.5s:** Utensílios de cozinha e a pessoa ao fundo apresentam leves distorções e inconsistências de forma.
+- **1.5s - 3.5s:** Transição de movimento do tronco e braço com fluidez artificial.

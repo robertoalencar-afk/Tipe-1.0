@@ -1,0 +1,15 @@
+gemini-3.8-flash
+**Transcrição:**
+- 0.8s – 1.4s: "Mesa..."
+- 1.8s – 2.6s: "A mesa..."
+- 2.8s – 4.4s: "A mesa nove levou."
+
+**Áudio:**
+- **Sotaque:** Soa como português brasileiro, porém com pronúncia truncada.
+- **Naturalidade:** Pouco natural; apresenta modulação sintética típica de voz gerada por IA.
+- **Música:** Não há música.
+
+**Defeitos visuais:**
+- **0.5s – 1.8s:** Braço/pessoa com camisa azul surge abruptamente e se deforma no canto esquerdo.
+- **0.8s – 4.2s:** Deformações e movimentos não naturais na boca e mandíbula do homem sentado durante a fala (artefatos de geração/lipsync).
+- **0.0s – 4.5s:** Mãos do atendente sobre o balcão apresentam pequenas distorções de forma e textura estática/plástica.

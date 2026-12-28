@@ -1,0 +1,15 @@
+gemini-3.8-flash
+**Transcrição:**
+* [0.0s - 0.2s]: "Ra..."
+* [2.1s - 4.1s]: "Rapaz, eu paguei em dinheiro."
+
+**Voz e Sotaque:**
+* Sotaque brasileiro: Sim.
+* Naturalidade: Soa razoavelmente natural, com entonação coloquial adequada.
+
+**Defeitos Visuais:**
+* [0.0s - 5.5s]: Deformação e leve inconsistência anatômica nos dedos e nas mãos do homem segurando o objeto.
+* [2.0s - 4.2s]: Dessincronia sutil entre o movimento labial e o áudio falado.
+
+**Música:**
+* Não há música de fundo (apenas ruído ambiente).

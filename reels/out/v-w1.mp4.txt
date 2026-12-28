@@ -1,0 +1,15 @@
+gemini-3.8-flash
+**Transcrição:**
+* **0.0s – 1.2s:** "E aproveitando que"
+* **1.2s – 3.5s:** "a gente não tem produção por causa da demora,"
+* **3.6s – 5.4s:** "a mesa nove levou..."
+
+**Áudio:**
+* **Sotaque:** Brasileiro.
+* **Naturalidade:** Soa natural, com ruído ambiente típico.
+* **Música:** Não há música.
+
+**Defeitos Visuais:**
+* **0.0s – 5.4s:** Fundo e clientes totalmente estáticos (imagem congelada animada por IA).
+* **0.0s – 5.4s:** Sincronia labial artificial e distorções leves no contorno do queixo/boca.
+* **0.8s – 1.8s:** Movimento não natural da mão ao subir em direção à boca, com deformação sutil nos dedos.
