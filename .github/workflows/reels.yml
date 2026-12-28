@@ -1,0 +1,23 @@
+name: Reels no Vertex
+on:
+  push:
+    branches: ['narracao/reels-058-059']
+    paths: ['reels/cenas.json']
+permissions:
+  contents: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: producao
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gerar
+        env:
+          VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+        run: python3 scripts/reels.py
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A reels/out; git commit -m "Cenas dos Reels geradas" && git pull --rebase && git push

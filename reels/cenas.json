@@ -1,0 +1,32 @@
+{
+ "modelo": "gemini-omni-1.2-flash",
+ "estilo": "Vertical 9:16 live-action cinematic shot, photoreal, shot on 35mm film with soft grain, warm low-key practical lighting, shallow depth of field, real Brazilian people, a busy charming upscale restaurant in Fortaleza, Brazil, on a Saturday night (wood, plants, woven pendant lamps). No on-screen text, no subtitles, no logos, no brand names, no music, only natural location sound.",
+ "cenas": [
+  {
+   "id": "g1",
+   "dur": 6,
+   "refs": [
+    "reels/refs/joyce.jpg"
+   ],
+   "prompt": "The waitress from the reference image, black apron, pen behind her ear, rushes between packed tables straight toward the camera, one hand balancing a tray, patting her empty apron pocket, scanning the room, slightly panicked comedy tone. She stops in a tight medium shot and calls out in natural Brazilian Portuguese with a light northeastern accent: \"Gente, cadê a maquininha?\" Energetic handheld camera pulling back in front of her. Fast comedic pace, one continuous shot."
+  },
+  {
+   "id": "g5",
+   "dur": 8,
+   "refs": [
+    "reels/refs/severino.jpg"
+   ],
+   "prompt": "Restaurant kitchen, cool light. The chef from the reference image, white jacket and dark bandana, opens a tall stainless steel freezer; thick cold vapour rolls out over him. He reaches in between bags of ice and slowly pulls out a generic matte dark-grey payment card terminal with a keypad and a blank dark screen, no logo, covered in white frost and ice crystals. He looks at it, then looks straight into the lens, completely deadpan, and says calmly in natural Brazilian Portuguese: \"Achei.\" Then holds the look in silence. Static camera with a very slow push-in. Dry comedy."
+  },
+  {
+   "id": "d1",
+   "dur": 8,
+   "prompt": "Macro, low angle at tabletop level. On a dark wooden restaurant table, a long perfectly spaced line of tall glossy orange dominoes (plain rounded slabs, completely blank, no dots, no text), each about the size of a smartphone snakes away into the distance between caipirinha glasses, plates and candles. A woman's fingertip enters from the left and gently pushes the first domino. It falls into the second, and the chain reaction runs away from the camera with crisp satisfying clacks, one after another, realistic physics. The camera glides forward at table height, chasing the falling wave between the glasses. One continuous shot."
+  },
+  {
+   "id": "d2",
+   "dur": 8,
+   "prompt": "A line of tall glossy orange dominoes (plain rounded slabs, completely blank, no dots, no text), each about the size of a smartphone standing along a long polished bar counter is falling in a fast continuous chain reaction, realistic physics, crisp clacks. The camera tracks sideways at high speed at counter level, following the falling wave exactly, passing glasses, limes and a bartender who freezes with a cocktail shaker in his hands and follows the dominoes with his eyes, amazed. One continuous tracking shot."
+  }
+ ]
+}
