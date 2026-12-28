@@ -1,0 +1,11 @@
+gemini-3.8-flash
+**Transcrição:**
+- **01.0s – 03.2s**: "Moço, e a maquininha?"
+
+**Áudio:**
+- **Sotaque:** Brasileiro.
+- **Naturalidade:** Soa relativamente natural.
+- **Música:** Não há música de fundo.
+
+**Defeitos Visuais:**
+- **00.0s – 05.0s**: Artefatos característicos de vídeo gerado por IA (movimentos faciais ligeiramente mecânicos, microdeformações na iluminação e clientes ao fundo quase estáticos com geometria inconsistente). Não há marcas, textos nítidos ou objetos surgindo/desaparecendo subitamente.

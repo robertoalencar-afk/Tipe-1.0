@@ -1,0 +1,12 @@
+gemini-3.8-flash
+**Transcrição:**
+* **[0.0s - 0.9s]:** "E a maquininha?"
+
+**Áudio:**
+* **Sotaque:** Brasileiro.
+* **Naturalidade:** Soa natural.
+* **Música:** Não há música de fundo.
+
+**Defeitos Visuais:**
+* **[0.0s - 0.3s]:** Artefatos típicos de IA na mão do atendente ao segurar a máquina de cartão, com leve distorção dos dedos.
+* **[0.0s - 0.2s]:** A pessoa entrando à direita apresenta movimento rígido e partes da mão/objeto com inconsistência geométrica.

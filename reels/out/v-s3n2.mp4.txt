@@ -1,0 +1,11 @@
+gemini-3.8-flash
+**Transcrição:**
+* [0.0s - 1.2s] "E a maquininha?"
+
+**Áudio:**
+* **Sotaque:** Brasileiro.
+* **Naturalidade:** Soa razoavelmente natural, com leves traços sintéticos.
+* **Música:** Não há música.
+
+**Defeitos Visuais:**
+* **00:01 - 00:03:** Anomalias de física e anatomia típicas de IA na transferência da máquina de cartão; a mão externa e o aparelho sofrem distorções e desaparecem abruptamente no canto inferior direito.

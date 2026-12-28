@@ -1,0 +1,11 @@
+gemini-3.8-flash
+**Transcrição:**
+* **0.0 - 1.1s:** "Sem freezer?" *(risada aos 2.0 - 3.2s)*
+
+**Áudio:**
+* **Sotaque:** Brasileiro.
+* **Naturalidade:** Soa natural.
+* **Música:** Não há música.
+
+**Defeitos visuais:**
+* **0.0 - 3.4s:** Deformações e interpolações típicas de geração por IA (leve distorção no sorriso/dentes da mulher entre 1.5s e 2.5s, e desfoque/movimento artificial das pessoas ao fundo no salão). Não há surgimento de objetos nem textos/marcas visíveis.

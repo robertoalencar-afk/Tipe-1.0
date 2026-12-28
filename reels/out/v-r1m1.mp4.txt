@@ -1,0 +1,12 @@
+gemini-3.8-flash
+**Transcrição:**
+* [0.0s - 1.1s]: "Na quatro não tá."
+
+**Áudio:**
+* Sotaque: Brasileiro.
+* Voz: Soa natural.
+* Música: Não há música.
+
+**Defeitos visuais:**
+* [0.0s - 0.3s]: Mãos das pessoas nas mesas ao fundo com traços e dedos ligeiramente distorcidos.
+* [0.2s - 0.3s]: O garçom ao virar e caminhar apresenta leve deformação nos membros e no objeto que segura.
