@@ -1,0 +1,62 @@
+gemini-3.8-flash
+Como diretor de criação, aqui está a decupagem técnica e a avaliação crítica do material:
+
+---
+
+### 1) Decupagem e Transcrição das Falas (com minutagem)
+
+* **00:00 - 00:02** | **Joyce:** *"Gente, cadê a maquininha?"*
+* **00:04 - 00:05** | **Mateus:** *"Na quatro não tá."*
+* **00:05 - 00:07** | **Wellington (caixa):** *"A mesa... A mesa nove levou."* *(há uma gaguejada/recomeço no áudio)*
+* **00:08 - 00:09** | **Mateus:** *"Moço, e a maquininha?"*
+* **00:10 - 00:12** | **Cliente da nove:** *"Rapaz, eu paguei em dinheiro."*
+* **00:13 - 00:14** | **Severino (cozinha):** *"Achei."*
+* **00:15 - 00:17** | **Joyce:** *"Ué. No freezer?"*
+* **00:18 - 00:22** | *(Cartelas de texto / Demonstração do App: "Na segunda, a Tipe chegou." / "Cada mesa paga pelo QR.")*
+* **00:23 - 00:24** | **Severino (cozinha):** *"E a maquininha?"*
+* **00:24 - 00:26** | **Joyce:** *"Deixa no freezer."*
+
+---
+
+### 2) Checagem de Legendas
+
+* **Sincronia:** Entram no início de cada plano com o efeito de mensagem de grupo ("Equipe Maré Alta"). A sincronia visual funciona bem para a linguagem de chat.
+* **Inconsistência textual grave (00:05 - 00:07):** A legenda diz *"A mesa nove levou."*, mas o ator claramente fala *"A mesa... a mesa nove levou."* com um gaguejo/corte sujo de take. Precisa refazer o áudio ou corrigir a legenda.
+
+---
+
+### 3) Auditoria de Áudio
+
+* **Problema no plano do Caixa (00:05 - 00:07):** Corte brusco/take falso evidente na fala do Wellington (*"A me-sa... A mesa nove..."*). Parece sobra de edição ou erro de geração de voz por IA.
+* **Volume e Mixagem:** 
+  * O efeito sonoro de notificação (*chime*) está alto e repetitivo demais a cada corte.
+  * O tom de sala (ambientes de salão, rua e cozinha) não tem continuidade; há cortes secos de ruído de fundo entre os planos.
+* **Música de fundo:** O vídeo é quase "seco" na primeira metade e entra uma trilha discreta apenas na demonstração da Tipe. Falta uma cama musical sutil e rítmica desde o início para amarrar a narrativa cômica e disfarçar os cortes de ambiente.
+
+---
+
+### 4) Defeitos Visuais Visíveis (Velocidade Normal - Artefatos de IA)
+
+O vídeo assume o uso de IA na legenda inferior, mas alguns artefatos tiram a credibilidade:
+
+* **00:00 - 00:02 (Joyce):** Movimento labial "borrachoso" típico de dublagem de IA; fundo com clientes estáticos/pouco naturais.
+* **00:05 - 00:07 (Wellington):** A boca deforma de maneira não natural durante o tropeço da fala.
+* **00:10 - 00:12 (Cliente):** A mão segurando a chave do carro tem dedos que se fundem/deformam levemente ao gesticular.
+* **00:13 - 00:14 e 00:23 (Severino):** A maquininha de cartão tem geometria instável nas mãos do cozinheiro (botões e formato mudam sutilmente).
+* **00:15 - 00:17 (Joyce rindo):** A transição da expressão de surpresa para o riso tem efeito de *morphing* visível na mandíbula/dentes.
+* **00:25 - 00:26 (Joyce com prato):** O prato de peixe parece "colado" na mão da garçonete sem peso real; a postura ao caminhar tem um leve deslize artificial.
+
+---
+
+### 5) Narrativa e Efetividade
+
+* **A história é clara e tem graça?** **Sim, o roteiro é excelente.** A dor de cabeça da "maquininha sumida no pico do sábado" é universal para qualquer dono ou gerente de restaurante. A piada da maquininha parar no freezer é crível e divertida, e a resolução na segunda-feira fecha o ciclo com um bom *call-to-action* comercial.
+* **Problema de posicionamento:** Por ser um serviço financeiro/pagamento (Tipe), o uso ostensivo de IA visual ainda passa uma sensação de "empresa pequena/fictícia" ou improviso.
+
+---
+
+### As 3 Correções Mais Importantes
+
+1. **Limpar o áudio do Caixa (00:05):** Cortar o falso começo (*"A mesa..."*) para que a voz diga apenas *"A mesa nove levou"*, alinhando 100% com a legenda e eliminando a sensação de erro de edição.
+2. **Tratamento e Cama Musical Contínua:** Inserir uma trilha leve e bem-humorada desde o segundo zero para unificar os ambientes (salão/rua/cozinha), abaixar os *pings* de notificação em 3 a 4 dB e dar ritmo de comédia comercial.
+3. **Refinar a dublagem/lip-sync nos planos da Joyce e Wellington:** Se não for possível regravar em live-action, rodar uma nova passada de lip-sync/render nas cenas de 00:00 e 00:15 para diminuir a deformação da boca e aumentar a naturalidade das expressões.
