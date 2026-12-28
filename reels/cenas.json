@@ -7,83 +7,51 @@
   "gemini-3-pro-image",
   "gemini-nano-banana-2.1"
  ],
- "fotos": [
-  {
-   "id": "r2e",
-   "n": 2,
-   "refs": [
-    "reels/ini/r2-2.jpg"
-   ],
-   "prompt": "Edit this exact photograph. Change only the person in the left foreground seen from behind: he now wears a navy blue linen shirt with a collar and has short dark hair with some grey. Everything else stays identical: the waiter, his hands, the door, the light, the framing."
-  },
-  {
-   "id": "f1e",
-   "n": 2,
-   "refs": [
-    "reels/ini/f1-2.jpg"
-   ],
-   "prompt": "Edit this exact photograph. Change only the person in the right foreground seen from behind: he now wears a plain black t-shirt with the strap of a black apron at the back of the neck, and has a very short black fade haircut. Everything else stays identical: the man in the navy linen shirt, his hands, the street, the light, the framing."
-  },
-  {
-   "id": "w1e",
-   "n": 2,
-   "refs": [
-    "reels/ini/w1-2.jpg"
-   ],
-   "prompt": "Edit this exact photograph. Change only the person standing in the right foreground: a waiter in a plain black t-shirt and plain black apron. Everything else stays identical: the cashier with glasses, the computer, the light, the framing."
-  }
- ],
+ "fotos": [],
  "cenas": [
   {
-   "id": "v-j1",
-   "inicio": "reels/ini/j1-1.jpg",
-   "prompt": "The waitress glances down at the empty charging dock, then turns her head to the colleague at the right and asks, a bit worried but calm: \"Gente, cadê a maquininha?\" Then she waits for an answer. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Gente, cadê a maquininha?\"",
+   "id": "v-r1b",
+   "inicio": "reels/ini/r1-1.jpg",
+   "prompt": "The waiter, holding a closed menu, looks toward the bar at the left, shakes his head slightly and tells his colleague: \"Na quatro não tá.\" Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Na quatro não tá.\"",
+   "dur": 4,
+   "n": 2
+  },
+  {
+   "id": "v-w1",
+   "inicio": "reels/ini/w1e-1.jpg",
+   "prompt": "The cashier looks up at the waiter, thinks for a second, raises his eyebrows as he remembers, and says: \"Ih... a mesa nove levou.\" The waiter stands still listening. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Ih... a mesa nove levou.\"",
    "dur": 6,
    "n": 2
   },
   {
-   "id": "v-r1",
-   "inicio": "reels/ini/r1-2.jpg",
-   "prompt": "The waiter lifts the menu from the table, sees nothing under it, looks toward the bar at the left, shakes his head slightly and says to his colleague: \"Na quatro não tá.\" Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Na quatro não tá.\"",
+   "id": "v-r2",
+   "inicio": "reels/ini/r2e-2.jpg",
+   "prompt": "The waiter, slightly out of breath, hand on his chest, asks the customer politely: \"Moço, e a maquininha?\" Then he waits for the answer. The customer in the foreground stands still. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Moço, e a maquininha?\"",
+   "dur": 4,
+   "n": 2
+  },
+  {
+   "id": "v-f1",
+   "inicio": "reels/ini/f1e-2.jpg",
+   "prompt": "The customer frowns a little, puzzled, then answers the waiter with a friendly half smile and a small shrug: \"Rapaz, eu paguei em dinheiro.\" The waiter in the foreground stands still listening. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Rapaz, eu paguei em dinheiro.\"",
    "dur": 6,
    "n": 2
   },
   {
-   "id": "v-s1",
-   "inicio": "reels/ini/s1-1.jpg",
-   "prompt": "The cook slowly turns the frosted card terminal in his hand, looks at it for two seconds, puzzled, then turns his head to the kitchen behind and says plainly: \"Achei.\" Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Achei.\"",
-   "dur": 6,
+   "id": "v-s1b",
+   "inicio": "reels/ini/s1-2.jpg",
+   "prompt": "The cook stands still holding the card terminal steady in one hand, looking down at it, puzzled. After two seconds he slowly raises his eyebrows and says to himself, dry and low: \"Achei.\" He keeps his eyes on the terminal the whole time and never turns his head. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Achei.\" Nobody else speaks.",
+   "dur": 4,
    "n": 2
   },
   {
-   "id": "v-s2",
-   "inicio": "reels/ini/s2-2.jpg",
-   "prompt": "The two waiters look down at something in front of them, out of frame. A short silence. The waitress frowns, then says quietly, incredulous: \"No freezer?\" The waiter beside her presses his lips together, holding back a laugh. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"No freezer?\"",
-   "dur": 6,
-   "n": 2
-  },
-  {
-   "id": "v-t1",
-   "inicio": "reels/ini/t1.jpg",
-   "prompt": "Locked-off camera on a tripod, absolutely static. The woman holds her smartphone pointed at the table stand, then taps the phone screen once with her thumb, looks at it and smiles, satisfied, lowering the phone a little. The navy table stand with the QR code in the foreground never moves or changes. Nobody speaks to the camera. No dialogue.",
-   "dur": 6,
-   "n": 2
-  },
-  {
-   "id": "v-s3",
-   "inicio": "reels/ini/s3-1.jpg",
-   "prompt": "The cook, holding the card terminal, looks at his colleague at the right and asks, amused: \"E a maquininha?\" He lifts the terminal slightly while asking, then waits. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"E a maquininha?\"",
-   "dur": 6,
-   "n": 2
-  },
-  {
-   "id": "v-j2",
-   "inicio": "reels/ini/j2-2.jpg",
-   "prompt": "The waitress walks calmly forward carrying the two plates level, turns her head to the left and answers with a light smile, without stopping: \"Deixa no freezer.\" Then she looks ahead and keeps walking out of the frame. The plates and food stay stable. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Deixa no freezer.\"",
-   "dur": 6,
+   "id": "v-s2b",
+   "inicio": "reels/ini/s2-1.jpg",
+   "prompt": "Two restaurant colleagues, adults, look at something in front of them. The waitress says quietly, incredulous: \"No freezer?\" Her colleague holds back a smile. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"No freezer?\"",
+   "dur": 4,
    "n": 2
   }
  ],
  "vozes": [],
- "rodada": 9
+ "rodada": 10
 }
