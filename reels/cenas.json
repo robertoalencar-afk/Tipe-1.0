@@ -41,22 +41,7 @@
    "prompt": "Early evening, calm. Restaurant kitchen, cool practical light. Medium shot from the waist up of the cook from the reference, white chef jacket and dark bandana, standing next to a closed upright stainless steel freezer, holding one plain dark grey card payment terminal upright in his right hand at chest height, his other arm relaxed at his side, looking toward the dining room out of frame on the right, amused. Nobody else near him."
   }
  ],
- "cenas": [
-  {
-   "id": "v-s2k",
-   "inicio": "reels/quadros/s2j-1.jpg",
-   "prompt": "The waitress looks at the cook, frowns, and asks him, incredulous, clearly pronounced: \"Ué. No freezer?\" Then she presses her lips together, holding back a laugh. The cook in the foreground stands still and silent. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Ué. No freezer?\"",
-   "dur": 4,
-   "n": 2
-  },
-  {
-   "id": "v-s2l",
-   "inicio": "reels/quadros/s2j-1.jpg",
-   "prompt": "The waitress asks the cook, surprised, clearly pronounced: \"Dentro do freezer?\" Then she smiles, shaking her head slightly. The cook in the foreground stands still and silent. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Dentro do freezer?\"",
-   "dur": 4,
-   "n": 2
-  }
- ],
+ "cenas": [],
  "vozes": [],
- "rodada": 12
+ "rodada": 13
 }
