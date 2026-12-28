@@ -41,6 +41,20 @@ def fala(v,i,txt):
         time.sleep(35)
     if "erro" in r: print("voz",i,r,flush=True); return
     open(out,"wb").write(base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])); time.sleep(4)
-with ThreadPoolExecutor(3) as ex: list(ex.map(cena,c["cenas"]))
+with ThreadPoolExecutor(6) as ex: list(ex.map(cena,c["cenas"]))
 for v in c.get("vozes",[]):
     for i,t in enumerate(v["falas"],1): fala(v,i,t)
+
+def ouvir(p):  # confere falas e defeitos assistindo ao clipe
+    o=p+".txt"
+    if os.path.exists(o): return
+    mt="audio/wav" if p.endswith("wav") else "video/mp4"
+    q="Transcreva exatamente cada fala em português com o tempo de início e fim em segundos (uma casa decimal). Diga se o sotaque é brasileiro e se a voz soa natural. "+("" if mt=="audio/wav" else "Depois liste, com tempo, qualquer defeito visual (mãos, objetos que surgem ou somem, física errada, texto ou marca visível) e se há música.")+" Responda curto."
+    for m in ["gemini-3.8-flash","gemini-3.5-flash","gemini-2.5-flash"]:
+        r=req(f"{H}/v1/publishers/google/models/{m}:generateContent",{"contents":[{"role":"user","parts":[{"inlineData":{"mimeType":mt,"data":b64(p)}},{"text":q}]}]})
+        if "erro" not in r: break
+    try: t=m+"\n"+"".join(y.get("text","") for y in r["candidates"][0]["content"]["parts"])
+    except Exception: print("ouvir",p,str(r)[:300],flush=True); return
+    open(o,"w").write(t)
+import glob
+with ThreadPoolExecutor(4) as ex: list(ex.map(ouvir,sorted(glob.glob("reels/out/*.mp4")+glob.glob("reels/out/*.wav"))))
