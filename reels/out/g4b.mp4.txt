@@ -1,0 +1,29 @@
+gemini-3.8-flash
+### Transcrição das Falas
+
+* **0.0s – 1.0s:** "Moço!"
+* **1.1s – 2.8s:** "A maquininha!"
+* **3.8s – 5.0s:** "Eu paguei em dinheiro."
+* **4.9s – 5.4s:** "O quê?"
+* **5.5s – 6.6s:** "Em dinheiro."
+* **6.8s – 7.5s:** "Ah."
+
+---
+
+### Análise de Voz
+* **Sotaque:** Português brasileiro padrão.
+* **Naturalidade:** As vozes soam naturais, sem indícios evidentes de síntese artificial.
+
+---
+
+### Defeitos Visuais e Marcas
+
+* **0.0s – 7.8s:** Placa de saída de emergência estilizada no topo da porta e logotipo ilegível/distorcido no avental preto.
+* **0.2s – 1.2s:** A mulher caminha de costas e, no corte/transição seguinte, já aparece virada de frente de forma abrupta.
+* **2.0s – 3.0s:** Deformação geométrica e artefatos de IA na mão direita aberta do garçom ao se aproximar da câmera.
+* **5.0s – 6.5s:** Interpolação instável nos dedos e mãos do garçom ao gesticular surpresa.
+
+---
+
+### Música
+* **Não há música.** Apenas captação de vozes e ruído ambiente.

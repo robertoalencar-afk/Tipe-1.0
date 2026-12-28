@@ -1,0 +1,18 @@
+gemini-3.8-flash
+### Transcrição das Falas
+* **00:00 – 00:01**: "E a maquininha?"
+* **00:01 – 00:03**: "E a maquininha?"
+* **00:03 – 00:05**: "Deixa no freezer."
+
+### Análise Vocal
+* **Sotaque:** Português brasileiro.
+* **Naturalidade:** Soa natural e condizente com o contexto.
+
+### Trilha Sonora
+* **Música:** Não há música, apenas sons ambientes de cozinha.
+
+### Defeitos Visuais
+* **00:00 – 00:03**: Texto distorcido e ilegível na parte superior da maquininha de cartão.
+* **00:03 – 00:05**: Interação anatômica imprecisa das mãos e dedos ao apoiar a maquininha na prateleira do freezer.
+* **00:04 – 00:06**: A maquininha se funde de forma não natural com o interior do freezer ao ser solta.
+* **00:02 – 00:05**: Movimentação ligeiramente rígida e artificial da mulher ao fundo.

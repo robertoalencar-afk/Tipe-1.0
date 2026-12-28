@@ -1,0 +1,9 @@
+gemini-3.8-flash
+- **Transcrição de falas:** Não há falas audíveis no vídeo.
+- **Sotaque e naturalidade:** Inaplicável (ausência de voz falada).
+- **Música:** Não há música audível.
+
+**Defeitos visuais:**
+- **00:00 - 00:02:** Deformações e dedos mal definidos na mão da mulher que acena e na garçonete ao fundo.
+- **00:01 - 00:03:** Movimentação artificial de caminhada com leve deslizamento dos pés pelo chão.
+- **00:02 - 00:03:** A mulher de regata amarela se desloca para a direita com distorção anatômica no braço e ombro.

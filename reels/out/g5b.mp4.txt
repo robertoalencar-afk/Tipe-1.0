@@ -1,0 +1,14 @@
+gemini-3.8-flash
+**Transcrição:**
+* 04.4s - 06.5s: "Achei. Chame os bombeiros."
+
+**Áudio e Voz:**
+* **Sotaque:** Brasileiro.
+* **Naturalidade:** Pouco natural (voz sintética com sincronia labial artificial).
+* **Música:** Não há música.
+
+**Defeitos Visuais:**
+* **01.5s - 02.5s:** A máquina de cartão surge da fumaça com transição física irreal e deformação leve nos dedos.
+* **03.0s - 06.0s:** Teclas da maquininha distorcidas, com números e símbolos ilegíveis típicos de IA.
+* **04.5s - 06.5s:** Movimentação labial artificial com desalinhamento sutil em relação à mandíbula.
+* **06.5s - 07.2s:** Deformação geométrica da máquina e dos dedos ao recolher o braço.

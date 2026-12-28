@@ -1,0 +1,4 @@
+gemini-3.8-flash
+- **Transcrição:** [0.0 - 2.5] "Só que a conta veio errada."
+- **Sotaque brasileiro:** Sim.
+- **Voz natural:** Sim.

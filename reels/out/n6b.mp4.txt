@@ -1,0 +1,8 @@
+gemini-3.8-flash
+- **Transcrição de fala:** Nenhuma fala detectada.
+- **Sotaque / Naturalidade:** Não aplicável (sem áudio/fala).
+- **Música:** Não há música.
+- **Defeitos visuais:**
+  - `00:00 - 00:04`: Dedos da mão direita que seguram a maquininha apresentam distorções e pequenas mutações ao longo do movimento.
+  - `00:00 - 00:04`: Mão esquerda apoiada no encosto da cadeira apresenta articulações e proporções levemente artificiais.
+  - `00:00 - 00:04`: Figuras humanas ao fundo permanecem excessivamente estáticas, com traços e olhares congelados típicos de geração por IA.

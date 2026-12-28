@@ -1,0 +1,17 @@
+gemini-3.8-flash
+### Transcrição
+* **0.0s – 0.9s:** "E a maquininha?"
+* **2.6s – 3.8s:** "Deixa no freezer."
+
+### Voz e Sotaque
+* **Sotaque:** Brasileiro padrão.
+* **Naturalidade:** Soa relativamente natural e fluida.
+
+### Defeitos Visuais
+* **00:00 – 00:02:** Falta de sincronia labial no cozinheiro.
+* **00:03 – 00:06:** Duplicação do objeto; o cozinheiro coloca uma máquina de cartão na geladeira enquanto continua segurando outra idêntica na mão esquerda.
+* **00:02 – 00:04:** Leve distorção nas mãos e nos pratos da garçonete ao passar.
+* **Marcas/Texto:** Nenhum texto legível ou marca real identificável.
+
+### Música
+* Não há música de fundo (apenas ruído ambiente).

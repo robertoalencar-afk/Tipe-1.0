@@ -1,0 +1,17 @@
+gemini-3.8-flash
+### Transcrição
+* **[04.1s - 05.4s]:** "A mesa nove levou!"
+
+### Voz e Sotaque
+* **Sotaque:** Brasileiro.
+* **Naturalidade:** Ligeiramente sintetizada/IA, mas com entonação expressiva razoável.
+
+### Defeitos Visuais
+* **00.0s - 02.0s:** Física inconsistente de papéis flutuando, deformando-se e multiplicando-se na bancada.
+* **00.2s - 03.5s:** Uma gaveta surge e se abre do nada na madeira do balcão.
+* **00.4s - 05.0s:** A gaveta desaparece repentinamente, fundindo-se de volta à mesa.
+* **00.4s - 05.5s:** Texto de legenda sobreposto ("A MESA 9 LEVOU").
+* **00.0s - 07.0s:** Figurantes ao fundo estáticos e com distorções faciais típicas de geração por IA.
+
+### Música
+* Não há música de fundo (apenas voz e efeitos sonoros).

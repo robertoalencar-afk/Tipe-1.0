@@ -1,0 +1,14 @@
+gemini-3.8-flash
+**Transcrição da fala:**
+- **00:03 - 00:05**: "Achei... três..."
+
+**Voz e sotaque:**
+- Sotaque brasileiro; voz soa natural (embora com fala truncada/incompleta).
+
+**Música:**
+- Não há música de fundo.
+
+**Defeitos visuais (artefatos de IA):**
+- **00:01 - 00:07**: Máquina de cartão com botões e visor deformados/incoerentes e dedos da mão com anatomia imperfeita.
+- **00:03 - 00:06**: Texto ininteligível/aleatório gerado por IA na tela (*"a\lb lerme treia nquentia rass"*, *"les q Fointocase quntusa,"*).
+- **00:00 - 00:03**: Fumaça/vapor do freezer se dissipa e movimenta de forma pouco natural.
