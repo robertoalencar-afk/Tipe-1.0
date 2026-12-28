@@ -9,65 +9,31 @@
  ],
  "fotos": [
   {
-   "id": "r1m",
+   "id": "j2f",
    "n": 2,
    "refs": [
-    "reels/refs/mateus.jpg"
+    "reels/ini/j2-2.jpg"
    ],
-   "prompt": "Medium shot from the waist up. The man from the reference is a waiter in uniform. He stands beside a free table in the dining room, holding a closed plain menu in one hand, having just looked under it, head turned toward the bar out of frame on the left, about to speak to a colleague. Guests out of focus far behind him, nobody near him."
-  },
-  {
-   "id": "r2m",
-   "n": 2,
-   "refs": [
-    "reels/refs/mateus.jpg"
-   ],
-   "prompt": "Night, on the sidewalk right outside the restaurant entrance, warm light from the open door behind him. Over-the-shoulder medium shot: the man from the reference is a waiter in uniform, slightly out of breath after hurrying out, talking politely to a customer who is seen only from behind in the left foreground, out of focus, dark greying short hair, navy blue linen shirt. The waiter has one hand on his chest, embarrassed."
-  },
-  {
-   "id": "s2j",
-   "n": 2,
-   "refs": [
-    "reels/refs/joyce.jpg"
-   ],
-   "prompt": "Restaurant kitchen, cool practical light. Medium shot from the waist up of the waitress from the reference, uniform, arms relaxed, facing the cook who is seen only from behind in the right foreground, out of focus, white chef jacket and dark bandana. She looks at him, incredulous, one eyebrow raised, about to speak. Stainless steel shelves behind her."
-  },
-  {
-   "id": "s3n",
-   "n": 2,
-   "refs": [
-    "reels/refs/severino.jpg"
-   ],
-   "prompt": "Early evening, calm. Restaurant kitchen, cool practical light. Medium shot from the waist up of the cook from the reference, white chef jacket and dark bandana, standing next to a closed upright stainless steel freezer, holding one plain dark grey card payment terminal upright in his right hand at chest height, his other arm relaxed at his side, looking toward the dining room out of frame on the right, amused. Nobody else near him."
+   "prompt": "Edit this exact photograph. Change only her mouth: lips gently closed, relaxed neutral expression, listening to someone at the left. Same face, same head angle. Everything else stays identical."
   }
  ],
- "cenas": [],
+ "cenas": [
+  {
+   "id": "k-a",
+   "inicio": "reels/quadros/j2f-1.jpg",
+   "prompt": "The waitress holds the two plates level, listening with her lips closed for one second. Then she says one short sentence to a colleague at the left, relaxed, clearly articulated: \"Deixa no freezer.\" Immediately after the word freezer her lips close and stay closed until the end, with a small closed-mouth smile. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. The word freezer sounds like the Brazilian FRÍ-zer. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Deixa no freezer.\" Nobody else speaks.",
+   "dur": 4,
+   "n": 4
+  },
+  {
+   "id": "k-b",
+   "inicio": "reels/quadros/j2f-2.jpg",
+   "prompt": "The waitress holds the two plates level, listening with her lips closed for one second. Then she answers a colleague at the left: \"Pode deixar no freezer.\" Immediately after the word freezer her lips close and stay closed until the end, with a small closed-mouth smile. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. The word freezer sounds like the Brazilian FRÍ-zer. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Pode deixar no freezer.\" Nobody else speaks.",
+   "dur": 4,
+   "n": 3
+  }
+ ],
  "vozes": [],
- "comparar": [
-  {
-   "id": "w",
-   "arquivos": [
-    "reels/out/a-w-a-2.wav",
-    "reels/out/a-w-b-2.wav",
-    "reels/out/a-v-w1-2.wav",
-    "reels/out/a-w-a-3.wav",
-    "reels/out/a-w-b-3.wav",
-    "reels/out/a-w-b.wav"
-   ],
-   "pergunta": "Você é foneticista. Uma ou mais destas tomadas têm sotaque de Portugal ou soam mistas; compare umas com as outras. Para cada tomada: transcreva, aponte traços fonéticos concretos (chiado, vogais reduzidas, 'levou' como 'l'vou', melodia) e dê nota 0 a 100 para 'brasileiro nativo do Nordeste, natural, sem cara de voz sintética'. Use a escala inteira. Termine com o ranking."
-  },
-  {
-   "id": "j",
-   "arquivos": [
-    "reels/out/j-a.mp4",
-    "reels/out/j-a-3.mp4",
-    "reels/out/v-j2.mp4",
-    "reels/out/j-b-2.mp4",
-    "reels/out/j-a-2.mp4",
-    "reels/out/j-b.mp4"
-   ],
-   "pergunta": "Compare as tomadas da garçonete. Numa ou mais, a palavra freezer sai estranha e a boca se mexe além do que é dito. Para cada tomada: transcreva exatamente, descreva como 'freezer' é pronunciado, em que instante (décimos de segundo) a fala termina e em que instante a boca para de articular. Nota 0 a 100 para pronúncia e 0 a 100 para sincronia labial, usando a escala inteira. Termine com o ranking."
-  }
- ],
- "rodada": 16
+ "comparar": [],
+ "rodada": 17
 }
