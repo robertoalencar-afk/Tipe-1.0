@@ -1,102 +1,89 @@
 {
  "modelo": "veo-3.1-generate-001",
- "evitar": "",
+ "evitar": "exaggerated facial expressions, shouting, looking at camera, morphing, deformed hands, extra fingers, text, subtitles, captions, logos, music",
+ "estilo": "Observational documentary footage, handheld with very small natural sway, one continuous shot, real time. Natural understated behaviour of ordinary people, small gestures, natural blinking, normal speaking volume, relaxed lips. Nobody looks at the camera. Everything in the frame stays consistent, objects do not appear or disappear. Real location sound of a busy restaurant, no music. ",
  "foto_estilo": "Unstaged documentary photograph, vertical 9:16, shot on a full-frame camera with a 35mm lens at f/2.8, available light only, natural skin with pores and slight shine from work, normal everyday Brazilian people, honest relaxed posture, nobody looks at the camera, nothing exaggerated, no glamour, no HDR, no text, no logos, no watermark. Always the same place: a mid-size contemporary seafood restaurant in Fortaleza, Brazil, on a busy Saturday night: whitewashed brick wall, light wood tables without tablecloth, dark wood bar counter, a few simple woven pendant lamps, some plants, guests softly out of focus. Keep the exact face, hair and skin of each person in the reference portraits. All floor staff wear the same uniform: plain black t-shirt and plain black apron, without any print. Correct natural hands with five fingers.",
  "foto_modelos": [
   "gemini-3-pro-image",
-  "gemini-nano-banana-2.1",
-  "gemini-3-pro-image-preview"
+  "gemini-nano-banana-2.1"
  ],
  "fotos": [
   {
-   "id": "j1",
+   "id": "r2e",
    "n": 2,
    "refs": [
-    "reels/refs/joyce.jpg"
+    "reels/ini/r2-2.jpg"
    ],
-   "prompt": "Medium shot from the waist up, camera at eye level slightly to the side. The waitress from the reference stands at the bar counter, one hand flat on the counter beside an EMPTY small black charging dock, head turned three-quarters to the right toward a colleague out of frame, mouth slightly open as if about to ask something, mildly worried. "
+   "prompt": "Edit this exact photograph. Change only the person in the left foreground seen from behind: he now wears a navy blue linen shirt with a collar and has short dark hair with some grey. Everything else stays identical: the waiter, his hands, the door, the light, the framing."
   },
   {
-   "id": "base",
-   "n": 2,
-   "refs": [],
-   "prompt": "Close-up of an empty small black charging dock for a card terminal, with its cable, on the dark wood bar counter, a pen and a stack of blank paper order slips beside it. Nobody in focus; a waitress in black out of focus walks in the background."
-  },
-  {
-   "id": "r1",
+   "id": "f1e",
    "n": 2,
    "refs": [
-    "reels/refs/rafael.jpg"
+    "reels/ini/f1-2.jpg"
    ],
-   "prompt": "Medium shot from the waist up. The waiter from the reference stands beside a free table in the dining room, holding a closed menu in one hand, having just looked under it, head turned toward the bar out of frame on the left, about to speak to a colleague, a little out of breath. Guests out of focus far behind him, nobody near him."
+   "prompt": "Edit this exact photograph. Change only the person in the right foreground seen from behind: he now wears a plain black t-shirt with the strap of a black apron at the back of the neck, and has a very short black fade haircut. Everything else stays identical: the man in the navy linen shirt, his hands, the street, the light, the framing."
   },
   {
-   "id": "w1",
+   "id": "w1e",
    "n": 2,
    "refs": [
-    "reels/refs/wellington.jpg"
+    "reels/ini/w1-2.jpg"
    ],
-   "prompt": "Medium shot across the cashier counter. The young cashier from the reference, navy polo shirt and glasses, sits behind a small plain computer monitor seen from the back, looking up from it toward someone out of frame on the right, eyebrows raised, realizing something. One hand rests on the counter. Whitewashed brick wall behind him, no people."
-  },
-  {
-   "id": "r2",
-   "n": 2,
-   "refs": [
-    "reels/refs/rafael.jpg"
-   ],
-   "prompt": "Night, on the sidewalk right outside the restaurant entrance, warm light from the door behind him. Medium shot from the waist up of the waiter from the reference, slightly out of breath after hurrying out, looking at a customer out of frame on the left, one hand on his chest, polite and embarrassed."
-  },
-  {
-   "id": "f1",
-   "n": 2,
-   "refs": [
-    "reels/refs/francisco.jpg"
-   ],
-   "prompt": "Night, on the sidewalk outside the restaurant, warm light on his face, dark street softly out of focus behind. Medium shot from the waist up of the customer from the reference, navy linen shirt, looking at a waiter out of frame on the right, puzzled, friendly half smile, car keys in one hand, the other hand relaxed."
-  },
-  {
-   "id": "s1",
-   "n": 2,
-   "refs": [
-    "reels/refs/severino.jpg"
-   ],
-   "prompt": "Restaurant kitchen, cool practical light. Medium shot of the cook from the reference, white chef jacket and dark bandana, standing at an open upright stainless steel freezer seen from the side, a light thin cold mist at the shelf, taking out with one hand a plain dark grey card payment terminal, lightly frosted, looking down at it, puzzled."
-  },
-  {
-   "id": "s2",
-   "n": 2,
-   "refs": [
-    "reels/refs/joyce.jpg",
-    "reels/refs/rafael.jpg"
-   ],
-   "prompt": "Restaurant kitchen doorway, cool practical light mixed with warm light from the dining room. Medium two-shot of the waitress and the waiter from the references standing side by side, both looking at something at chest height out of frame on the left, incredulous, holding back a laugh."
-  },
-  {
-   "id": "t1",
-   "n": 2,
-   "refs": [
-    "reels/refs/camila.jpg"
-   ],
-   "prompt": "Table-level photograph. In the foreground, on the light wood table, a small upright matte dark navy acrylic table stand, a flat vertical rectangle about 10 by 17 cm standing on a slim base, front face completely blank plain bright green, facing the camera squarely, tack sharp, filling about 40 percent of the frame width, slightly left of the centre. Behind it, softly out of focus, the young woman from the reference sits at the table holding a smartphone in both hands, its back toward the camera, pointed at the stand, smiling slightly at her phone. A glass of water and a finished plate."
-  },
-  {
-   "id": "s3",
-   "n": 2,
-   "refs": [
-    "reels/refs/severino.jpg"
-   ],
-   "prompt": "Early evening, calm. Restaurant kitchen, cool practical light. Medium shot of the cook from the reference, white chef jacket and dark bandana, beside the closed upright stainless steel freezer, holding a plain dark grey card payment terminal low in one hand, looking toward a colleague out of frame on the right, about to ask a question, amused."
-  },
-  {
-   "id": "j2",
-   "n": 2,
-   "refs": [
-    "reels/refs/joyce.jpg"
-   ],
-   "prompt": "Early evening, calm. Restaurant pass between kitchen and dining room. Medium shot of the waitress from the reference walking, carrying one single white plate of grilled fish and rice in each hand, relaxed, turning her head to the left toward someone out of frame, smiling, about to answer."
+   "prompt": "Edit this exact photograph. Change only the person standing in the right foreground: a waiter in a plain black t-shirt and plain black apron. Everything else stays identical: the cashier with glasses, the computer, the light, the framing."
   }
  ],
- "cenas": [],
+ "cenas": [
+  {
+   "id": "v-j1",
+   "inicio": "reels/ini/j1-1.jpg",
+   "prompt": "The waitress glances down at the empty charging dock, then turns her head to the colleague at the right and asks, a bit worried but calm: \"Gente, cadê a maquininha?\" Then she waits for an answer. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Gente, cadê a maquininha?\"",
+   "dur": 6,
+   "n": 2
+  },
+  {
+   "id": "v-r1",
+   "inicio": "reels/ini/r1-2.jpg",
+   "prompt": "The waiter lifts the menu from the table, sees nothing under it, looks toward the bar at the left, shakes his head slightly and says to his colleague: \"Na quatro não tá.\" Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Na quatro não tá.\"",
+   "dur": 6,
+   "n": 2
+  },
+  {
+   "id": "v-s1",
+   "inicio": "reels/ini/s1-1.jpg",
+   "prompt": "The cook slowly turns the frosted card terminal in his hand, looks at it for two seconds, puzzled, then turns his head to the kitchen behind and says plainly: \"Achei.\" Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Achei.\"",
+   "dur": 6,
+   "n": 2
+  },
+  {
+   "id": "v-s2",
+   "inicio": "reels/ini/s2-2.jpg",
+   "prompt": "The two waiters look down at something in front of them, out of frame. A short silence. The waitress frowns, then says quietly, incredulous: \"No freezer?\" The waiter beside her presses his lips together, holding back a laugh. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"No freezer?\"",
+   "dur": 6,
+   "n": 2
+  },
+  {
+   "id": "v-t1",
+   "inicio": "reels/ini/t1.jpg",
+   "prompt": "Locked-off camera on a tripod, absolutely static. The woman holds her smartphone pointed at the table stand, then taps the phone screen once with her thumb, looks at it and smiles, satisfied, lowering the phone a little. The navy table stand with the QR code in the foreground never moves or changes. Nobody speaks to the camera. No dialogue.",
+   "dur": 6,
+   "n": 2
+  },
+  {
+   "id": "v-s3",
+   "inicio": "reels/ini/s3-1.jpg",
+   "prompt": "The cook, holding the card terminal, looks at his colleague at the right and asks, amused: \"E a maquininha?\" He lifts the terminal slightly while asking, then waits. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"E a maquininha?\"",
+   "dur": 6,
+   "n": 2
+  },
+  {
+   "id": "v-j2",
+   "inicio": "reels/ini/j2-2.jpg",
+   "prompt": "The waitress walks calmly forward carrying the two plates level, turns her head to the left and answers with a light smile, without stopping: \"Deixa no freezer.\" Then she looks ahead and keeps walking out of the frame. The plates and food stay stable. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Deixa no freezer.\"",
+   "dur": 6,
+   "n": 2
+  }
+ ],
  "vozes": [],
- "rodada": 8
+ "rodada": 9
 }
