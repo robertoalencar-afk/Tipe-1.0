@@ -41,7 +41,36 @@
    "prompt": "Early evening, calm. Restaurant kitchen, cool practical light. Medium shot from the waist up of the cook from the reference, white chef jacket and dark bandana, standing next to a closed upright stainless steel freezer, holding one plain dark grey card payment terminal upright in his right hand at chest height, his other arm relaxed at his side, looking toward the dining room out of frame on the right, amused. Nobody else near him."
   }
  ],
- "cenas": [],
+ "cenas": [
+  {
+   "id": "w-a",
+   "inicio": "reels/ini/w1e-1.jpg",
+   "prompt": "The young Brazilian cashier looks up at the waiter, remembers, and tells him simply: \"Foi a mesa nove que levou.\" Then he stays silent. The waiter stands still, listening, silent. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Foi a mesa nove que levou.\"",
+   "dur": 4,
+   "n": 3
+  },
+  {
+   "id": "w-b",
+   "inicio": "reels/ini/w1e-1.jpg",
+   "prompt": "The young Brazilian cashier looks up at the waiter, raises his eyebrows and says: \"Vixe! A mesa nove levou.\" Then he stays silent. The waiter stands still, listening, silent. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Vixe! A mesa nove levou.\"",
+   "dur": 4,
+   "n": 3
+  },
+  {
+   "id": "j-a",
+   "inicio": "reels/ini/j2-2.jpg",
+   "prompt": "The waitress walks calmly forward carrying the two plates level. Mouth closed for the first half second, then she glances to the left and says briefly, relaxed: \"Deixa no frízer.\" Then she closes her lips in a small smile and walks on in silence. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. \"Frízer\" is said the Brazilian way, FREE-zer. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Deixa no frízer.\"",
+   "dur": 4,
+   "n": 3
+  },
+  {
+   "id": "j-b",
+   "inicio": "reels/ini/j2-2.jpg",
+   "prompt": "The waitress stands still for a moment holding the two plates level, listens to a colleague at the left, then answers with a small smile, small lip movement: \"Pode deixar lá no frízer.\" Then her lips stay closed and she smiles. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. \"Frízer\" is said the Brazilian way, FREE-zer. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Pode deixar lá no frízer.\"",
+   "dur": 4,
+   "n": 3
+  }
+ ],
  "vozes": [],
- "rodada": 14
+ "rodada": 15
 }
