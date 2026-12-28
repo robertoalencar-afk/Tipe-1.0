@@ -10,7 +10,7 @@ def req(url,body):
     except urllib.error.HTTPError as e: return {"erro":e.code,"msg":e.read().decode(errors="replace")[:500]}
     except Exception as e: return {"erro":-1,"msg":str(e)[:300]}
 def b64(p): return base64.b64encode(open(p,"rb").read()).decode()
-def img(p): return {"bytesBase64Encoded":b64(p),"mimeType":"image/jpeg"}
+def img(p): return {"bytesBase64Encoded":b64(p),"mimeType":"image/png" if open(p,"rb").read(4)==b"\x89PNG" else "image/jpeg"}
 def cena(x):
     out=f"reels/out/{x['id']}.mp4"
     if os.path.exists(out): return

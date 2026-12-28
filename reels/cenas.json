@@ -7,51 +7,98 @@
   "gemini-3-pro-image",
   "gemini-nano-banana-2.1"
  ],
- "fotos": [],
+ "fotos": [
+  {
+   "id": "r1m",
+   "n": 2,
+   "refs": [
+    "reels/refs/mateus.jpg"
+   ],
+   "prompt": "Medium shot from the waist up. The man from the reference is a waiter in uniform. He stands beside a free table in the dining room, holding a closed plain menu in one hand, having just looked under it, head turned toward the bar out of frame on the left, about to speak to a colleague. Guests out of focus far behind him, nobody near him."
+  },
+  {
+   "id": "r2m",
+   "n": 2,
+   "refs": [
+    "reels/refs/mateus.jpg"
+   ],
+   "prompt": "Night, on the sidewalk right outside the restaurant entrance, warm light from the open door behind him. Over-the-shoulder medium shot: the man from the reference is a waiter in uniform, slightly out of breath after hurrying out, talking politely to a customer who is seen only from behind in the left foreground, out of focus, dark greying short hair, navy blue linen shirt. The waiter has one hand on his chest, embarrassed."
+  },
+  {
+   "id": "s2j",
+   "n": 2,
+   "refs": [
+    "reels/refs/joyce.jpg"
+   ],
+   "prompt": "Restaurant kitchen, cool practical light. Medium shot from the waist up of the waitress from the reference, uniform, arms relaxed, facing the cook who is seen only from behind in the right foreground, out of focus, white chef jacket and dark bandana. She looks at him, incredulous, one eyebrow raised, about to speak. Stainless steel shelves behind her."
+  },
+  {
+   "id": "s3n",
+   "n": 2,
+   "refs": [
+    "reels/refs/severino.jpg"
+   ],
+   "prompt": "Early evening, calm. Restaurant kitchen, cool practical light. Medium shot from the waist up of the cook from the reference, white chef jacket and dark bandana, standing next to a closed upright stainless steel freezer, holding one plain dark grey card payment terminal upright in his right hand at chest height, his other arm relaxed at his side, looking toward the dining room out of frame on the right, amused. Nobody else near him."
+  }
+ ],
  "cenas": [
   {
-   "id": "v-r1b",
-   "inicio": "reels/ini/r1-1.jpg",
-   "prompt": "The waiter, holding a closed menu, looks toward the bar at the left, shakes his head slightly and tells his colleague: \"Na quatro não tá.\" Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Na quatro não tá.\"",
+   "id": "v-r1m1",
+   "inicio": "reels/quadros/r1m-1.jpg",
+   "prompt": "The waiter looks toward the bar at the left, shakes his head slightly and tells his colleague: \"Na quatro não tá.\" Then he waits, looking around. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Na quatro não tá.\" Before and after it, only silence and room sound.",
    "dur": 4,
-   "n": 2
+   "n": 1
   },
   {
-   "id": "v-w1",
-   "inicio": "reels/ini/w1e-1.jpg",
-   "prompt": "The cashier looks up at the waiter, thinks for a second, raises his eyebrows as he remembers, and says: \"Ih... a mesa nove levou.\" The waiter stands still listening. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Ih... a mesa nove levou.\"",
+   "id": "v-r1m2",
+   "inicio": "reels/quadros/r1m-2.jpg",
+   "prompt": "The waiter looks toward the bar at the left, shakes his head slightly and tells his colleague: \"Na quatro não tá.\" Then he waits, looking around. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Na quatro não tá.\" Before and after it, only silence and room sound.",
+   "dur": 4,
+   "n": 1
+  },
+  {
+   "id": "v-r2m1",
+   "inicio": "reels/quadros/r2m-1.jpg",
+   "prompt": "The waiter asks the customer politely, a little out of breath: \"Moço, e a maquininha?\" Then he waits for the answer in silence. The customer in the foreground stands still. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Moço, e a maquininha?\" Before and after it, only silence and room sound.",
    "dur": 6,
-   "n": 2
+   "n": 1
   },
   {
-   "id": "v-r2",
-   "inicio": "reels/ini/r2e-2.jpg",
-   "prompt": "The waiter, slightly out of breath, hand on his chest, asks the customer politely: \"Moço, e a maquininha?\" Then he waits for the answer. The customer in the foreground stands still. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Moço, e a maquininha?\"",
-   "dur": 4,
-   "n": 2
-  },
-  {
-   "id": "v-f1",
-   "inicio": "reels/ini/f1e-2.jpg",
-   "prompt": "The customer frowns a little, puzzled, then answers the waiter with a friendly half smile and a small shrug: \"Rapaz, eu paguei em dinheiro.\" The waiter in the foreground stands still listening. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Rapaz, eu paguei em dinheiro.\"",
+   "id": "v-r2m2",
+   "inicio": "reels/quadros/r2m-2.jpg",
+   "prompt": "The waiter asks the customer politely, a little out of breath: \"Moço, e a maquininha?\" Then he waits for the answer in silence. The customer in the foreground stands still. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Moço, e a maquininha?\" Before and after it, only silence and room sound.",
    "dur": 6,
-   "n": 2
+   "n": 1
   },
   {
-   "id": "v-s1b",
-   "inicio": "reels/ini/s1-2.jpg",
-   "prompt": "The cook stands still holding the card terminal steady in one hand, looking down at it, puzzled. After two seconds he slowly raises his eyebrows and says to himself, dry and low: \"Achei.\" He keeps his eyes on the terminal the whole time and never turns his head. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Achei.\" Nobody else speaks.",
+   "id": "v-s2j1",
+   "inicio": "reels/quadros/s2j-1.jpg",
+   "prompt": "The waitress listens for a second, frowns slightly and asks the cook, incredulous, quietly: \"No freezer?\" Then she presses her lips together, holding back a laugh. The cook in the foreground stands still. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"No freezer?\" Before and after it, only silence and room sound.",
    "dur": 4,
-   "n": 2
+   "n": 1
   },
   {
-   "id": "v-s2b",
-   "inicio": "reels/ini/s2-1.jpg",
-   "prompt": "Two restaurant colleagues, adults, look at something in front of them. The waitress says quietly, incredulous: \"No freezer?\" Her colleague holds back a smile. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"No freezer?\"",
+   "id": "v-s2j2",
+   "inicio": "reels/quadros/s2j-2.jpg",
+   "prompt": "The waitress listens for a second, frowns slightly and asks the cook, incredulous, quietly: \"No freezer?\" Then she presses her lips together, holding back a laugh. The cook in the foreground stands still. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"No freezer?\" Before and after it, only silence and room sound.",
    "dur": 4,
-   "n": 2
+   "n": 1
+  },
+  {
+   "id": "v-s3n1",
+   "inicio": "reels/quadros/s3n-1.jpg",
+   "prompt": "The cook raises the card terminal a little and asks a colleague at the right, amused: \"E a maquininha?\" Then he waits for the answer, holding the terminal steady. Nobody else enters the frame. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"E a maquininha?\" Before and after it, only silence and room sound.",
+   "dur": 4,
+   "n": 1
+  },
+  {
+   "id": "v-s3n2",
+   "inicio": "reels/quadros/s3n-2.jpg",
+   "prompt": "The cook raises the card terminal a little and asks a colleague at the right, amused: \"E a maquininha?\" Then he waits for the answer, holding the terminal steady. Nobody else enters the frame. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"E a maquininha?\" Before and after it, only silence and room sound.",
+   "dur": 4,
+   "n": 1
   }
  ],
  "vozes": [],
- "rodada": 10
+ "rodada": 11
 }
