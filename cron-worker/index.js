@@ -6,10 +6,11 @@
 //   a cada 5 minutos: POST /api/public/instagram/publicar (post aprovado da agenda do Instagram)
 //   a cada 5 minutos: POST /api/public/implantacao/lembretes (Lebre: boas-vindas e lembretes da implantação)
 //   dias úteis 9h10 (Fortaleza): POST /api/public/prospeccao/email-diario (lote de prospecção)
+//     (na Cloudflare os dias vão de 1 = domingo a 7 = sábado, então 2-6 é segunda a sexta)
 const JOBS = {
   "* * * * *": ["/api/public/pdv/sync", "/api/internal/fiscal/process", "/api/public/menu/review"],
   "*/5 * * * *": ["/api/public/payments/reconcile", "/api/public/instagram/publicar", "/api/public/implantacao/lembretes"],
-  "10 12 * * 1-5": ["/api/public/prospeccao/email-diario"],
+  "10 12 * * 2-6": ["/api/public/prospeccao/email-diario"],
 };
 
 export default {
