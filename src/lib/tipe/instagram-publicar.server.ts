@@ -9,7 +9,8 @@ const PAGINA = "1445302748676142";
 const BASE = "https://tipe.digital/social/";
 
 type Entrada = { quando: string; post: string };
-type Post = { type?: string; images: string[]; caption_file: string };
+// capa_ms: instante do Reel (em milissegundos) que vira a capa no perfil.
+type Post = { type?: string; images: string[]; caption_file: string; capa_ms?: number };
 
 const AGENDA = import.meta.glob("/social-posts/agenda.json", {
   eager: true,
@@ -70,12 +71,13 @@ async function esperaTodos(token: string, ids: string[]) {
   if (pendentes.length) throw new Error(`processamento demorou demais ${pendentes.join(",")}`);
 }
 
-function item(f: string, carrossel: boolean): Record<string, string> {
+export function item(f: string, carrossel: boolean, capaMs?: number): Record<string, string> {
   const video = f.endsWith(".mp4");
   const p: Record<string, string> = video
     ? { video_url: BASE + f, media_type: carrossel ? "VIDEO" : "REELS" }
     : { image_url: BASE + f };
   if (carrossel) p["is_carousel_item"] = "true";
+  else if (video && capaMs) p["thumb_offset"] = String(capaMs);
   return p;
 }
 
@@ -133,7 +135,7 @@ export async function publicarAgendado(agora = new Date(), teste = false) {
         await call(
           token,
           `${ig}/media`,
-          { ...item(cfg.images[0] ?? "", false), caption: cap },
+          { ...item(cfg.images[0] ?? "", false, cfg.capa_ms), caption: cap },
           true,
         )
       )["id"],

@@ -28,10 +28,11 @@ def espera(cid, n=60):
         if s == "FINISHED": return
         if s == "ERROR": print("ERRO no processamento", cid, call(cid, {"fields": "status"})); sys.exit(1)
         time.sleep(5)
-def item(f, carrossel):
+def item(f, carrossel, capa_ms=None):
     p = {"video_url": BASE + f, "media_type": "VIDEO"} if f.endswith(".mp4") else {"image_url": BASE + f}
     if carrossel: p["is_carousel_item"] = "true"
     elif f.endswith(".mp4"): p["media_type"] = "REELS"
+    if capa_ms and p.get("media_type") == "REELS": p["thumb_offset"] = str(capa_ms)
     return p
 def recentes():
     return call(f"{ig}/media", {"fields": "caption,timestamp", "limit": "25"}).get("data", [])
@@ -49,7 +50,7 @@ def publicar(nome):
             k = call(f"{ig}/media", item(f, True), True)["id"]; espera(k); kids.append(k)
         cid = call(f"{ig}/media", {"media_type": "CAROUSEL", "children": ",".join(kids), "caption": cap}, True)["id"]
     else:
-        p = item(arqs[0], False); p["caption"] = cap; cid = call(f"{ig}/media", p, True)["id"]
+        p = item(arqs[0], False, cfg.get("capa_ms")); p["caption"] = cap; cid = call(f"{ig}/media", p, True)["id"]
     espera(cid)
     print("Publicado:", nome, call(f"{ig}/media_publish", {"creation_id": cid}, True))
 if os.environ.get("AGENDA") == "1":
