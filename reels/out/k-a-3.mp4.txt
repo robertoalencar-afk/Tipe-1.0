@@ -1,0 +1,24 @@
+gemini-3.8-flash
+### Transcrição
+- **0.0s – 0.9s**: "Deixa no freezer."
+- **1.0s – 2.0s**: "Deixa no freezer, né?"
+
+---
+
+### Análise Linguística e Labial
+- **Sotaque**: Brasil. Vogais abertas e cadência típica brasileira, sem traços europeus ou mistura.
+- **Pronúncia de "freezer"**: Padrão do português brasileiro natural, sem estranheza.
+- **Movimento Labial**: A boca inicia sincronizada, mas continua se mexendo levemente entre 2.0s e 2.6s após o término da fala.
+
+---
+
+### Notas (Escala Centralizada 0–10)
+- **Sotaque**: 7/10
+- **Pronúncia**: 7/10
+- **Sincronia Labial**: 6/10
+
+---
+
+### Defeitos Visuais e Áudio
+- **00:00 – 00:03**: Leve deformação nos dedos da mão direita que segura o prato e distorções faciais sutis nos clientes ao fundo geradas por IA.
+- **Música**: Ausente (apenas ruído de fundo do ambiente).

@@ -1,0 +1,19 @@
+gemini-3.8-flash
+**Transcrição:**
+* 00:00.0 – 00:01.8: "Pode deixar no freezer."
+* 00:02.2 – 00:03.3: "(Pode deixar no freezer)" [eco/segunda voz baixa]
+
+**Análise Linguística:**
+* **Sotaque:** Brasil. Vogais abertas e palatização típica brasileira. Sem traços de Portugal ou mistura.
+* **Pronúncia:** Natural. A palavra "freezer" segue a fonologia padrão do português brasileiro.
+* **Movimento Labial:** A boca para de se mover antes do término da primeira frase e permanece imóvel com um sorriso durante a repetição final.
+
+**Notas (escala comprimida):**
+* Sotaque: 7/10
+* Pronúncia: 7/10
+* Sincronia labial: 4/10
+
+**Defeitos Visuais:**
+* **00:01.5 – 00:03.5:** Braço e prato que entram pela borda esquerda apresentam distorções e fusões típicas de geração por IA.
+* **00:00.0 – 00:03.5:** Pequenas deformações nos dedos que seguram os pratos e nos rostos dos clientes ao fundo.
+* **Música:** Ausente (apenas ruído ambiente).

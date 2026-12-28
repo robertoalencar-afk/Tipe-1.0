@@ -1,0 +1,22 @@
+gemini-3.8-flash
+### Transcrição
+* **0.6s – 1.8s**: "Deixa no freezer."
+
+### Análise de Áudio e Fala
+* **Sotaque:** **Portugal** (vogais reduzidas e cadência típica do português europeu). Não há mistura evidente com o brasileiro.
+* **Pronúncia:** A palavra *"freezer"* soa com entonação aportuguesada/europeia levemente sintética, mas compreensível.
+* **Movimento Labial:** A boca começa a se mexer antes do áudio iniciar e continua articulando após a fala terminar.
+
+### Avaliações (Escala 0 a 10)
+* **Sotaque:** 6.5/10
+* **Pronúncia:** 6.0/10
+* **Sincronia Labial:** 4.5/10
+
+### Defeitos Visuais
+* **0.0s – 0.3s:** Braço/prato surge abruptamente no canto inferior esquerdo.
+* **0.0s – 0.3s:** Deformações anatômicas típicas de IA nas mãos e dedos segurando os pratos, além de leve mutação nos alimentos.
+* **0.0s – 0.3s:** Rostos e membros distorcidos nas pessoas ao fundo.
+* **Texto/Marcas:** Nenhuma visível.
+
+### Música
+* **Não há música**, apenas som ambiente de restaurante.

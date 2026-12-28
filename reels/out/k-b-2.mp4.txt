@@ -1,0 +1,19 @@
+gemini-3.8-flash
+**Transcrição:**
+- 0.0s – 1.2s: "Pode deixar no freezer."
+
+**Análise de Áudio e Fala:**
+- **Sotaque:** Brasil. Vogais abertas, cadência tipicamente brasileira, sem traços europeus ou mistura.
+- **Pronúncia:** Natural; a palavra "freezer" é dita com a fonética comum no Brasil ("frízer").
+- **Sincronia labial:** A boca articula no início da frase, mas fecha em um sorriso antes do término total do áudio (por volta de 1.0s).
+
+**Notas (0 a 10):**
+- Sotaque: 7
+- Pronúncia: 7
+- Sincronia labial: 6
+
+**Defeitos Visuais:**
+- **0.0s – 0.3s:** Dedos da garçonete levemente fundidos à borda dos pratos e detalhes da comida com pequenas distorções de geração por IA.
+- **0.0s – 0.3s:** Rostos e movimentos dos clientes ao fundo apresentam leve inconsistência e desfoque artificial.
+- **Texto/Marca:** Não há marcas visíveis.
+- **Música:** Ausente (apenas ruído ambiente e voz).

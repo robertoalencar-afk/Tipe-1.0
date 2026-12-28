@@ -1,0 +1,26 @@
+gemini-3.8-flash
+### Transcrição
+* **0.0 - 1.3s**: "Pode deixar no freezer." (garçonete)
+* **1.4 - 2.5s**: "Pode deixar onde achares..." (voz ao fundo)
+
+---
+
+### Análise de Fala e Sotaque
+* **Origem do Sotaque**: Mistura. A fala principal ("Pode deixar no freezer") apresenta cadência e vogais abertas típicas do **Brasil**. A voz de fundo apresenta redução vocálica característica de **Portugal**.
+* **Pronúncia de "freezer"**: Soou natural ao padrão brasileiro ("frízer"), sem distorções estranhas.
+* **Movimento Labial**: A boca continua se articulando e gesticulando levemente após o término da primeira frase (entre 1.4s e 2.2s), enquanto a voz de fundo soa.
+
+---
+
+### Notas (Escala 0 a 10)
+* **Sotaque**: 6.5/10 (compreensível, mas há sobreposição de variantes regionais distintas)
+* **Pronúncia**: 7.0/10 (clara, fonética condizente)
+* **Sincronia Labial**: 5.5/10 (movimentos residuais da boca sem emissão correspondente da personagem)
+
+---
+
+### Defeitos Visuais e Áudio
+* **0.0 - 3.0s**: Dedos da mão direita e esquerda fundem-se sutilmente às bordas dos pratos (artefato de IA).
+* **0.2 - 0.5s / 2.0 - 3.0s**: Prato fantasma/duplicado surge e flutua no canto inferior esquerdo da tela.
+* **0.0 - 3.0s**: Rosto e garfo do cliente sentado à esquerda apresentam deformação física ao comer.
+* **Música**: Não há música; apenas ruído ambiente de restaurante.
