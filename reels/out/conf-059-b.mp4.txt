@@ -1,0 +1,70 @@
+gemini-3.8-flash
+Como diretor de criação, aqui está a análise técnica e criativa do Reel:
+
+---
+
+### 1. Transcrição das falas com minutagem
+
+* **00:00 – 00:02** | *"Sabe por que a conta demora tanto?"*
+* **00:02 – 00:03** | *"Olha só."*
+* **00:03 – 00:05** | *"A mesa pediu a conta."*
+* **00:05 – 00:06** | *"O garçom foi buscar."*
+* **00:06 – 00:09** | *"Só que a conta veio errada."*
+* **00:09 – 00:11** | *"Volta pro caixa."*
+* **00:11 – 00:12** | *"E cadê a maquininha?"*
+* **00:12 – 00:14** | *"Achou."*
+* **00:14 – 00:16** | *"Mas tá sem sinal."*
+* **00:16 – 00:18** | *"Enquanto isso, fila na porta."*
+* **00:18 – 00:19** | *"E o cliente?"*
+* **00:20 – 00:21** | *"Foi embora."*
+* **00:21 – 00:23** | *"Agora volta tudo."*
+* **00:23 – 00:24** | *"A mesa pediu a conta."*
+* **00:24 – 00:26** | *"E pagou."*
+* **00:26 – 00:28** | *"Ali mesmo, no QR."*
+* **00:29 – 00:31** | *"Pronto. Não caiu mais nada."*
+
+---
+
+### 2. Análise das legendas vs. áudio
+
+* **Omissões de texto falado:**
+  * Em **00:00**, a locução diz *"Sabe por que a conta demora tanto? Olha só."*, mas a tela mostra apenas *"Por que a conta demora tanto?"*. Falta o gancho completo.
+  * Em **00:25**, o dominó traz gravado *"E pagou"*, mas não há legenda dinâmica central padronizada como no restante do vídeo.
+  * Em **00:29**, o locutor fala *"Pronto. Não caiu mais nada."*, mas a legenda só exibe *"Não caiu mais nada."*, engolindo o *"Pronto"*.
+* **Sincronia:** A entrada e saída das legendas está precisa e bem ritmada com os cortes rápidos.
+
+---
+
+### 3. Avaliação do áudio
+
+* **Voz e volume:** Locução consistente, bem equalizada e dicção clara em toda a extensão, sem variações bruscas de ganho entre os takes.
+* **Cortes e estalos:** Sem estalos (*pops/clicks*) de edição nas transições de voz.
+* **Foley e trilha:** Os efeitos sonoros dos dominós caindo e a ambiência de restaurante sustentam bem a dinâmica e dão sensação de ritmo crescente.
+
+---
+
+### 4. Defeitos visuais visíveis em velocidade normal
+
+O vídeo utiliza geração por IA e exibe os artefatos típicos dessa tecnologia:
+
+* **00:03 – 00:04:** A mão da cliente estalando os dedos tem deformação anatômica evidente (dedos borrados e articulação estranha).
+* **00:10 – 00:11:** Os garçons manuseando pratos/talheres no balcão têm dedos que se fundem à louça e movimentos incoerentes de braço.
+* **00:12 – 00:15:** A garçonete segurando a maquininha para o alto tem a mão visivelmente deformada ao redor do aparelho. Os figurantes sentados atrás dela têm rostos estáticos, derretidos e olhar vago (*uncanny valley*).
+* **00:16 – 00:17:** A mulher olhando o relógio tem o pulso e o mostrador do relógio deformados.
+* **00:30 – 00:32:** A mão da garçonete acenando na despedida apresenta dedos colados/espessos demais.
+
+---
+
+### 5. Clareza da narrativa e tom
+
+* **Clareza:** Excelente. A metáfora do efeito dominó é perfeita para donos de restaurante, pois sintetiza em 30 segundos o atrito operacional clássico (garçom preso, maquininha sem sinal, fila travada, perda de receita).
+* **Humor:** A dramatização do garçom no caixa e da garçonete em cima da cadeira buscando sinal no teto gera identificação cômica imediata (*"quem nunca viveu isso?"*).
+* **Resolução comercial:** A quebra do dominó pelo totem do QR code comunica o benefício do produto instantaneamente.
+
+---
+
+### As 3 correções mais importantes
+
+1. **Regenerar/corrigir os planos com mãos em evidência (00:03, 00:12 e 00:31):** Mãos com dedos extras ou fundidos gritam amadorismo de IA e tiram a atenção do produto. Vale fazer *inpainting* ou trocar por planos fechados reais/melhores.
+2. **Alinhar as legendas com o áudio exato (00:00 e 00:29):** Incluir *"Sabe por que..."* no início e *"Pronto"* no final para que usuários assistindo no mudo ou com áudio baixo tenham 100% da experiência de retenção.
+3. **Refinar a integração do totem no dominó (00:25):** O totem da TIPE surge de forma muito abrupta na bancada dos dominós; uma animação 3D mais integrada com sombra de contato e impacto físico tornaria o "freio" do efeito dominó visualmente mais satisfatório.
