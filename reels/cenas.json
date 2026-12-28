@@ -178,9 +178,21 @@
    "id": "n9b",
    "dur": 4,
    "prompt": "Four happy Brazilian friends leave a restaurant dinner table laughing and walk past the camera, one of them waves goodbye to a smiling waitress in a black apron who waves back. Warm, joyful, smooth gliding camera. No dialogue."
+  },
+  {
+   "id": "n2c",
+   "n": 2,
+   "dur": 4,
+   "prompt": "Medium shot from the front, chest height. A young waiter in a black apron walks fast toward the camera between crowded tables, holding a closed brown leather bill folder against his chest with one hand from the very first frame, the other hand politely asking for passage, turning his shoulders to fit between two chairs. The camera pulls back in front of him. Natural body movement. No dialogue."
+  },
+  {
+   "id": "n8c",
+   "n": 2,
+   "dur": 4,
+   "prompt": "Night. Medium close-up, waist up, at the restaurant entrance. A well-dressed Brazilian couple tired of waiting: he looks at his watch and sighs, she shakes her head, they look at each other, turn their backs and step out of the frame toward the dark street, leaving the open doorway empty. Feet are never visible. Static camera, natural walking weight. No dialogue."
   }
  ],
- "rodada": 5,
+ "rodada": 6,
  "vozes": [
   {
    "id": "d",
