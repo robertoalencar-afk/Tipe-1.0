@@ -1,7 +1,7 @@
 {
  "modelo": "veo-3.1-fast-generate-001",
  "evitar": "text, subtitles, captions, logos, brand names, watermark, music, distorted hands, extra fingers",
- "estilo": "Vertical 9:16 live-action cinematic shot, photoreal, shot on 35mm film with soft grain, warm low-key practical lighting, shallow depth of field, real Brazilian people, a busy charming upscale restaurant in Fortaleza, Brazil, on a Saturday night (wood, plants, woven pendant lamps). No on-screen text, no subtitles, no logos, no brand names, no music, only natural location sound.",
+ "estilo": "Vertical 9:16 live-action cinematic shot, photoreal, full-bleed frame edge to edge, no film borders, no letterbox, warm low-key practical lighting, shallow depth of field, real Brazilian people, a busy charming upscale restaurant in Fortaleza, Brazil, on a Saturday night (wood, plants, woven pendant lamps). No on-screen text, no subtitles, no logos, no brand names, no music, only natural location sound.",
  "cenas": [
   {
    "id": "g1",
@@ -116,6 +116,68 @@
    "id": "p1",
    "dur": 4,
    "prompt": "Empty background plate: view along a dark polished wooden table top at table height, a busy warm restaurant completely out of focus behind it, big soft bokeh of woven pendant lamps, plants and people moving. The table top is totally empty. Camera locked off on a tripod, absolutely static. No dialogue."
+  },
+  {
+   "id": "g3b",
+   "n": 2,
+   "dur": 8,
+   "refs": [
+    "reels/refs/wellington.jpg"
+   ],
+   "prompt": "Behind the restaurant cashier counter, the young cashier from the reference image, glasses and navy polo shirt, frantically searches under stacks of small blank paper order slips on the counter, slips flying in the air, then opens a drawer. Waiting customers stand in line, arms crossed. After two seconds he freezes, looks up with wide eyes and shouts once in natural Brazilian Portuguese: \"A mesa nove levou!\" Then he covers his mouth with his hand. No money, no banknotes. Handheld camera, comedy."
+  },
+  {
+   "id": "g4b",
+   "n": 2,
+   "dur": 8,
+   "refs": [
+    "reels/refs/rafael.jpg"
+   ],
+   "prompt": "Night, on the sidewalk outside the restaurant, warm street lights, palm trees, no signs. In the foreground a bald man in a light linen shirt and a woman in a green dress walk away from the restaurant toward the camera. Behind them the waiter from the reference image, black t-shirt and black apron, bursts out of the door running and waving, shouting in natural Brazilian Portuguese: \"Moço! A maquininha!\" The man stops, turns around, opens his empty hands and answers, puzzled: \"Eu paguei em dinheiro!\" The waiter freezes with an open mouth. Only these two lines are spoken. Energetic handheld camera, comedy."
+  },
+  {
+   "id": "g5b",
+   "n": 2,
+   "dur": 8,
+   "refs": [
+    "reels/refs/severino.jpg"
+   ],
+   "prompt": "Medium shot. The restaurant kitchen, cool light. The chef from the reference image, white jacket and dark bandana, serious, has just opened a stainless steel freezer and thick cold vapour rolls around him. In silence he pulls out a generic matte dark-grey payment card terminal with a keypad and a blank dark screen, no logo, covered in white frost. He looks at it for two silent seconds, then slowly looks straight into the lens, completely deadpan, and says only one word in natural Brazilian Portuguese, calm deep voice: \"Achei.\" Then he stays silent, holding the look until the end. He never smiles. Very slow push-in. Dry comedy."
+  },
+  {
+   "id": "g8b",
+   "n": 2,
+   "dur": 8,
+   "refs": [
+    "reels/refs/severino.jpg",
+    "reels/refs/joyce.jpg"
+   ],
+   "prompt": "Restaurant kitchen. A tall upright stainless steel freezer stands with its door open on the left, cold vapour. The chef from the reference image, white jacket and dark bandana, holds a generic matte dark-grey payment card terminal with a keypad and a blank dark screen, no logo, frosted, and asks in natural Brazilian Portuguese: \"E a maquininha?\" The waitress from the reference image, black t-shirt and black apron, hair in a high bun, relaxed and smiling, walks past behind him carrying two plates and answers without stopping: \"Deixa no freezer.\" The chef shrugs, puts the terminal on a shelf inside the upright freezer and firmly shuts the tall steel door. Static camera, dry comedy."
+  },
+  {
+   "id": "n5b",
+   "dur": 4,
+   "prompt": "Behind a bar counter, three waiters in black aprons search in different directions at once, opening drawers, lifting trays and looking under things, bumping into each other. Fast physical comedy, handheld. No dialogue."
+  },
+  {
+   "id": "n6b",
+   "dur": 4,
+   "prompt": "A waitress in a black apron stands on a chair in the middle of the busy dining room at night, stretching her arm up as high as possible, holding a generic grey card payment terminal toward the ceiling, searching for signal, turning slowly, frustrated, while seated customers around look up at her. Low angle medium shot, comedy. No dialogue."
+  },
+  {
+   "id": "n7b",
+   "dur": 4,
+   "prompt": "Night. At the restaurant entrance a long line of impatient well-dressed Brazilian people waits just inside the door, a woman in front checks her wristwatch, a man behind her sighs with arms crossed, others lean out to see. Slow dolly along the line. No dialogue."
+  },
+  {
+   "id": "n8b",
+   "dur": 4,
+   "prompt": "Night. A couple waiting at the restaurant entrance gives up: she shakes her head, takes his arm, they turn around and walk away from the camera, out of the door into the dark street. The camera stays inside. The open doorway is left empty. No dialogue."
+  },
+  {
+   "id": "n9b",
+   "dur": 4,
+   "prompt": "Four happy Brazilian friends leave a restaurant dinner table laughing and walk past the camera, one of them waves goodbye to a smiling waitress in a black apron who waves back. Warm, joyful, smooth gliding camera. No dialogue."
   }
  ],
  "vozes": [
@@ -128,7 +190,7 @@
     "Sabe por que a conta demora tanto? Olha só.",
     "A mesa pediu a conta.",
     "O garçom foi buscar.",
-    "Aí... a conta veio errada.",
+    "Só que a conta veio errada.",
     "Volta pro caixa.",
     "E cadê a maquininha?",
     "Achou. Mas tá sem sinal.",

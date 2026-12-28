@@ -1,4 +1,0 @@
-gemini-3.8-flash
-- **Transcrição:** "Raí, a conta veio errada." (0.0s - 2.1s)
-- **Sotaque:** Brasileiro.
-- **Naturalidade:** Soa sintética (voz gerada por inteligência artificial/TTS).
