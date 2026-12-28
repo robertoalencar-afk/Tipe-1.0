@@ -1,0 +1,13 @@
+gemini-3.8-flash
+**Transcrição:**
+* 0.5s - 1.8s: "Dentro do freezer?"
+
+**Áudio:**
+* **Sotaque:** Brasileiro.
+* **Naturalidade:** Soa natural.
+* **Música:** Não há música.
+
+**Defeitos visuais:**
+* **0.0s - 0.2s:** Deformação artificial e olhos excessivamente esbugalhados na expressão facial da mulher.
+* **0.0s - 0.2s:** Mão direita da mulher distorce e borra com movimentos incoerentes.
+* **0.0s - 0.3s:** Geometria inconsistente e pequenas distorções nos potes e utensílios das prateleiras ao fundo (artefatos de IA).

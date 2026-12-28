@@ -1,0 +1,13 @@
+gemini-3.8-flash
+**Transcrição:**
+- 0.0s - 0.5s: "Ué?"
+- 0.9s - 1.8s: "Sem freezer?"
+
+**Áudio:**
+- **Sotaque:** Brasileiro.
+- **Naturalidade:** Entonação coloquial brasileira, porém com leve timbre sintético típico de IA.
+- **Música:** Não há música (apenas ruído ambiente sutil).
+
+**Defeitos visuais:**
+- **0.0s - 1.5s:** Deformação e movimentação não natural dos dedos da mão direita da mulher.
+- **0.7s - 1.8s:** Expressão facial com transição abrupta e distorção artificial ao redor dos lábios e nariz.
