@@ -1,0 +1,13 @@
+gemini-3.8-flash
+**Transcrição da fala:**
+* Não há falas no vídeo (sem diálogo ou locução).
+
+**Sotaque e naturalidade da voz:**
+* Não se aplica (ausência de voz).
+
+**Música:**
+* Não há música (apenas ruído ambiente sutil).
+
+**Defeitos visuais (IA):**
+* **00:00 - 00:03:** Rostos e feições dos clientes sentados ao fundo e nas laterais sofrem distorções e mutações sutis típicas de geração por IA.
+* **00:01 - 00:03:** A mão direita do garçom apresenta deformações e movimentos pouco naturais durante o balanço ao caminhar.

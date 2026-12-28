@@ -1,0 +1,8 @@
+gemini-3.8-flash
+- **Transcrição da fala:** Não há falas identificáveis no áudio (apenas ruído ambiente/murmúrio de restaurante).  
+- **Sotaque / Naturalidade da voz:** Não aplicável (sem diálogo).  
+- **Música:** Não há música de fundo, apenas som ambiente.  
+
+**Defeitos visuais:**
+- **00:00 – 00:01:** A mão direita levantada apresenta deformações e movimentação fluida artificial típica de geração por IA; rostos das pessoas ao fundo exibem distorções leves.
+- **00:01 – 00:03:** A mão direita ao tocar o encosto da cadeira sofre leve distorção morfológica e inconsistência física com o objeto.

@@ -1,0 +1,13 @@
+gemini-3.8-flash
+**Transcrição das falas:**
+- Não há falas no vídeo (0.0s – 3.8s).
+
+**Sotaque e Naturalidade da voz:**
+- Não aplicável (ausência de voz).
+
+**Música:**
+- Não há música detectada (áudio ausente ou apenas ruído ambiente).
+
+**Defeitos visuais:**
+- **0.0s – 0.8s:** Mãos e dedos do homem apresentam leve deformação e inconsistência anatômica ao olhar o relógio.
+- **0.8s – 3.8s:** Movimento de caminhada dos personagens ligeiramente artificial/flutuante (física e interpolação típicas de IA generativa).
