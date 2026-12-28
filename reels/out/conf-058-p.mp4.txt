@@ -1,0 +1,58 @@
+gemini-3.8-flash
+Aqui está a avaliação técnica e criativa do Reel:
+
+---
+
+### 1) Transcrição das falas com minutagem
+
+* **00:00 – 00:02** | **Joyce:** *"Gente, cadê a maquininha?"*
+* **00:04 – 00:05** | **Mateus:** *"Na quatro não tá."*
+* **00:05 – 00:06** | **Wellington (caixa):** *"A mesa nove levou."*
+* **00:07 – 00:08** | **Mateus:** *"Moço, e a maquininha?"*
+* **00:09 – 00:11** | **Cliente da nove:** *"Rapaz, eu... eu paguei em dinheiro."*
+* **00:12 – 00:13** | **Severino (cozinha):** *"Achei."*
+* **00:14 – 00:16** | **Joyce:** *"Ué. No freezer?"* *(risos)*
+* **00:22 – 00:23** | **Severino (cozinha):** *"E a maquininha?"*
+* **00:23 – 00:25** | **Joyce:** *"Deixa no freezer."*
+
+---
+
+### 2) Sincronia e precisão das legendas
+
+* **Precisão textual:** Quase 100% fiel. O único detalhe é aos **00:09–00:11**, onde o cliente hesita/gagueja (*"Rapaz, eu... eu paguei em dinheiro"*), mas a legenda limpa para *"Rapaz, eu paguei em dinheiro"* (o que funciona bem para legibilidade rápida).
+* **Timing/Entrada:** Os balões simulam mensagens de grupo de equipe e entram no corte. Porém, aos **00:05** (Wellington) e **00:07** (Mateus), o balão aparece frações de segundo antes da boca começar a articular a primeira sílaba. Ajustar a entrada dos balões rigorosamente no primeiro ataque vocal.
+
+---
+
+### 3) Avaliação de áudio
+
+* **Volumes díspares entre personagens:** A voz do Wellington (**00:05**) está abafada e com ganho visivelmente abaixo dos demais. A voz do cliente na rua (**00:09**) tem acústica seca demais, destoando da ambiência externa.
+* **Naturalidade das vozes:** O tom de voz do Severino (**00:12** e **00:22**) soa excessivamente sintético/TTS, sem a projeção natural de quem fala dentro de uma cozinha industrial com coifas e panelas.
+* **Risada artificial:** A risada da Joyce aos **00:15–00:16** soa desconectada da fala anterior, com corte de cauda de áudio meio abrupto.
+* **Trilha e ambiência:** Falta uma virada sonora clara aos **00:17**. O vídeo sai da comédia/caos para a apresentação do produto sem um *sound cue* ou início de trilha que valorize a sensação de "problema resolvido".
+
+---
+
+### 4) Defeitos visuais em velocidade normal
+
+O vídeo utiliza geração/animação por IA e entrega alguns artefatos evidentes:
+
+* **00:04 – 00:05 (Mateus):** O movimento da boca é mínimo para a frase pronunciada; a mandíbula quase não articula *"não tá"*.
+* **00:08 – 00:11 (Cliente):** Olhar e sobrancelhas congelados enquanto apenas a boca se deforma para falar (*uncanny valley* evidente).
+* **00:12 – 00:13 (Severino na cozinha):** O giro da cabeça é rígido e a mão que segura a máquina de cartão apresenta textura borrada e dedos estáticos típicos de IA.
+* **00:14 – 00:16 (Joyce rindo):** A transição da expressão de dúvida para o riso deforma a boca e os dentes de forma plástica/não natural.
+* **00:17 – 00:19 (Cliente escaneando):** O dedo indicador sobrevoa a tela do celular com movimentos flutuantes e desconexos da interface.
+* **00:22 – 00:23 (Severino encostado):** A boca quase não abre para pronunciar *"E a maquininha?"*.
+* **00:24 – 00:26 (Joyce com o prato):** Aos **00:25**, o áudio da Joyce ainda está terminando de falar *"freezer"*, mas visualmente ela já está com a boca fechada e sorrindo de perfil.
+
+---
+
+### 5) Narrativa e as 3 correções prioritárias
+
+* **Clareza e humor:** A narrativa é **excelente**. Toca exatamente na maior dor de operação de restaurante no sábado à noite (perda de tempo procurando máquina, mesa esperando, garçom estressado). O fechamento com *"Deixa no freezer"* é um ótimo *callback* cômico que amarra o benefício do produto.
+
+#### As 3 correções mais importantes:
+
+1. **Ajustar o lipsync da Joyce no final (00:24–00:26) e do Severino (00:22):** O descompasso entre voz e boca no encerramento quebra o impacto da piada final. Cortar o áudio da Joyce meio segundo antes ou estender a animação labial.
+2. **Equalizar e normalizar o áudio das falas (especialmente 00:05):** Subir o ganho e clarear os agudos do Wellington no caixa para não exigir esforço do usuário de fone ou celular.
+3. **Inserir virada musical / SFX no momento da solução (00:17):** Colocar um efeito sonoro de alívio (ou entrada de uma batida leve/moderna) quando surge o texto *"Na segunda, a Tipe chegou"*, marcando o contraste entre a bagunça do sábado e a eficiência da segunda-feira.
