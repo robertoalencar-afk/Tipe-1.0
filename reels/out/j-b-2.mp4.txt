@@ -1,0 +1,20 @@
+gemini-3.8-flash
+- **Transcrição**:
+  - `[00:00 - 00:02]`: "Pode deixar lá no freezer."
+
+- **Sotaque e Pronúncia**:
+  - **Origem**: Brasil (vogais abertas e cadência típica brasileira). Sem mistura com sotaque de Portugal.
+  - **Estranheza**: Pronúncia de "freezer" natural ao padrão brasileiro ("frízer").
+
+- **Sincronia Labial**:
+  - A boca inicia o movimento ligeiramente antes do áudio e permanece entreaberta após o término da fala, revelando animação gerada sobre imagem estática.
+
+- **Avaliações (escala comprimida 0-10)**:
+  - Sotaque: 7/10
+  - Pronúncia: 7/10
+  - Sincronia labial: 5/10
+
+- **Defeitos Visuais**:
+  - `[00:00 - 00:03]`: Imagem base completamente estática (clientes, garçons e ambiente congelados), apenas a região da boca e mandíbula da mulher é animada digitalmente.
+
+- **Música**: Ausente (apenas ruído ambiente sutil de fundo).

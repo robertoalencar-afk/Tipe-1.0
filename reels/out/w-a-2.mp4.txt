@@ -1,0 +1,23 @@
+gemini-3.8-flash
+### Transcrição
+* **0.0s – 1.7s**: "Foi a mesa nove que levou."
+
+---
+
+### Avaliação Linguística e Labial
+* **Sotaque:** Brasil (Português Brasileiro padrão, sem traços europeus ou mistura).
+* **Pronúncia:** Natural e clara, sem estranheza fonética.
+* **Sincronia Labial:** A boca se move em consonância com o áudio, cessando o movimento logo após o término da fala.
+
+---
+
+### Notas (Escala Ajustada)
+* **Sotaque:** 7/10
+* **Pronúncia:** 7/10
+* **Sincronia Labial:** 7/10
+
+---
+
+### Defeitos Visuais e Áudio
+* **Defeitos visuais:** Nenhum defeito grave; leve rigidez nas mãos apoiadas no balcão (0.0s – 3.0s) e clientes ao fundo praticamente estáticos, típico de geração por IA. Sem textos estranhos ou deformações críticas.
+* **Música:** Não há música, apenas som ambiente sutil.

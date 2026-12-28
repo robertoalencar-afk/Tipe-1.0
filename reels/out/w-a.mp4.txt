@@ -1,0 +1,19 @@
+gemini-3.8-flash
+**Transcrição:**
+- 0.0s - 1.2s: "Foi a mesa nove que levou."
+- 1.3s - 2.1s: "Que levou?"
+
+**Análise Linguística:**
+- **Sotaque:** Brasil. Vogais abertas e ritmo silábico tipicamente brasileiro, sem traços de Portugal nem mistura.
+- **Pronúncia:** Natural, sem pronúncias estranhas.
+- **Sincronia labial:** A boca do cliente move-se em sincronia com a fala e cessa após o término da frase. O atendente está de perfil/costas, com visibilidade labial limitada.
+
+**Notas (escala 0–10 centralizada):**
+- Sotaque: 7/10
+- Pronúncia: 7/10
+- Sincronia labial: 6/10
+
+**Defeitos Visuais e Áudio:**
+- 0.0s - 3.0s: Mão direita do atendente no balcão apresenta textura estática e artefatos anatômicos típicos de geração por IA.
+- 0.0s - 3.0s: Rostos das pessoas ao fundo com leve distorção visual.
+- **Música:** Ausente (apenas ruído ambiente de restaurante).

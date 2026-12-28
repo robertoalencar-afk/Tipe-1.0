@@ -1,0 +1,24 @@
+gemini-3.8-flash
+### Transcrição
+* **0.0s – 1.8s**: "Hein? Pode deixar lá no freezer."
+
+---
+
+### Análise de Fala e Sotaque
+* **Sotaque:** Brasil (PT-BR). Não há mistura com Portugal; ritmo e abertura de vogais são tipicamente brasileiros.
+* **Pronúncia:** Natural. A palavra *"freezer"* segue a pronúncia comum no Brasil ("frízer").
+* **Sincronia labial:** Inexistente. A boca da personagem mal se move e não articula as palavras faladas.
+
+---
+
+### Pontuações (Escala 0 a 10)
+* **Sotaque:** 7/10
+* **Pronúncia:** 7/10
+* **Sincronia labial:** 3/10
+
+---
+
+### Defeitos Visuais e Áudio
+* **0.0s – 3.0s:** Dedos da garçonete fundem-se levemente com as bordas dos pratos; movimentação facial rígida típica de IA.
+* **0.0s – 2.0s:** Braço e garfo do cliente sentado à esquerda apresentam deformidades e física instável.
+* **Música:** Não há música, apenas ruído ambiente de restaurante.

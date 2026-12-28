@@ -1,0 +1,24 @@
+gemini-3.8-flash
+### Transcrição
+* **0.0s - 1.0s**: "Deixa no freezer." *(Vozes de fundo ininteligíveis ocorrem em seguida até 3.0s)*
+
+---
+
+### Análise Linguística e Labial
+* **Sotaque**: Brasil. Entonação e abertura vocálica tipicamente brasileiras, sem traços de Portugal ou mistura de dialetos.
+* **Pronúncia**: Natural. A palavra *"freezer"* é pronunciada no padrão comum brasileiro ("frízer").
+* **Movimento Labial**: A boca sincroniza-se majoritariamente com a fala (0.0s - 1.0s), cessando os movimentos articulatórios logo após.
+
+---
+
+### Avaliação (Escala 0 a 10)
+* **Sotaque**: 7.0
+* **Pronúncia**: 7.0
+* **Sincronia Labial**: 6.0
+
+---
+
+### Defeitos Visuais e Áudio
+* **0.0s - 0.3s**: Deformações sutis e geometria inconsistente nos dedos e mãos ao segurar os pratos (artefatos de geração por IA).
+* **Marcas/Textos**: Nenhuma marca ou texto visível.
+* **Música**: Não há música; apenas ruído ambiente de restaurante.

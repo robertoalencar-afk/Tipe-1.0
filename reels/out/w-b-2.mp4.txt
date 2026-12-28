@@ -1,0 +1,23 @@
+gemini-3.8-flash
+**Transcrição:**
+- 0.0s - 0.5s: "Vixe,"
+- 0.7s - 2.1s: "a mesa nove levou."
+
+**Sotaque e Pronúncia:**
+- **Sotaque:** Brasil (PT-BR), com entonação regional típica e vogais abertas. Sem mistura com Portugal.
+- **Pronúncia:** Natural, sem distorções em palavras específicas.
+
+**Movimento Labial:**
+- A boca move-se de forma geral durante a fala, mas apresenta leve atraso e continua se acomodando ligeiramente após o término do áudio (até ~2.3s).
+
+**Notas (escala centralizada):**
+- Sotaque: 7/10
+- Pronúncia: 7/10
+- Sincronia labial: 6/10
+
+**Defeitos Visuais:**
+- 0.0s - 3.0s: Garçom e clientes ao fundo quase imóveis (estética artificial de IA); leve deformidade e rigidez nos dedos da mão do homem sobre o balcão.
+- Sem marcas ou textos visíveis proeminentes.
+
+**Música:**
+- Não há música de fundo.

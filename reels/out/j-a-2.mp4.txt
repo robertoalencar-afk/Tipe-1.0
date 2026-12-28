@@ -1,0 +1,26 @@
+gemini-3.8-flash
+### Transcrição
+* **0.0s – 1.0s:** "Deixa no freezer,"
+* **1.1s – 2.2s:** "deixar isso para ser..." *(fala truncada/incompreensível no final)*
+
+---
+
+### Avaliação Linguística e Sincronia
+* **Sotaque:** **Brasil**. Apresenta vogais abertas e cadência típica brasileira, sem características de Portugal nem mistura evidente.
+* **Pronúncia:** Natural para o padrão brasileiro; a palavra *"freezer"* é pronunciada normalmente como no Brasil ("frízer"). O final da frase soa cortado/abafado.
+* **Movimento Labial:** A boca acompanha o áudio de forma geral, mas mantém leve articulação residual logo após a interrupção da fala audível antes de sorrir (~2.2s–2.4s).
+
+---
+
+### Notas (Escala centralizada 0 a 10)
+* **Sotaque:** 7/10
+* **Pronúncia:** 7/10
+* **Sincronia Labial:** 6/10
+
+---
+
+### Defeitos Visuais e Áudio
+* **0.0s – 0.3s:** Dedos e mãos segurando os pratos apresentam textura plástica e leve deformação anatômica típica de IA.
+* **0.0s – 0.2s:** Cliente ao fundo à esquerda realiza movimentos de garfo inconsistentes com leve distorção espacial.
+* **Texto/Marca:** Nenhum legível.
+* **Música:** Não há música, apenas ruído ambiente sutil e fala.

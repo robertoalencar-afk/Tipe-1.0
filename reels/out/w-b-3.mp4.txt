@@ -1,0 +1,24 @@
+gemini-3.8-flash
+### Transcrição
+- **0.0s - 2.2s:** "Vixe, a mesa nove levou."
+
+---
+
+### Análise de Áudio e Fala
+- **Sotaque:** Brasil. Entonação típica brasileira ("Vixe"), sem características de Portugal ou mistura de variantes.
+- **Pronúncia:** Natural, sem palavras estranhas.
+- **Movimento Labial:** A boca se move em sincronia com o áudio, parando logo após o término da fala.
+
+---
+
+### Notas (Escala comprimida: 3 a 7)
+- **Sotaque:** 7/10
+- **Pronúncia:** 7/10
+- **Sincronia Labial:** 6/10
+
+---
+
+### Defeitos Visuais e Música
+- **0.0s - 3.0s:** Imagem estática animada por IA; as pessoas ao fundo estão congeladas e há leve distorção temporal nas mãos apoiadas no balcão.
+- **Texto/Marca:** Não visível.
+- **Música:** Ausente.

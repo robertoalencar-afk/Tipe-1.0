@@ -1,0 +1,24 @@
+gemini-3.8-flash
+### Transcrição
+- **0.0s – 2.5s**: "Ixi... A mesa nove levou."
+
+---
+
+### Análise de Áudio e Fala
+- **Sotaque**: Exclusivamente do **Brasil**. Não há traços de Portugal nem mistura de dialetos.
+- **Pronúncia estranha**: Nenhuma palavra soa artificial ou incorreta.
+- **Movimento labial**: A boca mexe-se predominantemente durante a emissão sonora, com leve descompasso no início da primeira interjeição.
+
+---
+
+### Avaliação (Escala 0 a 10)
+- **Sotaque**: 7 / 10
+- **Pronúncia**: 7 / 10
+- **Sincronia labial**: 6 / 10
+
+---
+
+### Defeitos Visuais e Áudio
+- **0.0s – 3.0s**: Animação gerada sobre imagem estática; pessoas ao fundo e mãos permanecem totalmente imóveis/congeladas.
+- **0.5s – 2.5s**: Leve distorção plástica na mandíbula e no colarinho da camisa durante a fala.
+- **Música**: Não há música de fundo.
