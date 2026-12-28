@@ -1,44 +1,36 @@
 """Gera cenas de vídeo e falas dos Reels 058 e 059 no Vertex AI (gasta só o crédito do Google Cloud).
-reels/cenas.json: {"cenas":[{id,prompt,refs?,inicio?,dur,res?,task?}], "voz":{...}}. Pula o que já existe em reels/out."""
+reels/cenas.json: {"cenas":[{id,prompt,refs?,inicio?,dur,res?,task?}], "vozes":[...]}. Pula o que já existe em reels/out."""
 import json,os,base64,time,urllib.request,urllib.error
 from concurrent.futures import ThreadPoolExecutor
 K=os.environ["VERTEX_API_KEY"]; H="https://aiplatform.googleapis.com"; PROJ="gen-lang-client-0587301968"
 c=json.load(open("reels/cenas.json")); os.makedirs("reels/out",exist_ok=True)
-URLS=[f"{H}/v1beta1/projects/{PROJ}/locations/global/interactions",f"{H}/v1beta1/interactions",f"{H}/v1/projects/{PROJ}/locations/global/interactions"]
 def req(url,body):
     r=urllib.request.Request(url,data=json.dumps(body).encode(),headers={"x-goog-api-key":K,"Content-Type":"application/json"})
     try: return json.loads(urllib.request.urlopen(r,timeout=900).read())
     except urllib.error.HTTPError as e: return {"erro":e.code,"msg":e.read().decode(errors="replace")[:500]}
     except Exception as e: return {"erro":-1,"msg":str(e)[:300]}
-def acha(o):
-    if isinstance(o,dict):
-        if isinstance(o.get("data"),str): yield o["data"]
-        for v in o.values(): yield from acha(v)
-    elif isinstance(o,list):
-        for v in o: yield from acha(v)
 def b64(p): return base64.b64encode(open(p,"rb").read()).decode()
+def img(p): return {"bytesBase64Encoded":b64(p),"mimeType":"image/jpeg"}
 def cena(x):
     out=f"reels/out/{x['id']}.mp4"
     if os.path.exists(out): return
-    imgs=[x["inicio"]] if x.get("inicio") else x.get("refs",[])
-    inp=[{"type":"text","text":(c.get("estilo","")+" " if x.get("estilo",True) else "")+x.get("prompt","")}]+[{"type":"image","mime_type":"image/jpeg","data":b64(p)} for p in imgs]
-    if x.get("video"): inp=(inp if x.get("prompt") else [])+[{"type":"video","mime_type":"video/mp4","data":b64(x["video"])}]
-    task=x.get("task") or ("image_to_video" if x.get("inicio") else "reference_to_video" if imgs else "text_to_video")
-    rf={"type":"video","resolution":x.get("res","720p")}
-    if task!="upscale": rf|={"aspect_ratio":"9:16","duration":f"{x.get('dur',6)}s"}
-    body={"model":c["modelo"],"input":inp,"generation_config":{"video_config":{"task":task}},"response_format":rf}
-    log=[]
-    for u in URLS:
-        for _ in range(4):
-            r=req(u,body)
-            if r.get("erro") not in (429,503): break
-            time.sleep(40)
-        if "erro" not in r: break
-        log.append({"url":u.split(".com")[1],**r})
-        if r["erro"] not in (401,403,404): break
-    d=list(acha(r))
-    if d: open(out,"wb").write(base64.b64decode(max(d,key=len)))
-    json.dump({"ok":bool(d),"erros":log,"uso":r.get("usage"),"status":r.get("status")},open(f"reels/out/{x['id']}.json","w"),ensure_ascii=False,indent=1); print(x["id"],bool(d),str(log)[:600],flush=True)
+    M=f"{H}/v1/projects/{PROJ}/locations/{c.get('regiao','us-central1')}/publishers/google/models/{x.get('modelo',c['modelo'])}"
+    i={"prompt":(c.get("estilo","")+" " if x.get("estilo",True) else "")+x["prompt"]}
+    if x.get("inicio"): i["image"]=img(x["inicio"])
+    if x.get("fim"): i["lastFrame"]=img(x["fim"])
+    if x.get("refs"): i["referenceImages"]=[{"image":img(p),"referenceType":"asset"} for p in x["refs"]]
+    P={"aspectRatio":"9:16","durationSeconds":x.get("dur",8),"resolution":x.get("res","1080p"),"sampleCount":x.get("n",1),"personGeneration":"allow_adult","generateAudio":True,"negativePrompt":c.get("evitar","")}
+    if "seed" in x: P["seed"]=x["seed"]
+    for _ in range(4):
+        r=req(M+":predictLongRunning",{"instances":[i],"parameters":P})
+        if r.get("erro") not in (429,503): break
+        time.sleep(45)
+    op=r.get("name"); t=time.time()
+    while op and not r.get("done") and "erro" not in r and time.time()-t<1500:
+        time.sleep(12); r=req(M+":fetchPredictOperation",{"operationName":op})
+    v=(r.get("response") or {}).get("videos",[])
+    for k,y in enumerate(v): open(out if k==0 else out[:-4]+f"-{k+1}.mp4","wb").write(base64.b64decode(y["bytesBase64Encoded"]))
+    print(x["id"],bool(v),"" if v else json.dumps(r,ensure_ascii=False)[:700],flush=True)
 def fala(v,i,txt):
     out=f"reels/out/voz-{v['id']}-{i:02d}.wav"
     if os.path.exists(out): return
