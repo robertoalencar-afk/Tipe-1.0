@@ -3,12 +3,10 @@
  "vozes": [
   "pt-br-commercial-4"
  ],
- "estilo": "locutor brasileiro, voz calorosa, emocionada e sorrindo, tom de mensagem de Natal para donos e equipes de restaurante, ritmo calmo com pausas naturais",
- "estilo_texto": "Fale em português do Brasil como um locutor caloroso e emocionado, sorrindo, numa mensagem de Natal para restaurantes, com ritmo calmo:",
+ "estilo": "locutor brasileiro, voz calorosa e natural",
+ "estilo_texto": "Fale em português do Brasil, voz calorosa e natural:",
  "cenas": [
-  "Hoje, muita gente vai celebrar o Natal em volta de uma mesa.",
-  "E por trás de cada mesa cheia, tem alguém que cozinhou, serviu, fechou a conta... e voltou pra casa mais tarde.",
-  "A todos que fazem o salão acontecer: obrigado. Feliz Natal, da Tipe pra você."
+  "Teste de voz da Tipe pelo Google Cloud."
  ],
  "pausa": 6,
  "so_cenas": [],
