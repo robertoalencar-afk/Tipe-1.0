@@ -7,33 +7,30 @@
   "gemini-3-pro-image",
   "gemini-nano-banana-2.1"
  ],
- "fotos": [
+ "fotos": [],
+ "cenas": [],
+ "vozes": [],
+ "comparar": [
   {
-   "id": "j2f",
-   "n": 2,
-   "refs": [
-    "reels/ini/j2-2.jpg"
+   "id": "w",
+   "arquivos": [
+    "reels/out/a-w-a-2.wav",
+    "reels/out/a-w-b-2.wav",
+    "reels/out/a-v-w1-2.wav",
+    "reels/out/a-w-a-3.wav"
    ],
-   "prompt": "Edit this exact photograph. Change only her mouth: lips gently closed, relaxed neutral expression, listening to someone at the left. Same face, same head angle. Everything else stays identical."
-  }
- ],
- "cenas": [
-  {
-   "id": "k-a",
-   "inicio": "reels/quadros/j2f-1.jpg",
-   "prompt": "The waitress holds the two plates level, listening with her lips closed for one second. Then she says one short sentence to a colleague at the left, relaxed, clearly articulated: \"Deixa no freezer.\" Immediately after the word freezer her lips close and stay closed until the end, with a small closed-mouth smile. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. The word freezer sounds like the Brazilian FRÍ-zer. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Deixa no freezer.\" Nobody else speaks.",
-   "dur": 4,
-   "n": 4
+   "pergunta": "Você é foneticista. Uma ou mais destas tomadas têm sotaque de Portugal ou soam mistas; compare umas com as outras. Para cada tomada: transcreva, aponte traços fonéticos concretos (chiado, vogais reduzidas, 'levou' como 'l'vou', melodia) e dê nota 0 a 100 para 'brasileiro nativo do Nordeste, natural, sem cara de voz sintética'. Use a escala inteira. Termine com o ranking."
   },
   {
-   "id": "k-b",
-   "inicio": "reels/quadros/j2f-2.jpg",
-   "prompt": "The waitress holds the two plates level, listening with her lips closed for one second. Then she answers a colleague at the left: \"Pode deixar no freezer.\" Immediately after the word freezer her lips close and stay closed until the end, with a small closed-mouth smile. The voice is a native Brazilian from Fortaleza, Ceará: open vowels, melodic Brazilian rhythm, every syllable pronounced. Definitely not European Portuguese, not Lisbon. The line is said once, only once, then the mouth closes and stays closed. The word freezer sounds like the Brazilian FRÍ-zer. Only this one line is spoken, in natural Brazilian Portuguese, conversational, with a light northeastern accent: \"Pode deixar no freezer.\" Nobody else speaks.",
-   "dur": 4,
-   "n": 3
+   "id": "j",
+   "arquivos": [
+    "reels/out/k-b-3.mp4",
+    "reels/out/v-j2.mp4",
+    "reels/out/k-a-4.mp4",
+    "reels/out/k-a-2.mp4"
+   ],
+   "pergunta": "Compare as tomadas da garçonete. Numa ou mais, a palavra freezer sai estranha e a boca se mexe além do que é dito. Para cada tomada: transcreva exatamente, descreva como 'freezer' é pronunciado, em que instante (décimos de segundo) a fala termina e em que instante a boca para de articular. Nota 0 a 100 para pronúncia e 0 a 100 para sincronia labial, usando a escala inteira. Termine com o ranking."
   }
  ],
- "vozes": [],
- "comparar": [],
- "rodada": 17
+ "rodada": 18
 }
