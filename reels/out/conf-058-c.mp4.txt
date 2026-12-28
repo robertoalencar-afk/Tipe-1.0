@@ -1,0 +1,65 @@
+gemini-3.8-flash
+Aqui está a avaliação técnica e criativa com olhar de Direção de Criação:
+
+---
+
+### 1) Decupagem e Transcrição com Marcação de Tempo
+
+* **00:00 - 00:02** | **Joyce:** *"Gente, cadê a maquininha?"*
+* **00:02 - 00:04** | *(Sem fala — garçons procurando nas gavetas e balcão)*
+* **00:04 - 00:06** | **Rafael:** *"Na quatro não tá!"*
+* **00:06 - 00:08** | **Wellington (caixa):** *"A mesa nove levou!"*
+* **00:08 - 00:11** | **Rafael:** *"Moço! Moço! A maquininha!"*
+* **00:11 - 00:13** | **Cliente da nove:** *"Eu paguei em dinheiro."*
+* **00:13 - 00:16** | **Severino (cozinha):** *"Achei."*
+* **00:16 - 00:18** | **Joyce:** *"No freezer?"*
+* **00:18 - 00:21** | *(Texto em tela: "Na segunda, a Tipe chegou.")* / **Voz ambiente:** *"Muito incrível..."*
+* **00:21 - 00:23** | *(Texto em tela: "Cada mesa paga pelo QR.")* / **Voz ambiente:** *"Saúde, pessoal! A gente merece."*
+* **00:23 - 00:26** | **Severino (cozinha):** *"E a maquininha?"*
+* **00:26 - 00:28** | **Joyce:** *"Deixa no freezer."*
+* **00:28 - 00:31** | *(Cartela final: "TIPE - A conta já está na mesa. Peça uma demonstração.")*
+
+---
+
+### 2) Avaliação das Legendas (Sync e Apresentação)
+
+* **Sincronia:** As legendas simulando mensagens de grupo de WhatsApp ("Equipe Maré Alta") entram com bom timing, casadas com o início de cada fala.
+* **Fidelidade:** O texto bate exatamente com o áudio falado.
+* **Contraste e Leitura:** O recurso visual do balão escuro com avatar funciona muito bem para mobile, pois guia o olho para quem está falando e contextualiza a passagem de tempo (sábado à noite vs. segunda).
+
+---
+
+### 3) Avaliação de Áudio
+
+* **Nivelamento e Dinâmica:** As vozes nos momentos de pânico (Joyce, Rafael, Wellington) têm bom impacto de volume e energia, criando o caos intencional.
+* **Acústica e Espacialização (Ponto Fraco):** O áudio soa excessivamente "seco" de estúdio/locução de IA. A voz do Rafael gritando na rua (00:09) e a da cliente (00:12) não têm a reverberação natural do ambiente externo. Falta ambiência de sala/reverb condizente com a cozinha e o salão.
+* **Música e Transições:** A transição em 00:18 (entrada da Tipe) é competente: o caos cessa e entra uma trilha limpa com brinde de copos, marcando o alívio.
+* **Cortes e Estalos:** Sem estalos ou ruídos de corte brusco perceptíveis; o fade-out na tela final está limpo.
+
+---
+
+### 4) Defeitos Visuais em Velocidade Normal (Artefatos de IA)
+
+O vídeo é expressamente rotulado como gerado por IA. Mesmo assim, para o padrão de anúncio B2B de alto impacto, há falhas nítidas a corrigir:
+
+* **00:00 - 00:02:** A boca da Joyce deforma de forma "borrachuda" na articulação e o lápis preso no coque sofre distorção/morphing.
+* **00:04 - 00:06:** O movimento de erguer a toalha de mesa deforma as mãos de Rafael e o tecido se estica de maneira não-física. O garfo e a mão do cliente à direita sofrem morphing grotesco.
+* **00:06 - 00:08:** Wellington apontando: a mão e o dedo indicador sofrem deformação anatômica típica de IA; os clientes ao fundo parecem estátuas deformadas.
+* **00:13 - 00:16:** A maquininha segurada pelo cozinheiro muda sutilmente de proporção e teclado conforme a fumaça sobe.
+* **00:26 - 00:28:** A comida nos pratos que Joyce carrega é uma massa disforme sem textura real de restaurante profissional.
+
+---
+
+### 5) Narrativa, Humor e as 3 Correções Principais
+
+**Diagnóstico Criativo:**
+A narrativa é **excelente, clara e cirúrgica para o público-alvo (donos de restaurante e gerentes)**. O sumiço da maquininha no sábado à noite é uma das maiores dores operacionais do setor. O absurdo de encontrá-la no freezer traz o alívio cômico perfeito, e a piada final (*"Deixa no freezer"*) fecha o ciclo de venda com inteligência.
+
+#### As 3 Correções Mais Importantes:
+
+1. **Tratamento Acústico das Vozes (Mixagem de Espaço):**
+   Aplicar tratamento de reverberação/espaço às falas. Do jeito que está, soa como locução de estúdio colada por cima do vídeo, denunciando a artificialidade da IA e quebrando a imersão do restaurante.
+2. **Refazer/Corrigir a Cena dos Clientes à Mesa (00:04 - 00:06):**
+   É o plano com o defeito de IA mais bizarro (o cliente segurando um garfo deformado). Vale regerar esse take focando apenas na reação do garçom ou limpar a deformidade dos figurantes no frame.
+3. **Reforçar o Valor do Produto na Tela do App (00:21 - 00:23):**
+   A demonstração do pagamento é rápida demais e o texto *"Cada mesa paga pelo QR"* poderia ser acompanhado de um callout mais forte: *"Sem garçom, sem maquininha, no Pix ou Cartão"*, para garantir que o dono do restaurante entenda de imediato a redução de custo e atrito operacional antes da cartela final.
