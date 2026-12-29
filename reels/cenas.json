@@ -20,7 +20,15 @@
   {
    "id": "b1",
    "inicio": "reels/quadros/a1-1.jpg",
-   "prompt": "The waiter stands still and slowly turns his head from one side to the other, scanning the dining room for something. The big blurred leaves in the foreground sway very slightly. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He looks calmly to the left, then calmly to the right, as if looking for a colleague. Plants in the foreground move gently. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "dur": 6,
+   "n": 2,
+   "estilo": false
+  },
+  {
+   "id": "b1x",
+   "inicio": "reels/quadros/a1-2.jpg",
+   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He looks calmly to the left, then calmly to the right. Plants in the foreground move gently. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
    "dur": 6,
    "n": 2,
    "estilo": false
@@ -28,56 +36,40 @@
   {
    "id": "b2",
    "inicio": "reels/quadros/a2-1.jpg",
-   "prompt": "The crouching waiter lifts the cloth on the low shelf, looks under it, finds nothing, and lowers it again, slightly disappointed. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He tidies a low shelf of the wooden counter, lifts a kitchen cloth and puts it back. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
    "dur": 6,
    "n": 2,
    "estilo": false
   },
   {
-   "id": "b3",
-   "inicio": "reels/quadros/a3-1.jpg",
-   "prompt": "The card terminal sits motionless on the counter. The leaves around it sway slightly. The blurred waiter in the background walks slowly away from the camera without noticing it. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
-   "dur": 6,
-   "n": 2,
-   "estilo": false
-  },
-  {
-   "id": "b4",
-   "inicio": "reels/quadros/a4-2.jpg",
-   "prompt": "The seated customer keeps one arm raised, waits, then also raises his other arm, both open hands in the air, still polite, looking to the right for the waiter. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "id": "b2x",
+   "inicio": "reels/quadros/a2-2.jpg",
+   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He tidies a low shelf of the wooden counter, lifts a kitchen cloth and puts it back. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
    "dur": 6,
    "n": 2,
    "estilo": false
   },
   {
    "id": "b5",
+   "inicio": "reels/quadros/a5-1.jpg",
+   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He stops walking, stands still and tilts his head slightly, paying attention to a sound. Plants in the foreground move gently. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "dur": 6,
+   "n": 2,
+   "estilo": false
+  },
+  {
+   "id": "b5x",
    "inicio": "reels/quadros/a5-2.jpg",
-   "prompt": "The waiter freezes, tilts his head a little, listening carefully. Only his eyes move slowly to one side. The leaves sway slightly. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He stands still and tilts his head slightly, paying attention to a sound. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
    "dur": 6,
    "n": 2,
    "estilo": false
   },
   {
-   "id": "b7",
-   "inicio": "reels/quadros/a7-2.jpg",
-   "prompt": "The standing customer looks at his wristwatch, sighs through the nose, lowers his arm and looks toward the exit, resigned. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
-   "dur": 6,
-   "n": 2,
-   "estilo": false
-  },
-  {
-   "id": "b8",
-   "inicio": "reels/quadros/a8-2.jpg",
-   "prompt": "The young woman holds her smartphone pointed at the stand, taps the screen once with her thumb and smiles softly at her phone with closed lips. The green stand on the table stays perfectly still. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
-   "dur": 6,
-   "n": 2,
-   "estilo": false
-  },
-  {
-   "id": "b9",
-   "inicio": "reels/quadros/a9-2.jpg",
-   "prompt": "The waiter gently places the plate of grilled fish on the table in front of the guests, straightens up and smiles with closed lips. The guests look at the food. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
-   "dur": 6,
+   "id": "b6",
+   "inicio": "reels/quadros/a6b-2.jpg",
+   "prompt": "A cook in a white jacket opens the microwave door fully and takes out the plate with both hands, calmly. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "dur": 4,
    "n": 2,
    "estilo": false
   }
@@ -105,5 +97,5 @@
   }
  ],
  "comparar": [],
- "rodada": 21
+ "rodada": 22
 }
