@@ -1,0 +1,13 @@
+gemini-3.8-flash
+- **Transcrição:** Nenhuma fala audível detectada (vídeo sem áudio).
+- **Sotaque e Pronúncia:** Inaplicável por ausência de áudio (sem registro da palavra *freezer*).
+- **Movimento labial:** A boca permanece fechada de 00.0s a 04.0s, abrindo-se brevemente entre 04.1s e 05.2s como um suspiro ao se levantar.
+- **Notas (escala 0 a 10):**
+  - Sotaque: 5/10
+  - Pronúncia: 5/10
+  - Sincronia labial: 4/10
+
+**Defeitos visuais:**
+- **00:01 - 00:03:** O pano branco deforma-se e funde-se com os pratos; inconsistências nos dedos durante o movimento.
+- **00:03.5 - 00:05.0:** O peitilho e as alças do avental surgem subitamente sobre a camiseta preta quando ele fica de pé.
+- **Música:** Não há música (áudio inexistente).

@@ -1,0 +1,24 @@
+gemini-3.8-flash
+### Transcrição
+- **0.8s – 2.4s**: "Tem cerveja no freezer?"
+
+---
+
+### Análise de Fala e Sotaque
+- **Sotaque**: Brasil. Entonação e fonética estritamente brasileiras, sem traços de Portugal ou mistura.
+- **Pronúncia de palavras**: A palavra "freezer" é pronunciada com fonética natural do português brasileiro, sem estranhezas.
+- **Sincronia labial**: Nula. O personagem permanece de boca fechada durante todo o áudio; não há movimento labial sincronizado com a fala.
+
+---
+
+### Notas (Escala centralizada de 0 a 10)
+- **Sotaque**: 7/10
+- **Pronúncia**: 7/10
+- **Sincronia Labial**: 3/10
+
+---
+
+### Defeitos Visuais
+- **02.5s – 05.8s**: Uma câmera sobre tripé se materializa/surge abruptamente no canto inferior direito.
+- **00.0s – 05.8s**: Leve deformação e deslizamento artificial nas folhas em primeiro plano.
+- **Música**: Não há música presente, apenas ruído ambiente de fundo e a fala.

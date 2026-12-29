@@ -1,0 +1,13 @@
+gemini-3.8-flash
+- **Transcrição:** Nenhuma fala detectada no trecho (áudio sem diálogo / garçom não fala).
+- **Sotaque e Pronúncia:** Inaplicável por ausência de fala (nenhuma menção a termos como *freezer*).
+- **Movimento labial:** A boca permanece fechada durante todo o vídeo; sem articulação labial.
+- **Notas (escala comprimida):**
+  - Sotaque: 5/10
+  - Pronúncia: 5/10
+  - Sincronia labial: 3/10
+
+- **Defeitos visuais:**
+  - **00:03 – 00:05:** Garçom/atendente à direita surge de forma parcialmente cortada na lateral do enquadramento.
+  - Movimentos e física gerais sem deformações anômalas graves.
+- **Música:** Ausente.

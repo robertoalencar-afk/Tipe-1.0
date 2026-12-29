@@ -1,0 +1,21 @@
+gemini-3.8-flash
+### Transcrição
+Não há fala audível ou diálogo no vídeo (áudio ambiente/silencioso).
+
+### Sotaque e Pronúncia
+- **Sotaque:** Inaplicável / Não identificado (ausência de fala).
+- **Pronúncia / Palavras anômalas:** Nenhuma palavra proferida.
+- **Movimentação labial:** A boca do garçom permanece fechada e os clientes ao fundo realizam movimentos genéricos sem correspondência vocal clara.
+
+### Notas (Escala comprimida)
+- **Sotaque:** 6/10
+- **Pronúncia:** 6/10
+- **Sincronia Labial:** 5/10
+
+### Defeitos Visuais
+- **00:00 - 00:05:** As mãos e talheres da cliente sentada à direita exibem leve inconsistência anatômica e cintilação típica de geração por IA.
+- **00:01 - 00:04:** Movimento sutilmente artificial e congelamento parcial de clientes ao fundo à esquerda.
+- **Marcas/Texto:** Nenhum texto legível relevante identificado.
+
+### Trilha Sonora
+- Ausente (apenas ruído ambiente/sem música de fundo perceptível).

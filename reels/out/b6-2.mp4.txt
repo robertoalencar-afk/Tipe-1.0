@@ -1,0 +1,11 @@
+gemini-3.8-flash
+- **Transcrição:** Não há falas no vídeo (áudio sem diálogo).
+- **Sotaque e Pronúncia:** Inaplicável (ausência de voz/fala).
+- **Movimento Labial:** O personagem permanece de boca fechada, sem movimentação labial.
+- **Notas (escala 0 a 10):**
+  - Sotaque: 5/10 (Inaplicável)
+  - Pronúncia: 5/10 (Inaplicável)
+  - Sincronia Labial: 6/10 (Sem fala; lábios estáticos coerentes)
+- **Defeitos Visuais:**
+  - **00:01 - 00:03:** Deformação sutil na mão direita e nos dedos ao segurar o prato; física da interação do prato com a cavidade do micro-ondas ligeiramente artificial.
+- **Música:** Ausente (sem trilha sonora).

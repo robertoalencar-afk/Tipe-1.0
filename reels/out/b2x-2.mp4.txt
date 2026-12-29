@@ -1,0 +1,12 @@
+gemini-3.8-flash
+- **Transcrição da fala:** Não há fala no vídeo.
+- **Sotaque:** Não aplicável (sem fala). Nota: 6/10.
+- **Pronúncia:** Não aplicável (sem fala). Nota: 6/10.
+- **Sincronia labial:** Não há movimentação labial ou fala. Nota: 6/10.
+
+- **Defeitos visuais:**
+  - **00:01 - 00:02:** O pano branco que o homem segura nas mãos desaparece repentinamente enquanto ele organiza os pratos na prateleira.
+  - **00:02 - 00:04:** Leve distorção e morfologia estranha nas mãos ao soltar a louça.
+  - **00:01 - 00:03:** Movimentação ligeiramente artificial do garçom ao fundo.
+
+- **Música:** Não há música ou áudio detectável.

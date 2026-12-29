@@ -1,0 +1,17 @@
+gemini-3.8-flash
+**Transcrição**
+* Não há fala no vídeo (apenas efeitos sonoros ambientes de cozinha e manuseio do micro-ondas).
+
+**Análise de Voz e Sotaque**
+* **Sotaque / Pronúncia:** Não aplicável (ausência de voz).
+* **Movimento da boca:** O personagem permanece com a boca fechada durante todo o clipe.
+
+**Avaliação (Escala 0 a 10)**
+* Sotaque: 5.0 (neutro / sem áudio falado)
+* Pronúncia: 5.0 (neutro / sem áudio falado)
+* Sincronia labial: 6.0 (sem discrepâncias visíveis, boca estática)
+
+**Defeitos Visuais e Áudio**
+* **00:01 - 00:03:** Movimento ligeiramente artificial ao puxar o prato de dentro do micro-ondas, com leve inconsistência na pegada dos dedos.
+* **Marcas/Texto:** Textos ilegíveis no teclado numérico do micro-ondas.
+* **Música:** Não há música, apenas ruído ambiente de restaurante e efeitos sonoros de louça/eletrodoméstico.
