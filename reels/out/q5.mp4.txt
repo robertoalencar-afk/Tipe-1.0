@@ -1,0 +1,15 @@
+gemini-3.8-flash
+- **Transcrição:** Não há fala no vídeo (áudio mudo).
+- **Sotaque e Pronúncia:** Não avaliável por ausência de áudio.
+- **Sincronia Labial:** O homem está de costas, sem visibilidade da boca.
+- **Notas (escala 0 a 10, comprimida ao centro):**
+  - Sotaque: 5/10
+  - Pronúncia: 5/10
+  - Sincronia labial: 5/10
+
+- **Música:** Não há música.
+
+- **Defeitos visuais:**
+  - **00:01 - 00:04:** O braço esquerdo surge e se estica de forma antinatural, com deformação na mão esquerda.
+  - **00:04 - 00:05:** Queda abrupta e rápida dos braços, com movimento truncado das mãos sobre a mesa.
+  - **00:02 - 00:05:** Movimentação deslizante e ligeiramente inconsistente do garçom ao fundo.

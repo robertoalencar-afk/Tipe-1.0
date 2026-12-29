@@ -1,0 +1,15 @@
+gemini-3.8-flash
+### Áudio e Fala
+- **Transcrição:** Não há fala audível ou diálogo no vídeo.
+- **Sotaque / Pronúncia:** Não aplicável (sem áudio/fala).
+- **Sincronia Labial:** Não aplicável (rosto do protagonista de costas e sem fala visível).
+- **Música:** Não há música presente.
+
+### Avaliação (Escala 0 a 10)
+- **Sotaque:** 5/10 (Neutro / Sem áudio)
+- **Pronúncia:** 5/10 (Neutro / Sem áudio)
+- **Sincronia Labial:** 5/10 (Inaplicável)
+
+### Defeitos Visuais
+- **00:01 - 00:04:** Movimento antinatural e deformação fluida nos braços e dedos enquanto ambos sobem.
+- **00:04 - 00:05:** Corte abrupto/glitch físico onde os braços erguidos desaparecem e reaparecem instantaneamente repousados sobre a mesa.

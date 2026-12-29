@@ -1,0 +1,15 @@
+gemini-3.8-flash
+- **Transcrição**: Não há diálogo ou fala identificável no vídeo (0.0s - 5.0s).
+- **Sotaque e Pronúncia**: Não aplicável devido à ausência de fala.
+- **Sincronia Labial**: Não aplicável (o personagem principal permanece de costas para a câmera durante todo o vídeo).
+
+**Notas (escala comprimida):**
+- Sotaque: 5.0/10
+- Pronúncia: 5.0/10
+- Sincronia Labial: 5.0/10
+
+**Defeitos Visuais:**
+- **00:01 - 00:04**: Geração artificial instável nos braços e mãos do homem ao levantar, com dedos se deformando e física não natural típica de interpolação por IA.
+- **00:02 - 00:05**: Movimento do garçom ao fundo apresenta perda de consistência e fusão com o balcão.
+
+**Música:** Não identificada.
