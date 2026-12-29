@@ -6,96 +6,17 @@
   "gemini-3-pro-image",
   "gemini-nano-banana-2.1"
  ],
- "fotos": [
+ "fotos": [],
+ "cenas": [],
+ "vozes": [],
+ "comparar": [
   {
-   "id": "a6b",
-   "n": 2,
-   "refs": [
-    "reels/refs/severino.jpg"
+   "id": "n60-06",
+   "arquivos": [
+    "reels/out/voz-n60-06.wav"
    ],
-   "prompt": "Restaurant kitchen, cool practical light, one single continuous photograph filling the whole vertical frame, no split, no collage. The cook from the reference, white chef jacket and dark bandana, seen from the side, medium shot from the waist up, opens the door of a small stainless steel microwave oven on a shelf at chest height, its warm inner light on, a covered plate inside. Calm face, lips closed. "
+   "pergunta": "Transcreva letra por letra o que o narrador brasileiro diz. A terceira frase termina em PARADO, PARADA ou outra palavra? Diga a certeza em %. A palavra final é dita inteira?"
   }
  ],
- "cenas": [
-  {
-   "id": "b1",
-   "inicio": "reels/quadros/a1-1.jpg",
-   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He looks calmly to the left, then calmly to the right, as if looking for a colleague. Plants in the foreground move gently. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
-   "dur": 6,
-   "n": 2,
-   "estilo": false
-  },
-  {
-   "id": "b1x",
-   "inicio": "reels/quadros/a1-2.jpg",
-   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He looks calmly to the left, then calmly to the right. Plants in the foreground move gently. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
-   "dur": 6,
-   "n": 2,
-   "estilo": false
-  },
-  {
-   "id": "b2",
-   "inicio": "reels/quadros/a2-1.jpg",
-   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He tidies a low shelf of the wooden counter, lifts a kitchen cloth and puts it back. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
-   "dur": 6,
-   "n": 2,
-   "estilo": false
-  },
-  {
-   "id": "b2x",
-   "inicio": "reels/quadros/a2-2.jpg",
-   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He tidies a low shelf of the wooden counter, lifts a kitchen cloth and puts it back. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
-   "dur": 6,
-   "n": 2,
-   "estilo": false
-  },
-  {
-   "id": "b5",
-   "inicio": "reels/quadros/a5-1.jpg",
-   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He stops walking, stands still and tilts his head slightly, paying attention to a sound. Plants in the foreground move gently. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
-   "dur": 6,
-   "n": 2,
-   "estilo": false
-  },
-  {
-   "id": "b5x",
-   "inicio": "reels/quadros/a5-2.jpg",
-   "prompt": "A restaurant waiter in a black t-shirt and apron at work in a busy dining room. He stands still and tilts his head slightly, paying attention to a sound. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
-   "dur": 6,
-   "n": 2,
-   "estilo": false
-  },
-  {
-   "id": "b6",
-   "inicio": "reels/quadros/a6b-2.jpg",
-   "prompt": "A cook in a white jacket opens the microwave door fully and takes out the plate with both hands, calmly. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
-   "dur": 4,
-   "n": 2,
-   "estilo": false
-  }
- ],
- "vozes": [
-  {
-   "id": "n60",
-   "voz": "pt-br-commercial-4",
-   "modelo": "gemini-3.8-flash-tts",
-   "estilo": "Brasileiro contando um caso engraçado para um amigo numa mesa de bar. Conversa do dia a dia, tom baixo e próximo, ritmo variado, pausas naturais, um sorriso na voz. Nada de locutor.",
-   "falas": [
-    "Sábado à noite, no salão. Esse aí é o garçom.",
-    "Ele tá atrás de um bicho raro. A maquininha.",
-    "Bicho arisco. Só aparece quando ninguém precisa.",
-    "Do outro lado, a mesa doze levanta o braço.",
-    "É o chamado. Quando tem pressa, levanta os dois.",
-    "Opa. Ele ouviu um bipe. Fica parado. Escuta.",
-    "Era o micro-ondas.",
-    "E a mesa doze já tá com a chave do carro na mão.",
-    "Agora, repara nessa outra mesa.",
-    "Aponta o celular pro QR, paga o que consumiu, e pronto.",
-    "E o garçom? Voltou a cuidar de gente.",
-    "Deixa a maquininha em paz."
-   ]
-  }
- ],
- "comparar": [],
- "rodada": 22
+ "rodada": 23
 }
