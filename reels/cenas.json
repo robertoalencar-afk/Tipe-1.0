@@ -6,31 +6,26 @@
   "gemini-3-pro-image",
   "gemini-nano-banana-2.1"
  ],
- "fotos": [],
- "cenas": [],
- "vozes": [],
- "comparar": [
+ "fotos": [
   {
-   "id": "som60",
-   "arquivos": [
-    "reels/som/s1.mp3",
-    "reels/som/s2.mp3",
-    "reels/som/s3.mp3",
-    "reels/som/s4.mp3",
-    "reels/som/s5.mp3"
+   "id": "p5a",
+   "n": 2,
+   "refs": [
+    "reels/quadros/p4b-2.jpg"
    ],
-   "pergunta": "São cinco gravações de ambiente para ficar bem baixo atrás de um narrador brasileiro, numa cena de restaurante cheio à noite em Fortaleza. Para cada uma: parece gravação real de restaurante? tem chiado, zumbido, repetição de laço, distorção ou som artificial? tem palavras inteligíveis (qual língua, em que segundo), música ou barulho que assusta (em que segundo)? nota de 0 a 10. Diga a melhor e o melhor trecho de 38 segundos seguidos. Responda curto."
+   "prompt": "Same restaurant, table, light and man as in the first photograph, now photographed from BEHIND him, camera a little above his right shoulder height, about two metres back, vertical frame. We see the back of his head, short dark hair with some grey, navy linen shirt; his face is not visible at all. He is seated at his wooden table with an empty plate, his left arm raised high with open hand and a steel watch on that wrist, right hand resting on the table. In front of him the busy dining room; far away, out of focus, one waiter in plain black t-shirt and black apron walks with his back turned, not noticing. "
   },
   {
-   "id": "mix60",
-   "arquivos": [
-    "reels/som/x1.mp3",
-    "reels/som/x0.mp3",
-    "reels/som/x3.mp3",
-    "reels/som/x2.mp3"
+   "id": "p5b",
+   "n": 2,
+   "refs": [
+    "reels/quadros/p4b-2.jpg"
    ],
-   "pergunta": "Quatro versões do mesmo Reel, só o áudio: um narrador brasileiro e, por trás, o ambiente de um restaurante cheio. O cliente reclamou que o ruído de fundo de uma delas é ruim. Para cada uma: o fundo soa como restaurante de verdade? tem chiado, laço repetido, distorção, palavra inteligível (qual língua, em que segundo) ou barulho que assusta (segundo)? O volume do fundo atrapalha a voz ou some? Nota de 0 a 10. Ordene da melhor para a pior. Responda curto."
+   "prompt": "Same restaurant, table, light and man as in the first photograph, now photographed from BEHIND him, camera a little above his right shoulder height, about two metres back, vertical frame. We see the back of his head, short dark hair with some grey, navy linen shirt; his face is not visible at all. He is seated at his wooden table with an empty plate, both arms raised high with open hands, steel watch on the left wrist. In front of him the busy dining room; far away, out of focus, one waiter in plain black t-shirt and black apron walks with his back turned, not noticing. "
   }
  ],
- "rodada": 26
+ "cenas": [],
+ "vozes": [],
+ "comparar": [],
+ "rodada": 27
 }
