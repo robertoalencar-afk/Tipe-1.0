@@ -6,26 +6,18 @@
   "gemini-3-pro-image",
   "gemini-nano-banana-2.1"
  ],
- "fotos": [
+ "fotos": [],
+ "cenas": [
   {
-   "id": "p5a",
-   "n": 2,
-   "refs": [
-    "reels/quadros/p4b-2.jpg"
-   ],
-   "prompt": "Same restaurant, table, light and man as in the first photograph, now photographed from BEHIND him, camera a little above his right shoulder height, about two metres back, vertical frame. We see the back of his head, short dark hair with some grey, navy linen shirt; his face is not visible at all. He is seated at his wooden table with an empty plate, his left arm raised high with open hand and a steel watch on that wrist, right hand resting on the table. In front of him the busy dining room; far away, out of focus, one waiter in plain black t-shirt and black apron walks with his back turned, not noticing. "
-  },
-  {
-   "id": "p5b",
-   "n": 2,
-   "refs": [
-    "reels/quadros/p4b-2.jpg"
-   ],
-   "prompt": "Same restaurant, table, light and man as in the first photograph, now photographed from BEHIND him, camera a little above his right shoulder height, about two metres back, vertical frame. We see the back of his head, short dark hair with some grey, navy linen shirt; his face is not visible at all. He is seated at his wooden table with an empty plate, both arms raised high with open hands, steel watch on the left wrist. In front of him the busy dining room; far away, out of focus, one waiter in plain black t-shirt and black apron walks with his back turned, not noticing. "
+   "id": "q5",
+   "inicio": "reels/quadros/p5a-1.jpg",
+   "prompt": "A restaurant customer seated at his table, seen from behind, keeps his left arm raised to call the waiter. The waiter in black walks away across the dining room without noticing. After one second the customer also raises his right arm, both open hands high in the air, and keeps both arms up, waving slightly. We only ever see the customer from behind: he never turns his head, his face stays hidden. The camera is completely static on a tripod. Real time speed, natural movements. Nobody speaks. Objects never appear, disappear or change.",
+   "dur": 6,
+   "n": 3,
+   "estilo": false
   }
  ],
- "cenas": [],
  "vozes": [],
  "comparar": [],
- "rodada": 28
+ "rodada": 29
 }
