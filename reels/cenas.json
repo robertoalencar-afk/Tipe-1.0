@@ -1,6 +1,6 @@
 {
  "modelo": "veo-3.1-generate-001",
- "evitar": "",
+ "evitar": "speech, talking, singing, music, subtitles, captions, text, logos, looking at camera, morphing, deformed hands, extra fingers, camera movement, zoom",
  "foto_estilo": "Unstaged documentary photograph, vertical 9:16, available light only, natural skin with pores and slight shine from work, normal everyday Brazilian people, honest posture, nobody looks at the camera, nothing exaggerated, no glamour, no HDR, no text, no logos, no watermark. Always the same place: a mid-size contemporary seafood restaurant in Fortaleza, Brazil, on a busy Saturday night: whitewashed brick wall, light wood tables without tablecloth, dark wood bar counter, a few simple woven pendant lamps, many tropical plants, guests softly out of focus. Keep the exact face, hair and skin of each person in the reference portraits. All floor staff wear plain black t-shirt and plain black apron, without any print. Correct natural hands with five fingers. ",
  "foto_modelos": [
   "gemini-3-pro-image",
@@ -8,77 +8,80 @@
  ],
  "fotos": [
   {
-   "id": "a1",
-   "n": 2,
-   "refs": [
-    "reels/refs/mateus.jpg"
-   ],
-   "prompt": "Shot like a wildlife documentary from a hidden position with a long 300mm telephoto lens, very shallow depth of field, large blurred green leaves framing the edges of the foreground. In the middle distance the waiter from the reference stands still among the tables, waist up, alert, turning his head to scan the dining room, searching for something. "
-  },
-  {
-   "id": "a2",
-   "n": 2,
-   "refs": [
-    "reels/refs/mateus.jpg"
-   ],
-   "prompt": "Shot like a wildlife documentary from a hidden position with a long 300mm telephoto lens, very shallow depth of field, large blurred green leaves framing the edges of the foreground. The waiter from the reference crouches beside the dark wood bar counter, looking under a folded napkin on a low shelf, concentrated, searching for a lost object. Full upper body visible. "
-  },
-  {
-   "id": "a3",
-   "n": 2,
-   "refs": [],
-   "prompt": "Shot like a wildlife documentary from a hidden position with a long 300mm telephoto lens, very shallow depth of field, large blurred green leaves framing the edges of the foreground. On the dark wood counter, half hidden behind the leaves of a potted plant, sits a plain dark grey card payment terminal with a blank dark screen, like a shy small animal hiding. No people in focus. "
-  },
-  {
-   "id": "a4",
-   "n": 2,
-   "refs": [
-    "reels/refs/francisco.jpg"
-   ],
-   "prompt": "Medium shot from the waist up at a table. The customer from the reference, navy linen shirt, sits at a finished table with an empty plate, one arm raised high with an open hand to call the waiter, patient polite face, looking to the right out of frame. "
-  },
-  {
-   "id": "a5",
-   "n": 2,
-   "refs": [
-    "reels/refs/mateus.jpg"
-   ],
-   "prompt": "Shot like a wildlife documentary from a hidden position with a long 300mm telephoto lens, very shallow depth of field, large blurred green leaves framing the edges of the foreground. Close-up from the chest up of the waiter from the reference, frozen in the middle of a step, head slightly tilted, listening very carefully, eyes to the side, lips closed. "
-  },
-  {
-   "id": "a6",
+   "id": "a6b",
    "n": 2,
    "refs": [
     "reels/refs/severino.jpg"
    ],
-   "prompt": "Restaurant kitchen, cool practical light. The cook from the reference, white chef jacket and dark bandana, opens the door of a plain stainless steel microwave oven with its light on and looks calmly inside, seen from the side, lips closed. "
-  },
-  {
-   "id": "a7",
-   "n": 2,
-   "refs": [
-    "reels/refs/francisco.jpg"
-   ],
-   "prompt": "The customer from the reference, navy linen shirt, stands beside his finished table, pushing the chair in, car keys in one hand, looking at his wristwatch, lips closed, resigned. Medium shot from the knees up. "
-  },
-  {
-   "id": "a8",
-   "n": 2,
-   "refs": [
-    "reels/refs/camila.jpg"
-   ],
-   "prompt": "Table-level photograph. In the foreground, on the light wood table, a small upright matte dark navy acrylic table stand, a flat vertical rectangle about 10 by 17 cm standing on a slim base, front face completely blank plain bright green, facing the camera squarely, tack sharp, whole, nothing in front of it, about 38 percent of the frame width, slightly right of the centre. Behind it, softly out of focus, the young woman from the reference, now wearing a mustard linen blouse, sits at the table holding a smartphone in both hands, its back toward the camera, pointed at the stand, small smile, lips closed. "
-  },
-  {
-   "id": "a9",
-   "n": 2,
-   "refs": [
-    "reels/refs/mateus.jpg"
-   ],
-   "prompt": "Shot like a wildlife documentary from a hidden position with a long 300mm telephoto lens, very shallow depth of field, large blurred green leaves framing the edges of the foreground. The waiter from the reference, relaxed and smiling with closed lips, serves a plate of grilled fish to a table of guests, unhurried. Medium shot. "
+   "prompt": "Restaurant kitchen, cool practical light, one single continuous photograph filling the whole vertical frame, no split, no collage. The cook from the reference, white chef jacket and dark bandana, seen from the side, medium shot from the waist up, opens the door of a small stainless steel microwave oven on a shelf at chest height, its warm inner light on, a covered plate inside. Calm face, lips closed. "
   }
  ],
- "cenas": [],
+ "cenas": [
+  {
+   "id": "b1",
+   "inicio": "reels/quadros/a1-1.jpg",
+   "prompt": "The waiter stands still and slowly turns his head from one side to the other, scanning the dining room for something. The big blurred leaves in the foreground sway very slightly. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "dur": 6,
+   "n": 2,
+   "estilo": false
+  },
+  {
+   "id": "b2",
+   "inicio": "reels/quadros/a2-1.jpg",
+   "prompt": "The crouching waiter lifts the cloth on the low shelf, looks under it, finds nothing, and lowers it again, slightly disappointed. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "dur": 6,
+   "n": 2,
+   "estilo": false
+  },
+  {
+   "id": "b3",
+   "inicio": "reels/quadros/a3-1.jpg",
+   "prompt": "The card terminal sits motionless on the counter. The leaves around it sway slightly. The blurred waiter in the background walks slowly away from the camera without noticing it. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "dur": 6,
+   "n": 2,
+   "estilo": false
+  },
+  {
+   "id": "b4",
+   "inicio": "reels/quadros/a4-2.jpg",
+   "prompt": "The seated customer keeps one arm raised, waits, then also raises his other arm, both open hands in the air, still polite, looking to the right for the waiter. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "dur": 6,
+   "n": 2,
+   "estilo": false
+  },
+  {
+   "id": "b5",
+   "inicio": "reels/quadros/a5-2.jpg",
+   "prompt": "The waiter freezes, tilts his head a little, listening carefully. Only his eyes move slowly to one side. The leaves sway slightly. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "dur": 6,
+   "n": 2,
+   "estilo": false
+  },
+  {
+   "id": "b7",
+   "inicio": "reels/quadros/a7-2.jpg",
+   "prompt": "The standing customer looks at his wristwatch, sighs through the nose, lowers his arm and looks toward the exit, resigned. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "dur": 6,
+   "n": 2,
+   "estilo": false
+  },
+  {
+   "id": "b8",
+   "inicio": "reels/quadros/a8-2.jpg",
+   "prompt": "The young woman holds her smartphone pointed at the stand, taps the screen once with her thumb and smiles softly at her phone with closed lips. The green stand on the table stays perfectly still. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "dur": 6,
+   "n": 2,
+   "estilo": false
+  },
+  {
+   "id": "b9",
+   "inicio": "reels/quadros/a9-2.jpg",
+   "prompt": "The waiter gently places the plate of grilled fish on the table in front of the guests, straightens up and smiles with closed lips. The guests look at the food. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change. Sound: quiet busy restaurant ambience, distant cutlery and murmur, no intelligible words, no music.",
+   "dur": 6,
+   "n": 2,
+   "estilo": false
+  }
+ ],
  "vozes": [
   {
    "id": "n60",
@@ -102,5 +105,5 @@
   }
  ],
  "comparar": [],
- "rodada": 20
+ "rodada": 21
 }
