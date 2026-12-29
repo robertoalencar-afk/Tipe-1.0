@@ -7,17 +7,8 @@
   "gemini-nano-banana-2.1"
  ],
  "fotos": [],
- "cenas": [
-  {
-   "id": "q5",
-   "inicio": "reels/quadros/p5a-1.jpg",
-   "prompt": "A restaurant customer seated at his table, seen from behind, keeps his left arm raised to call the waiter. The waiter in black walks away across the dining room without noticing. After one second the customer also raises his right arm, both open hands high in the air, and keeps both arms up, waving slightly. We only ever see the customer from behind: he never turns his head, his face stays hidden. The camera is completely static on a tripod. Real time speed, natural movements. Nobody speaks. Objects never appear, disappear or change.",
-   "dur": 6,
-   "n": 3,
-   "estilo": false
-  }
- ],
+ "cenas": [],
  "vozes": [],
  "comparar": [],
- "rodada": 29
+ "rodada": 30
 }
