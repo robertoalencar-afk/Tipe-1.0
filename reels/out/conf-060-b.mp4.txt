@@ -1,0 +1,45 @@
+gemini-3.8-flash
+### 1. Transcrição com minutagem
+
+* **00:00 - 00:03**: "Sábado à noite, no salão. Esse aí é o garçom."
+* **00:04 - 00:07**: "Ele tá atrás de um bicho raro. A maquininha."
+* **00:07 - 00:10**: "Bicho arisco. Só aparece quando ninguém precisa."
+* **00:11 - 00:13**: "Do outro lado, a mesa 12 levanta o braço."
+* **00:14 - 00:17**: "É o chamado. Quando tem pressa, levanta os dois."
+* **00:18 - 00:22**: "Opa. Ele ouviu um bipe. Fica parado. Escuta."
+* **00:23 - 00:24**: "Era o micro-ondas."
+* **00:25 - 00:27**: "E a mesa 12 já tá com a chave do carro na mão."
+* **00:28 - 00:31**: "Agora, repara nessa outra mesa. Aponta o celular pro QR,"
+* **00:32 - 00:34**: "paga o que consumiu, e pronto."
+* **00:35 - 00:37**: "E o garçom? Voltou a cuidar de gente."
+* **00:38 - 00:40**: "Deixe a maquininha em paz."
+
+---
+
+### 2. Sincronia das legendas
+As legendas acompanham com precisão o texto falado e mantêm sincronia temporal correta com a locução, sem atrasos perceptíveis.
+
+---
+
+### 3. Áudio e detalhes visuais
+* **Ambiência:** Soa realista como burburinho de salão, sem falas inteligíveis em inglês nem ruídos que comprometam a clareza da locução.
+* **Cliente de camisa azul:** O olhar mantém fixação artificial típica de geração por IA, mas sem estrabismo evidente ou deformidade ocular grosseira.
+* **Aspectos técnicos do áudio:** Volume uniforme entre takes, sem estalos, cortes secos ou palavras cortadas. A trilha pontua a paródia de forma equilibrada.
+
+---
+
+### 4. Defeitos visíveis em velocidade normal
+* **00:04 - 00:06:** Deformação plástica nas mãos do garçom e nos pratos ao vasculhar o balcão.
+* **00:14 - 00:16:** Textura e movimento das mãos levantadas apresentam fluidez não natural.
+* **00:23 - 00:24:** Distorção na mão do cozinheiro e no encaixe da porta do micro-ondas.
+* **00:28 - 00:31:** Perspectiva e fixação do display de mesa com QR code soam coladas artificialmente sobre a cena.
+
+---
+
+### 5. Clareza, humor e top 3 correções
+A analogia com documentário de vida selvagem entrega o conflito com clareza e bom humor comercial. 
+
+**3 correções prioritárias:**
+1. **Reduzir artefatos de IA em membros:** Corrigir distorções nas mãos do garçom (00:04) e do cliente (00:15).
+2. **Integração do produto:** Tratar iluminação e perspectiva do totem com QR code (00:28) para fundir melhor com o ambiente.
+3. **Ritmo do desfecho:** Enxugar cerca de um segundo na transição do pagamento (00:33) para tornar a entrega da solução mais dinâmica antes do CTA.
