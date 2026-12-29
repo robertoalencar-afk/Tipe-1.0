@@ -6,17 +6,37 @@
   "gemini-3-pro-image",
   "gemini-nano-banana-2.1"
  ],
- "fotos": [],
- "cenas": [],
- "vozes": [],
- "comparar": [
+ "fotos": [
   {
-   "id": "n60-06",
-   "arquivos": [
-    "reels/out/voz-n60-06.wav"
+   "id": "p4a",
+   "n": 2,
+   "refs": [
+    "reels/quadros/a4-2.jpg",
+    "reels/refs/francisco.jpg"
    ],
-   "pergunta": "Transcreva letra por letra o que o narrador brasileiro diz. A terceira frase termina em PARADO, PARADA ou outra palavra? Diga a certeza em %. A palavra final é dita inteira?"
+   "prompt": "Edit the first photograph. Same man (second reference shows his face), same navy linen shirt, same table, plate, room, light and framing, his left arm still raised with open hand. Only change his head: it is turned into a clean full side profile facing the right edge of the frame, only one eye visible, relaxed gaze straight ahead along his nose, lips closed, patient tired face."
+  },
+  {
+   "id": "p4b",
+   "n": 2,
+   "refs": [
+    "reels/quadros/a4-2.jpg",
+    "reels/refs/francisco.jpg"
+   ],
+   "prompt": "Edit the first photograph. Same man (second reference shows his face), same navy linen shirt, same table, plate, room, light and framing, his left arm still raised with open hand. Only change his head and eyes: near-profile facing right, chin level, natural relaxed eyelids, the gaze goes far across the room exactly in the direction the nose points. Eyes perfectly aligned and parallel. Lips closed."
+  },
+  {
+   "id": "p4c",
+   "n": 2,
+   "refs": [
+    "reels/quadros/a4-2.jpg",
+    "reels/refs/francisco.jpg"
+   ],
+   "prompt": "Edit the first photograph. Same man (second reference shows his face), same navy linen shirt, same table, plate, room, light and framing, his left arm still raised with open hand. Now both of his arms are raised with open hands, polite, and his head is in a clean full side profile facing the right edge of the frame, only one eye visible, lips closed, resigned expression."
   }
  ],
- "rodada": 23
+ "cenas": [],
+ "vozes": [],
+ "comparar": [],
+ "rodada": 24
 }
