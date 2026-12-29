@@ -1,0 +1,15 @@
+gemini-3.8-flash
+**Transcrição:**
+* [0.0s - 3.2s]: "Do outro lado, a mesa 12 levanta o braço."
+
+**Sotaque e Pronúncia:**
+* **Sotaque:** **Brasil** (vogais abertas e bem articuladas, sem engolir sílabas; padrão brasileiro neutro). Não há mistura com Portugal.
+* **Estranheza:** Nenhuma. A dicção é natural e fluida (não há a palavra *freezer* neste trecho).
+
+**Movimento da boca / Sincronia:**
+* A boca se move estritamente durante a emissão da voz, cessando ao final da fala. O movimento labial é sintetizado/IA, correspondendo de forma razoável, mas um pouco genérica em algumas consoantes.
+
+**Notas:**
+* **Sotaque:** 10/10
+* **Pronúncia:** 10/10
+* **Sincronia labial:** 7.5/10

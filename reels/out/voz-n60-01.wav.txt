@@ -1,0 +1,14 @@
+gemini-3.8-flash
+**Transcrição:**
+* [0.0s - 1.8s]: "Sábado à noite no salão."
+* [2.2s - 3.7s]: "Esse aí é o garçom."
+
+**Análise:**
+* **Sotaque:** 100% **BRASIL** (neutro/locução, "noite" com /tʃi/, vogais abertas e ritmo silábico típico). Não há mistura com Portugal.
+* **Palavras estranhas:** Nenhuma (a palavra *freezer* não é dita no trecho). Pronúncia natural e fluida.
+* **Movimento da boca:** A boca se mexe de forma compatível com a fala, sem continuar gesticulando de maneira relevante antes ou depois do áudio.
+
+**Notas (0 a 10):**
+* **Sotaque:** 10/10
+* **Pronúncia:** 10/10
+* **Sincronia labial:** 8.5/10 (boa aderência, com leve aspecto artificial de dublagem por IA)

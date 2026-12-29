@@ -1,0 +1,16 @@
+gemini-3.8-flash
+**Transcrição:**
+* 0.0 - 0.9: "Opa,"
+* 1.0 - 2.1: "ele ouviu um bipe."
+* 2.2 - 3.1: "Fica parada."
+* 3.2 - 4.2: "Escuta."
+
+**Análise:**
+* **Sotaque:** **BRASIL** (padrão de dublagem brasileira). Não há mistura com Portugal nem sílabas engolidas.
+* **Pronúncia:** Nenhuma palavra dita de forma estranha (a palavra *freezer* não ocorre).
+* **Movimento labial:** A boca se mexe em perfeita consonância com a fala, iniciando e cessando junto com o áudio.
+
+**Notas (0 a 10):**
+* **Sotaque:** 10
+* **Pronúncia:** 10
+* **Sincronia labial:** 10
