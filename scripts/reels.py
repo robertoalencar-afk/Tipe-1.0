@@ -77,7 +77,7 @@ with ThreadPoolExecutor(4) as ex: list(ex.map(ouvir,sorted(glob.glob("reels/out/
 
 def comparar(x):  # várias tomadas lado a lado, sem dizer qual já foi reprovada
     pt=[]
-    for n,p in enumerate(x["arquivos"],1): pt+=[{"text":f"Tomada {n}:"},{"inlineData":{"mimeType":"audio/wav" if p.endswith("wav") else "video/mp4","data":b64(p)}}]
+    for n,p in enumerate(x["arquivos"],1): pt+=[{"text":f"Tomada {n}:"},{"inlineData":{"mimeType":"audio/wav" if p.endswith("wav") else "audio/mp3" if p.endswith("mp3") else "video/mp4","data":b64(p)}}]
     for m in ["gemini-3-pro-preview","gemini-2.5-pro","gemini-3.8-flash"]:
         r=req(f"{H}/v1/publishers/google/models/{m}:generateContent",{"contents":[{"role":"user","parts":pt+[{"text":x["pergunta"]}]}]})
         if "erro" not in r: break

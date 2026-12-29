@@ -6,37 +6,38 @@
   "gemini-3-pro-image",
   "gemini-nano-banana-2.1"
  ],
- "fotos": [
+ "fotos": [],
+ "cenas": [
   {
-   "id": "p4a",
+   "id": "q4",
+   "inicio": "reels/quadros/p4b-2.jpg",
+   "prompt": "The seated customer keeps his left arm raised with open hand, waiting patiently for the waiter, fingers moving slightly. His head stays in profile, turned to the right edge of the frame, the whole time; his gaze stays fixed on one far point straight ahead, calm, natural blinking only. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change.",
+   "dur": 4,
    "n": 2,
-   "refs": [
-    "reels/quadros/a4-2.jpg",
-    "reels/refs/francisco.jpg"
-   ],
-   "prompt": "Edit the first photograph. Same man (second reference shows his face), same navy linen shirt, same table, plate, room, light and framing, his left arm still raised with open hand. Only change his head: it is turned into a clean full side profile facing the right edge of the frame, only one eye visible, relaxed gaze straight ahead along his nose, lips closed, patient tired face."
+   "estilo": false
   },
   {
-   "id": "p4b",
-   "n": 2,
-   "refs": [
-    "reels/quadros/a4-2.jpg",
-    "reels/refs/francisco.jpg"
-   ],
-   "prompt": "Edit the first photograph. Same man (second reference shows his face), same navy linen shirt, same table, plate, room, light and framing, his left arm still raised with open hand. Only change his head and eyes: near-profile facing right, chin level, natural relaxed eyelids, the gaze goes far across the room exactly in the direction the nose points. Eyes perfectly aligned and parallel. Lips closed."
-  },
-  {
-   "id": "p4c",
-   "n": 2,
-   "refs": [
-    "reels/quadros/a4-2.jpg",
-    "reels/refs/francisco.jpg"
-   ],
-   "prompt": "Edit the first photograph. Same man (second reference shows his face), same navy linen shirt, same table, plate, room, light and framing, his left arm still raised with open hand. Now both of his arms are raised with open hands, polite, and his head is in a clean full side profile facing the right edge of the frame, only one eye visible, lips closed, resigned expression."
+   "id": "q4d",
+   "inicio": "reels/quadros/p4b-2.jpg",
+   "prompt": "The seated customer keeps his left arm raised with open hand, waits one second, then also raises his right arm, both open hands high in the air, and holds them there, still polite. His head stays in profile, turned to the right edge of the frame, the whole time; his gaze stays fixed on one far point straight ahead, calm, natural blinking only. The camera is completely static on a tripod. Real time speed, small natural movements only. Nobody speaks, lips stay closed. Nobody looks at the camera. Objects never appear, disappear or change.",
+   "dur": 6,
+   "n": 3,
+   "estilo": false
   }
  ],
- "cenas": [],
  "vozes": [],
- "comparar": [],
- "rodada": 24
+ "comparar": [
+  {
+   "id": "som60",
+   "arquivos": [
+    "reels/som/s1.mp3",
+    "reels/som/s2.mp3",
+    "reels/som/s3.mp3",
+    "reels/som/s4.mp3",
+    "reels/som/s5.mp3"
+   ],
+   "pergunta": "São cinco gravações de ambiente para ficar bem baixo atrás de um narrador brasileiro, numa cena de restaurante cheio à noite em Fortaleza. Para cada uma: parece gravação real de restaurante? tem chiado, zumbido, repetição de laço, distorção ou som artificial? tem palavras inteligíveis (qual língua, em que segundo), música ou barulho que assusta (em que segundo)? nota de 0 a 10. Diga a melhor e o melhor trecho de 38 segundos seguidos. Responda curto."
+  }
+ ],
+ "rodada": 25
 }
