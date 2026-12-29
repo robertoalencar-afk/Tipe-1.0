@@ -1,0 +1,15 @@
+gemini-3.8-flash
+- **Transcrição**: Nenhuma fala detectada (apenas ruído ambiente de restaurante).
+- **Sotaque e Pronúncia**: Não aplicável devido à ausência de diálogo falado.
+- **Movimentação labial**: A boca permanece essencialmente fechada, sem articulação de fala.
+
+**Notas (escala 0 a 10):**
+- Sotaque: 5/10
+- Pronúncia: 5/10
+- Sincronia labial: 6/10
+
+**Defeitos visuais:**
+- **00:00 - 00:03**: Distorção anatômica e inconsistência na geometria dos dedos da mão direita ao ser erguida.
+- **00:02 - 00:05**: Surgimento abrupto e movimentação artificial do braço esquerdo, com dobras inconsistentes no tecido da camisa.
+
+**Música:** Não há música presente.

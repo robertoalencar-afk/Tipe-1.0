@@ -1,0 +1,19 @@
+gemini-3.8-flash
+**Transcrição:**
+* Não há fala perceptível ou diálogo do protagonista (0.0s – 3.2s). Apenas ruído ambiente de restaurante.
+
+**Análise de Voz e Sotaque:**
+* **Sotaque:** Inaplicável (não há fala).
+* **Pronúncia / Palavras estranhas:** Nenhuma palavra pronunciada.
+* **Movimento da boca:** A boca permanece estática/entreaberta, sem articular palavras antes, durante ou depois.
+
+**Notas (escala centralizada):**
+* **Sotaque:** 5/10
+* **Pronúncia:** 5/10
+* **Sincronia labial:** 6/10 (ausência de articulação condizente com o silêncio, mas lábios artificiais)
+
+**Defeitos Visuais e Áudio:**
+* **00:00 – 00:03:** Mão direita levantada apresenta microdeformações e rigidez artificial típica de geração por IA.
+* **00:00 – 00:03:** Rostos e corpos dos figurantes ao fundo (garçom e clientes) apresentam distorções e *morphing* sutil.
+* **00:00 – 00:03:** Ausência de marcas ou textos legíveis.
+* **Música:** Não há música, apenas murmúrio ambiente.

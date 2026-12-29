@@ -1,0 +1,15 @@
+gemini-3.8-flash
+- **Transcrição:** 0.8s - 3.7s: *"Garçom, traz uma cerveja do freezer, por favor."*
+- **Sotaque:** Brasil. Vogais abertas e cadência típica brasileira, sem mistura com Portugal.
+- **Pronúncia:** A palavra *"freezer"* soa artificial, com inflexão anglicizada/robótica destoante da prosódia natural.
+- **Movimento labial:** Dessincronizado; a boca permanece quase imóvel no início da fala e só se move tardiamente (entre 2.5s e 4.2s).
+- **Notas (0 a 10):**
+  - Sotaque: 6/10
+  - Pronúncia: 6/10
+  - Sincronia labial: 4/10
+
+- **Defeitos visuais:**
+  - `00:02 - 00:03`: O braço esquerdo salta abruptamente da mesa para cima, gerando corte não natural.
+  - `00:02 - 00:03`: Restos de comida surgem magicamente no prato que estava limpo.
+  - `00:03 - 00:05`: Deformação na anatomia dos dedos e mãos ao bater palmas.
+- **Música:** Ausente (apenas ruído ambiente).

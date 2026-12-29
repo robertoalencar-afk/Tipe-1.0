@@ -1,0 +1,18 @@
+gemini-3.8-flash
+**Transcrição:**  
+Nenhuma fala audível detectada (0.0s – 3.8s).
+
+**Análise de Áudio e Voz:**
+* **Sotaque / Pronúncia:** Não aplicável (ausência de diálogo ou vocalização).
+* **Movimentação da boca:** A boca permanece essencialmente fechada e estática durante todo o trecho; não há articulação labial.
+
+**Notas (escala de 0 a 10):**
+* Sotaque: 5/10
+* Pronúncia: 5/10
+* Sincronia labial: 6/10
+
+**Defeitos Visuais e Observações:**
+* **00:00 – 00:02:** Ligeira deformação/instabilidade temporal na geometria dos dedos e na articulação do punho enquanto o braço está erguido.
+* **00:02 – 00:03:** Transição do movimento de descida do braço com fluidez ligeiramente artificial típica de interpolação por IA.
+* **Marcas/Textos:** Sem marcas ou textos legíveis aparentes.
+* **Música:** Ausente.
