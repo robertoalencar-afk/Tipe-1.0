@@ -1,0 +1,44 @@
+gemini-3.8-flash
+**Tomada 1**
+* **Real:** Sim, salão de restaurante real.
+* **Defeitos técnicos:** Nenhum (sem chiados, zumbidos ou repetições).
+* **Palavras/Música/Sustos:** Sem música e sem sustos. Vozes femininas em inglês perceptíveis entre 00:13 e 00:24 (*"I feel like..."*, *"last year"*).
+* **Nota:** 6/10
+
+---
+
+**Tomada 2**
+* **Real:** Sim, salão de restaurante real.
+* **Defeitos técnicos:** Nenhum.
+* **Palavras/Música/Sustos:** Sem música e sem sustos. Palavras em inglês nítidas em primeiro plano aos 00:04 (*"Pennsylvania"*) e entre 00:17 e 00:26.
+* **Nota:** 5/10
+
+---
+
+**Tomada 3**
+* **Real:** Não parece restaurante cheio (parece saguão ou galeria espaçosa e vazia).
+* **Defeitos técnicos:** Zumbido grave de fundo; tem apenas 16s de duração.
+* **Palavras/Música/Sustos:** Murmúrios indistintos. Sem música e sem sustos.
+* **Nota:** 2/10
+
+---
+
+**Tomada 4**
+* **Real:** Não parece salão de refeições (soa como copa/cozinha ou bar com maquinário).
+* **Defeitos técnicos:** Zumbido forte e incômodo de motor/compressor de refrigeração.
+* **Palavras/Música/Sustos:** Sem música e sem sustos. Voz masculina em inglês muito alta e inteligível aos 00:08, 00:17–00:20 e 00:31–00:37 (*"running out of ice"*).
+* **Nota:** 1/10
+
+---
+
+**Tomada 5**
+* **Real:** Sim, ambiência perfeita e difusa de restaurante.
+* **Defeitos técnicos:** Apenas 14s de duração (inviabiliza os 38s contínuos sem emendas).
+* **Palavras/Música/Sustos:** Não há palavras inteligíveis, nem música, nem sustos.
+* **Nota:** 4/10 (seria a melhor sonoramente, mas é curta demais).
+
+---
+
+**Veredito:**
+* **Melhor tomada:** **Tomada 1** (a única com duração suficiente que entrega a dinâmica de salão, exigindo apenas volume bem baixo para camuflar o inglês).
+* **Melhor trecho de 38 segundos:** **00:02 a 00:40** da Tomada 1.

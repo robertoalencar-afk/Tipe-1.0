@@ -1,0 +1,34 @@
+gemini-3.8-flash
+Aqui está a análise direta de cada tomada:
+
+* **Tomada 1**
+  * **Realismo:** Soa como restaurante real e natural.
+  * **Problemas/Artefatos:** Nenhum chiado, laço, distorção, palavra inteligível ou barulho de susto.
+  * **Volume:** Perfeito; compõe o ambiente sem cobrir a voz.
+  * **Nota:** 10/10
+
+* **Tomada 2** *(provável alvo da queixa do cliente)*
+  * **Realismo:** Soa real, mas exageradamente cheio/caótico.
+  * **Problemas/Artefatos:** Sem defeitos técnicos evidentes, mas o burburinho alto distrai.
+  * **Volume:** **Atrapalha a voz**; está alto demais e briga diretamente com a locução.
+  * **Nota:** 4/10
+
+* **Tomada 3**
+  * **Realismo:** Soa real nos breves momentos audíveis.
+  * **Problemas/Artefatos:** Nenhum artefato perceptível.
+  * **Volume:** **Praticamente some**; mixado tão baixo que a voz soa isolada de estúdio, perdendo a imersão da cena.
+  * **Nota:** 6/10
+
+* **Tomada 4**
+  * **Realismo:** Soa como restaurante real.
+  * **Problemas/Artefatos:** Nenhum chiado, repetição, palavra destacada ou susto.
+  * **Volume:** Bom e equilibrado, apenas ligeiramente mais presente que na Tomada 1, mas sem atrapalhar a clareza da voz.
+  * **Nota:** 9/10
+
+---
+
+### Ranking (da melhor para a pior):
+1. **Tomada 1** (melhor equilíbrio e clareza)
+2. **Tomada 4**
+3. **Tomada 3** (fundo quase inaudível)
+4. **Tomada 2** (pior: ruído invasivo que prejudica a voz)
