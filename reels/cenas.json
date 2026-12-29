@@ -1,36 +1,106 @@
 {
  "modelo": "veo-3.1-generate-001",
- "evitar": "exaggerated facial expressions, shouting, looking at camera, morphing, deformed hands, extra fingers, text, subtitles, captions, logos, music",
- "estilo": "Observational documentary footage, handheld with very small natural sway, one continuous shot, real time. Natural understated behaviour of ordinary people, small gestures, natural blinking, normal speaking volume, relaxed lips. Nobody looks at the camera. Everything in the frame stays consistent, objects do not appear or disappear. Real location sound of a busy restaurant, no music. ",
- "foto_estilo": "Unstaged documentary photograph, vertical 9:16, shot on a full-frame camera with a 35mm lens at f/2.8, available light only, natural skin with pores and slight shine from work, normal everyday Brazilian people, honest relaxed posture, nobody looks at the camera, nothing exaggerated, no glamour, no HDR, no text, no logos, no watermark. Always the same place: a mid-size contemporary seafood restaurant in Fortaleza, Brazil, on a busy Saturday night: whitewashed brick wall, light wood tables without tablecloth, dark wood bar counter, a few simple woven pendant lamps, some plants, guests softly out of focus. Keep the exact face, hair and skin of each person in the reference portraits. All floor staff wear the same uniform: plain black t-shirt and plain black apron, without any print. Correct natural hands with five fingers.",
+ "evitar": "",
+ "foto_estilo": "Unstaged documentary photograph, vertical 9:16, available light only, natural skin with pores and slight shine from work, normal everyday Brazilian people, honest posture, nobody looks at the camera, nothing exaggerated, no glamour, no HDR, no text, no logos, no watermark. Always the same place: a mid-size contemporary seafood restaurant in Fortaleza, Brazil, on a busy Saturday night: whitewashed brick wall, light wood tables without tablecloth, dark wood bar counter, a few simple woven pendant lamps, many tropical plants, guests softly out of focus. Keep the exact face, hair and skin of each person in the reference portraits. All floor staff wear plain black t-shirt and plain black apron, without any print. Correct natural hands with five fingers. ",
  "foto_modelos": [
   "gemini-3-pro-image",
   "gemini-nano-banana-2.1"
  ],
- "fotos": [],
- "cenas": [],
- "vozes": [],
- "comparar": [
+ "fotos": [
   {
-   "id": "w",
-   "arquivos": [
-    "reels/out/a-w-a-2.wav",
-    "reels/out/a-w-b-2.wav",
-    "reels/out/a-v-w1-2.wav",
-    "reels/out/a-w-a-3.wav"
+   "id": "a1",
+   "n": 2,
+   "refs": [
+    "reels/refs/mateus.jpg"
    ],
-   "pergunta": "Você é foneticista. Uma ou mais destas tomadas têm sotaque de Portugal ou soam mistas; compare umas com as outras. Para cada tomada: transcreva, aponte traços fonéticos concretos (chiado, vogais reduzidas, 'levou' como 'l'vou', melodia) e dê nota 0 a 100 para 'brasileiro nativo do Nordeste, natural, sem cara de voz sintética'. Use a escala inteira. Termine com o ranking."
+   "prompt": "Shot like a wildlife documentary from a hidden position with a long 300mm telephoto lens, very shallow depth of field, large blurred green leaves framing the edges of the foreground. In the middle distance the waiter from the reference stands still among the tables, waist up, alert, turning his head to scan the dining room, searching for something. "
   },
   {
-   "id": "j",
-   "arquivos": [
-    "reels/out/k-b-3.mp4",
-    "reels/out/v-j2.mp4",
-    "reels/out/k-a-4.mp4",
-    "reels/out/k-a-2.mp4"
+   "id": "a2",
+   "n": 2,
+   "refs": [
+    "reels/refs/mateus.jpg"
    ],
-   "pergunta": "Compare as tomadas da garçonete. Numa ou mais, a palavra freezer sai estranha e a boca se mexe além do que é dito. Para cada tomada: transcreva exatamente, descreva como 'freezer' é pronunciado, em que instante (décimos de segundo) a fala termina e em que instante a boca para de articular. Nota 0 a 100 para pronúncia e 0 a 100 para sincronia labial, usando a escala inteira. Termine com o ranking."
+   "prompt": "Shot like a wildlife documentary from a hidden position with a long 300mm telephoto lens, very shallow depth of field, large blurred green leaves framing the edges of the foreground. The waiter from the reference crouches beside the dark wood bar counter, looking under a folded napkin on a low shelf, concentrated, searching for a lost object. Full upper body visible. "
+  },
+  {
+   "id": "a3",
+   "n": 2,
+   "refs": [],
+   "prompt": "Shot like a wildlife documentary from a hidden position with a long 300mm telephoto lens, very shallow depth of field, large blurred green leaves framing the edges of the foreground. On the dark wood counter, half hidden behind the leaves of a potted plant, sits a plain dark grey card payment terminal with a blank dark screen, like a shy small animal hiding. No people in focus. "
+  },
+  {
+   "id": "a4",
+   "n": 2,
+   "refs": [
+    "reels/refs/francisco.jpg"
+   ],
+   "prompt": "Medium shot from the waist up at a table. The customer from the reference, navy linen shirt, sits at a finished table with an empty plate, one arm raised high with an open hand to call the waiter, patient polite face, looking to the right out of frame. "
+  },
+  {
+   "id": "a5",
+   "n": 2,
+   "refs": [
+    "reels/refs/mateus.jpg"
+   ],
+   "prompt": "Shot like a wildlife documentary from a hidden position with a long 300mm telephoto lens, very shallow depth of field, large blurred green leaves framing the edges of the foreground. Close-up from the chest up of the waiter from the reference, frozen in the middle of a step, head slightly tilted, listening very carefully, eyes to the side, lips closed. "
+  },
+  {
+   "id": "a6",
+   "n": 2,
+   "refs": [
+    "reels/refs/severino.jpg"
+   ],
+   "prompt": "Restaurant kitchen, cool practical light. The cook from the reference, white chef jacket and dark bandana, opens the door of a plain stainless steel microwave oven with its light on and looks calmly inside, seen from the side, lips closed. "
+  },
+  {
+   "id": "a7",
+   "n": 2,
+   "refs": [
+    "reels/refs/francisco.jpg"
+   ],
+   "prompt": "The customer from the reference, navy linen shirt, stands beside his finished table, pushing the chair in, car keys in one hand, looking at his wristwatch, lips closed, resigned. Medium shot from the knees up. "
+  },
+  {
+   "id": "a8",
+   "n": 2,
+   "refs": [
+    "reels/refs/camila.jpg"
+   ],
+   "prompt": "Table-level photograph. In the foreground, on the light wood table, a small upright matte dark navy acrylic table stand, a flat vertical rectangle about 10 by 17 cm standing on a slim base, front face completely blank plain bright green, facing the camera squarely, tack sharp, whole, nothing in front of it, about 38 percent of the frame width, slightly right of the centre. Behind it, softly out of focus, the young woman from the reference, now wearing a mustard linen blouse, sits at the table holding a smartphone in both hands, its back toward the camera, pointed at the stand, small smile, lips closed. "
+  },
+  {
+   "id": "a9",
+   "n": 2,
+   "refs": [
+    "reels/refs/mateus.jpg"
+   ],
+   "prompt": "Shot like a wildlife documentary from a hidden position with a long 300mm telephoto lens, very shallow depth of field, large blurred green leaves framing the edges of the foreground. The waiter from the reference, relaxed and smiling with closed lips, serves a plate of grilled fish to a table of guests, unhurried. Medium shot. "
   }
  ],
- "rodada": 18
+ "cenas": [],
+ "vozes": [
+  {
+   "id": "n60",
+   "voz": "pt-br-commercial-4",
+   "modelo": "gemini-3.8-flash-tts",
+   "estilo": "Brasileiro contando um caso engraçado para um amigo numa mesa de bar. Conversa do dia a dia, tom baixo e próximo, ritmo variado, pausas naturais, um sorriso na voz. Nada de locutor.",
+   "falas": [
+    "Sábado à noite, no salão. Esse aí é o garçom.",
+    "Ele tá atrás de um bicho raro. A maquininha.",
+    "Bicho arisco. Só aparece quando ninguém precisa.",
+    "Do outro lado, a mesa doze levanta o braço.",
+    "É o chamado. Quando tem pressa, levanta os dois.",
+    "Opa. Ele ouviu um bipe. Fica parado. Escuta.",
+    "Era o micro-ondas.",
+    "E a mesa doze já tá com a chave do carro na mão.",
+    "Agora, repara nessa outra mesa.",
+    "Aponta o celular pro QR, paga o que consumiu, e pronto.",
+    "E o garçom? Voltou a cuidar de gente.",
+    "Deixa a maquininha em paz."
+   ]
+  }
+ ],
+ "comparar": [],
+ "rodada": 20
 }
