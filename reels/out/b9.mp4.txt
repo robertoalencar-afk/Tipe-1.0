@@ -1,0 +1,27 @@
+gemini-3.8-flash
+### Transcrição
+- **0.6s - 3.2s**: "Aqui está o seu peixe assado. Bom apetite."
+
+---
+
+### Análise de Fala e Sotaque
+- **Região**: Sotaque do **Brasil** (cadência silábica aberta, pronúncia clara de vogais e palatalização suave). Sem mistura perceptível com Portugal.
+- **Palavras anômalas**: Nenhuma pronúncia estranha identificada.
+- **Movimento Labial**: A boca move-se majoritariamente durante a emissão sonora, com leve dessincronia no início e fechamento um pouco rígido ao final.
+
+---
+
+### Notas (Escala comprimida: 3 a 7)
+- **Sotaque**: 7/10 *(naturalmente brasileiro)*
+- **Pronúncia**: 7/10 *(clara e inteligível)*
+- **Sincronia Labial**: 6/10 *(razoável, típica de geração por IA)*
+
+---
+
+### Defeitos Visuais e Música
+- **0.0s - 0.2s**: Deformação sutil nas mãos do garçom ao apoiar o prato na mesa.
+- **0.2s - 0.4s**: O prato e os talheres sofrem leve distorção física durante a transição de contato com a mesa.
+- **0.4s - 0.5s**: O torso e o braço direito do garçom perdem coerência anatômica ao se virar para sair.
+- **Fundo constante**: Rostos e mãos das pessoas ao fundo apresentam textura plástica e deformações características de IA.
+- **Marcas/Textos**: Nenhum legível.
+- **Música**: Ruído ambiente de restaurante predominante; sem música em destaque.

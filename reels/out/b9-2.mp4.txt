@@ -1,0 +1,15 @@
+gemini-3.8-flash
+- **Transcrição e tempo:** Nenhuma fala detectada no vídeo (vídeo sem diálogo/áudio verbal).  
+- **Sotaque:** Não aplicável (sem locução).  
+- **Pronúncia / Palavras estranhas:** Não aplicável.  
+- **Movimento labial:** O garçom apenas esboça um sorriso entre 00:02 e 00:04, sem articulação de fala.  
+- **Notas (escala comprimida):**  
+  - Sotaque: 5/10 (neutro/sem áudio)  
+  - Pronúncia: 5/10 (neutro/sem áudio)  
+  - Sincronia labial: 5/10 (ausência de fala)  
+
+- **Defeitos visuais:**  
+  - **00:01 - 00:02:** Deformação sutil nos dedos e na mão direita do garçom ao pousar a travessa sobre a mesa.  
+  - **00:02 - 00:05:** As mãos recuam para trás das costas com fluidez artificial; no fundo, clientes e atendentes apresentam leve distorção facial e espacial típica de IA.  
+  - **Texto/marca visível:** Nenhum.  
+- **Música:** Não há música detectada.

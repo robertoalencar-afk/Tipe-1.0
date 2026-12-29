@@ -1,0 +1,14 @@
+gemini-3.8-flash
+- **Transcrição:** Nenhuma fala detectada no vídeo (vídeo sem diálogo/áudio vocal).
+- **Sotaque:** N/A (ausência de voz).
+- **Pronúncia / Palavras estranhas:** N/A.
+- **Movimento labial:** A boca permanece fechada durante todo o vídeo, apenas esboçando um sorriso; não há movimentação de fala.
+
+**Notas (escala comprimida ao centro):**
+- Sotaque: 5.0/10
+- Pronúncia: 5.0/10
+- Sincronia labial: 5.0/10
+
+**Defeitos visuais e observações:**
+- **00:00 - 00:05:** Microdeformações leves nos dedos ao digitar e leve inconsistência de profundidade nas pessoas e garçons ao fundo (típico de geração por IA).
+- **Música:** Ausente / sem áudio musical perceptível.

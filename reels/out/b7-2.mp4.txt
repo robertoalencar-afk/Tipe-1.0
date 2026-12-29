@@ -1,0 +1,12 @@
+gemini-3.8-flash
+- **Transcrição:** Nenhuma fala identificada (o homem permanece de boca fechada).
+- **Sotaque e Pronúncia:** Não aplicável (sem áudio de fala).
+- **Sincronia Labial:** Não aplicável (sem movimento labial de fala).
+- **Notas (escala 0-10, ajustada ao centro):**
+  - Sotaque: 5.0
+  - Pronúncia: 5.0
+  - Sincronia Labial: 5.0
+- **Defeitos Visuais:**
+  - 00:00 - 00:05: Mão direita apoiada na cadeira com chave apresenta textura e geometria levemente inconsistentes geradas por IA; movimento de fundo dos clientes e garçom apresenta leve fluidez artificial.
+  - Texto/Marca: Não há texto evidente ou marcas legíveis.
+- **Música:** Ausente.

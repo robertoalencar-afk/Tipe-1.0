@@ -1,0 +1,12 @@
+gemini-3.8-flash
+- **Transcrição**: Não há falas no vídeo.
+- **Sotaque e Pronúncia**: Não aplicável (ausência de voz/diálogo).
+- **Movimento da boca / Sincronia labial**: Não aplicável.
+- **Notas (escala 0-10 centralizada)**:
+  - Sotaque: 5
+  - Pronúncia: 5
+  - Sincronia labial: 5
+- **Defeitos visuais**:
+  - `00:00 - 00:05`: Leves distorções morfológicas de IA nos rostos e mãos de clientes sentados ao fundo e no garçom em movimento.
+  - Textos/Marcas: Máquina POS na bancada exibe visor escuro sem texto legível.
+- **Música**: Ausente.

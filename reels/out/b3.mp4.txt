@@ -1,0 +1,14 @@
+gemini-3.8-flash
+- **Transcrição**: Não há falas audíveis no vídeo (sem diálogo).
+- **Sotaque / Pronúncia**: Inaplicável (sem áudio de fala). 
+- **Movimento labial**: Nenhuma pessoa em primeiro plano articula falas identificáveis.
+- **Notas (0 a 10)**:
+  - Sotaque: N/A (ou 5,0)
+  - Pronúncia: N/A (ou 5,0)
+  - Sincronia labial: N/A (ou 5,0)
+
+- **Defeitos visuais**:
+  - **00:00 - 00:05**: Rosto e mãos de clientes ao fundo com deformações e física estática típica de geração por IA.
+  - **00:01 - 00:04**: Passadas e contorno do garçom com leve inconsistência e distorção ao caminhar.
+  - **00:00 - 00:05**: Terminal de pagamento com visor e botões ilegíveis/borrados.
+- **Música**: Ausente (sem trilha musical).

@@ -1,0 +1,13 @@
+gemini-3.8-flash
+- **Transcrição:** Nenhuma fala detectada (0.0s - 5.0s). O homem permanece de boca fechada.
+- **Sotaque e Pronúncia:** Inaplicável, sem diálogo ou palavras faladas (incluindo "freezer"). 
+- **Movimento da Boca:** A boca não se move; permanece fechada durante todo o vídeo.
+- **Notas (escala comprimida ao centro):**
+  - Sotaque: 5/10 (sem áudio de fala)
+  - Pronúncia: 5/10 (sem áudio de fala)
+  - Sincronia Labial: 4/10 (ausência de articulação labial)
+
+- **Defeitos Visuais:**
+  - **00:01 - 00:03:** A mão direita se fecha em punho com distorção anatômica e fluidez artificial nos dedos.
+  - **00:02 - 00:05:** O braço esquerdo sobe de forma inconsistente, gerando anomalias e dedos deformados em ambas as mãos levantadas.
+- **Música:** Não há música presente.

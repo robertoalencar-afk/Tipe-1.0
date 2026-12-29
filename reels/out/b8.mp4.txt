@@ -1,0 +1,15 @@
+gemini-3.8-flash
+- **Transcrição:** Não há fala detectável no vídeo (a pessoa não articula palavras).
+- **Sotaque:** Inaplicável (ausência de voz).
+- **Pronúncia / Palavras atípicas:** Nenhuma fala identificada.
+- **Movimento labial:** A boca permanece estática em sorriso durante todo o clipe, sem sincronia com qualquer fala.
+- **Notas (escala centralizada):**
+  - Sotaque: 5/10
+  - Pronúncia: 5/10
+  - Sincronia labial: 4/10
+
+- **Música:** Ausente / áudio ambiente silencioso.
+
+- **Defeitos visuais:**
+  - **00:01 - 00:04:** Deformação não natural e fusão dos dedos da mão que gesticula próxima ao celular.
+  - **00:00 - 00:05:** Rostos e membros das pessoas ao fundo apresentam borrões e distorções típicas de geração por IA.

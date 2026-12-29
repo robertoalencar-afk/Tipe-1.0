@@ -1,0 +1,18 @@
+gemini-3.8-flash
+**Transcrição:**
+Não há fala no vídeo; o personagem permanece de boca fechada durante todo o clipe.
+
+**Avaliação de Voz e Sincronia:**
+* **Sotaque e Pronúncia:** Inaplicável / Não há áudio de fala.
+* **Movimento Labial:** A boca não se mexe em nenhum momento.
+* **Notas (escala 0-10, ajustada):**
+  * Sotaque: 5.0
+  * Pronúncia: 5.0
+  * Sincronia labial: 5.0
+
+**Defeitos Visuais:**
+* **00:00 - 00:05:** As chaves seguradas na mão direita apresentam deformidades e inconsistência física típica de geração por IA.
+* **00:01 - 00:03:** Interpolação artificial e leve distorção na textura do antebraço e relógio ao baixar o braço.
+* **00:00 - 00:05:** Rostos e membros das pessoas ao fundo apresentam leve indefinição e morphing.
+
+**Música:** Ausente.
