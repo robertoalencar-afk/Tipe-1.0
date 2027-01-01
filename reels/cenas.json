@@ -8,7 +8,25 @@
  ],
  "fotos": [],
  "cenas": [],
- "vozes": [],
+ "vozes": [
+  {
+   "id": "s69",
+   "voz": "pt-br-commercial-4",
+   "modelo": "gemini-3.8-flash-tts",
+   "estilo": "Brasileiro contando um caso engraçado para um amigo numa mesa de bar. Conversa do dia a dia, tom baixo e próximo, ritmo variado, pausas naturais, um sorriso na voz. Nada de locutor.",
+   "falas": [
+    "Nove e trinta e quatro. As duas mesas terminaram de jantar.",
+    "A mesa doze levanta o braço.",
+    "A mesa oito aponta o celular pro QR.",
+    "Na doze, o garçom foi atrás da maquininha.",
+    "Na oito, ela marca o que consumiu... e paga.",
+    "Nove e trinta e oito. A mesa oito já tá indo embora.",
+    "E a doze?",
+    "Agora são os dois braços.",
+    "Com a Tipe, a conta já tá na mesa."
+   ]
+  }
+ ],
  "comparar": [],
- "rodada": 30
+ "rodada": 31
 }
