@@ -1,0 +1,11 @@
+{
+ "type": "carousel",
+ "images": [
+  "c071-1.jpg",
+  "c071-2.jpg",
+  "c071-3.jpg",
+  "c071-4.jpg",
+  "c071-5.jpg"
+ ],
+ "caption_file": "c071.txt"
+}
